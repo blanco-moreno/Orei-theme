@@ -1,0 +1,183 @@
+{% comment %}
+  Base de marca Orei: tipografía, colores y componentes compartidos por las secciones orei-*.
+  Se renderiza en layout/theme.liquid después de las variables del tema, por eso las sobrescribe.
+{% endcomment %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script src="{{ 'orei-motion.js' | asset_url }}" defer></script>
+<style>
+  :root {
+    --orei-sumi: #22201D;
+    --orei-shu: #C8402B;
+    --orei-shu-dark: #A8331F;
+    --orei-washi: #F6F1E8;
+    --orei-arena: #EBE4D6;
+    --orei-kin: #B8955A;
+    --orei-ink-2: #4D4740;
+    --orei-muted: #6B645A;
+    --orei-line: #E0D6C4;
+    --orei-white: #FFFFFF;
+    --orei-font: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --orei-radius: 6px;
+    --orei-radius-lg: 16px;
+    --orei-gutter: clamp(16px, 4vw, 40px);
+    --orei-max: 1200px;
+
+    --font-body--family: var(--orei-font);
+    --font-heading--family: var(--orei-font);
+    --font-subheading--family: var(--orei-font);
+    --font-accent--family: var(--orei-font);
+  }
+
+  /* Logo del header cuando no hay imagen cargada en Configuración del tema */
+  .orei-header-logo-wrap { display: inline-flex; align-items: center; flex: 0 0 auto; line-height: 0; color: var(--color-foreground, var(--orei-sumi)); }
+  .orei-logo.orei-header-logo { display: block; flex: 0 0 auto; width: var(--orei-logo-w-m, 68px); height: var(--orei-logo-h-m, 28px); max-width: none; overflow: visible; }
+  @media (min-width: 750px) { .orei-logo.orei-header-logo { width: var(--orei-logo-w, 87px); height: var(--orei-logo-h, 36px); } }
+  /* Escritorio: más aire entre el logo y el menú principal */
+  /* Vale para el logo dibujado y para el logo subido como imagen en Configuración del tema */
+  @media (min-width: 750px) { .header__column--left .header-logo { margin-inline-end: clamp(32px, 4vw, 64px); } }
+
+  /* Esquemas de color para secciones Orei */
+  .orei-scheme--washi { --o-bg: var(--orei-washi); --o-fg: var(--orei-sumi); --o-soft: var(--orei-ink-2); --o-muted: var(--orei-muted); --o-line: var(--orei-line); --o-card: var(--orei-white); }
+  .orei-scheme--blanco { --o-bg: var(--orei-white); --o-fg: var(--orei-sumi); --o-soft: var(--orei-ink-2); --o-muted: var(--orei-muted); --o-line: var(--orei-line); --o-card: var(--orei-washi); }
+  .orei-scheme--arena { --o-bg: var(--orei-arena); --o-fg: var(--orei-sumi); --o-soft: var(--orei-ink-2); --o-muted: var(--orei-muted); --o-line: #D5CAB5; --o-card: var(--orei-washi); }
+  .orei-scheme--sumi { --o-bg: var(--orei-sumi); --o-fg: var(--orei-washi); --o-soft: #D9D1C3; --o-muted: #B8B0A3; --o-line: #3A3631; --o-card: #2C2925; }
+  .orei-scheme--shu { --o-bg: var(--orei-shu); --o-fg: var(--orei-washi); --o-soft: #FBE9E3; --o-muted: #F4D3C9; --o-line: #D9604A; --o-card: var(--orei-shu-dark); }
+
+  .orei-section {
+    background: var(--o-bg);
+    color: var(--o-fg);
+    font-family: var(--orei-font);
+    padding-block: var(--o-pad-top, 88px) var(--o-pad-bottom, 88px);
+  }
+  @media (max-width: 749px) {
+    .orei-section { padding-block: calc(var(--o-pad-top, 88px) * 0.65) calc(var(--o-pad-bottom, 88px) * 0.65); }
+  }
+  .orei-container { width: 100%; max-width: var(--orei-max); margin-inline: auto; padding-inline: var(--orei-gutter); box-sizing: border-box; }
+  .orei-section *, .orei-section *::before, .orei-section *::after { box-sizing: border-box; }
+
+  .orei-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--o-muted);
+    margin: 0;
+  }
+  .orei-eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--orei-shu); flex: none; }
+  .orei-scheme--shu .orei-eyebrow::before { background: var(--orei-washi); }
+
+  .orei-h1, .orei-h2, .orei-h3 { font-family: var(--orei-font); color: var(--o-fg); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  .orei-h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.08; font-weight: 700; }
+  .orei-h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.15; font-weight: 700; }
+  .orei-h3 { font-size: 20px; line-height: 1.3; font-weight: 700; }
+  .orei-lead { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.7; color: var(--o-soft); max-width: 60ch; margin: 0; }
+  .orei-text { font-size: 15px; line-height: 1.7; color: var(--o-soft); margin: 0; }
+  .orei-text p { margin: 0 0 0.8em; } .orei-text p:last-child { margin-bottom: 0; }
+  .orei-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .orei-head--center { align-items: center; text-align: center; }
+  .orei-head--center .orei-lead { margin-inline: auto; }
+
+  .orei-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .orei-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 24px; border-radius: var(--orei-radius);
+    font-family: var(--orei-font); font-size: 15px; font-weight: 500; letter-spacing: 0.02em;
+    text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .orei-btn:hover { transform: translateY(-1px); text-decoration: none; }
+  .orei-btn:focus-visible { outline: 3px solid var(--orei-kin); outline-offset: 3px; }
+  .orei-btn--primary { background: var(--orei-shu); color: var(--orei-washi); }
+  .orei-btn--primary:hover { background: var(--orei-shu-dark); color: var(--orei-washi); }
+  .orei-btn--ink { background: var(--o-fg); color: var(--o-bg); }
+  .orei-btn--ink:hover { opacity: .9; color: var(--o-bg); }
+  .orei-btn--ghost { background: transparent; color: var(--o-fg); border-color: currentColor; }
+  .orei-btn--ghost:hover { background: var(--o-fg); color: var(--o-bg); border-color: var(--o-fg); }
+  .orei-scheme--shu .orei-btn--primary { background: var(--orei-sumi); }
+  .orei-scheme--shu .orei-btn--primary:hover { background: #000; }
+  .orei-btn svg { width: 16px; height: 16px; flex: none; }
+
+  .orei-card { background: var(--o-card); border-radius: var(--orei-radius-lg); }
+  /* Imágenes de producto con las esquinas de Orei */
+  .card-gallery { border-radius: var(--orei-radius-lg); overflow: hidden; isolation: isolate; }
+  .card-gallery img, .card-gallery .slideshow-slide { border-radius: var(--orei-radius-lg); }
+  .product-media-container, .product-media img { border-radius: var(--media-radius, var(--orei-radius-lg)); }
+  .orei-seal { display: block; width: 100%; height: auto; }
+  .orei-logo { display: block; width: 100%; height: auto; }
+
+  .orei-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .orei-field label { font-size: 13px; font-weight: 500; color: var(--o-fg); }
+  .orei-field label span { color: var(--orei-shu); }
+  .orei-field input, .orei-field select, .orei-field textarea {
+    width: 100%; font: inherit; font-family: var(--orei-font); font-size: 15px; color: var(--orei-sumi);
+    background: var(--orei-white); border: 1px solid var(--o-line); border-radius: var(--orei-radius);
+    padding: 12px 14px; min-height: 48px;
+  }
+  .orei-field textarea { min-height: 120px; resize: vertical; }
+  .orei-field input:focus, .orei-field select:focus, .orei-field textarea:focus { outline: 2px solid var(--orei-shu); outline-offset: 1px; border-color: transparent; }
+  .orei-field small { font-size: 12px; color: var(--o-muted); }
+
+  /* Revelado de títulos al hacer scroll (la clase la agrega orei-motion.js) */
+  @media (prefers-reduced-motion: no-preference) {
+    .orei-head.orei-reveal > * { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+    .orei-head.orei-reveal > :nth-child(2) { transition-delay: .08s; }
+    .orei-head.orei-reveal > :nth-child(3) { transition-delay: .16s; }
+    .orei-head.orei-reveal.is-revealed > * { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orei-btn, .orei-btn:hover { transition: none; transform: none; }
+  }
+  .orei-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; color: var(--orei-sumi); line-height: 1.25; }
+  .orei-price__from { font-size: .78em; letter-spacing: .08em; text-transform: uppercase; color: var(--orei-muted); }
+  .orei-price__amount { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .orei-price__tax { font-size: .82em; color: var(--orei-muted); }
+  .orei-price__note { flex-basis: 100%; font-size: .78em; color: var(--orei-muted); }
+
+  /* Catálogo: categorías y "ver más" */
+  .orei-pills-wrap { box-sizing: border-box; width: 100%; max-width: var(--page-width, 1440px); margin-inline: auto; padding: 4px var(--page-margin, 16px) 12px; }
+  .orei-pills { display: grid; gap: 10px; }
+  .orei-pills__row { display: flex; gap: 8px; margin: 0; padding: 2px 0 6px; list-style: none; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .orei-pills__row::-webkit-scrollbar { display: none; }
+  .orei-pills__row > li { flex: 0 0 auto; scroll-snap-align: start; }
+  .orei-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--orei-line); border-radius: 999px; background: var(--orei-white); color: var(--orei-sumi); font-size: 14px; text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s, color .15s; }
+  .orei-pill:hover { border-color: var(--orei-sumi); }
+  .orei-pill.is-active { background: var(--orei-sumi); border-color: var(--orei-sumi); color: var(--orei-white); }
+  .orei-pill__n { font-size: 12px; color: var(--orei-muted); }
+  .orei-pill.is-active .orei-pill__n { color: rgba(255,255,255,.7); }
+  .orei-pill--sub { min-height: 34px; padding: 0 12px; font-size: 13px; background: transparent; }
+  .orei-pill--sub.is-active { background: var(--orei-shu); border-color: var(--orei-shu); }
+  @media (max-width: 749px) { .orei-pills__row { margin-inline: calc(-1 * var(--page-margin, 16px)); padding-inline: var(--page-margin, 16px); } }
+  .orei-more { display: grid; justify-items: center; gap: 12px; margin: 40px auto 8px; max-width: 360px; text-align: center; }
+  .orei-more__count { margin: 0; font-size: 14px; color: var(--orei-muted); }
+  .orei-more__count strong { color: var(--orei-sumi); }
+  .orei-more__bar { width: 100%; height: 3px; border-radius: 3px; background: var(--orei-arena); overflow: hidden; }
+  .orei-more__bar span { display: block; height: 100%; background: var(--orei-shu); transition: width .4s ease; }
+  .orei-more__btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 4px; padding: 0 28px; border: 1.5px solid var(--orei-sumi); border-radius: var(--orei-radius); color: var(--orei-sumi); font-weight: 600; text-decoration: none; transition: background .15s, color .15s; }
+  .orei-more__btn:hover { background: var(--orei-sumi); color: var(--orei-white); }
+  .orei-more__spin { display: none; width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: orei-spin .7s linear infinite; }
+  .orei-more__btn.is-loading .orei-more__label { visibility: hidden; }
+  .orei-more__btn.is-loading .orei-more__spin { display: block; position: absolute; }
+  @keyframes orei-spin { to { transform: rotate(360deg); } }
+
+  /* Selección Orei */
+  .orei-badge { padding: 4px 10px; border-radius: 999px; background: var(--orei-shu); color: var(--orei-white); font-size: 12px; font-weight: 600; letter-spacing: .02em; line-height: 1.4; }
+  .orei-feat { margin: 8px 0 20px; padding: 20px; border-radius: var(--orei-radius-lg); background: var(--orei-washi); }
+  .orei-feat__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .orei-feat__eyebrow { margin: 0 0 4px; color: var(--orei-shu); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .orei-feat__title { margin: 0; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; color: var(--orei-sumi); }
+  .orei-feat__sub { margin: 6px 0 0; color: var(--orei-muted); font-size: 14px; }
+  .orei-feat__nav { display: flex; gap: 8px; flex: 0 0 auto; }
+  .orei-feat__arrow { width: 40px; height: 40px; border: 1px solid var(--orei-line); border-radius: 50%; background: var(--orei-white); color: var(--orei-sumi); font-size: 18px; cursor: pointer; }
+  .orei-feat__arrow:disabled { opacity: .35; cursor: default; }
+  .orei-feat__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 16px) / 4); gap: 16px; margin: 0; padding: 0 0 4px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .orei-feat__track::-webkit-scrollbar { display: none; }
+  .orei-feat__item { scroll-snap-align: start; }
+  .orei-feat__card { display: grid; gap: 8px; color: var(--orei-sumi); text-decoration: none; }
+  .orei-feat__img { display: block; aspect-ratio: 1; border-radius: var(--orei-radius); background: var(--orei-white); overflow: hidden; }
+  .orei-feat__img img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
+  .orei-feat__card:hover .orei-feat__img img { transform: scale(1.04); }
+  .orei-feat__name { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .orei-feat .orei-price { margin: 0; }
+  @media (max-width: 989px) { .orei-feat__track { grid-auto-columns: calc((100% - 16px) / 2.3); } }
+  @media (max-width: 749px) { .orei-feat { padding: 16px; } .orei-feat__nav { display: none; } .orei-feat__track { grid-auto-columns: 62%; gap: 12px; } }
+</style>

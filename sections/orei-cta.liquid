@@ -1,0 +1,56 @@
+<section
+  class="orei-section orei-cta orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiCtaTitle-{{ section.id }}"
+>
+  <div class="orei-container orei-cta__inner">
+    <div class="orei-cta__seal" aria-hidden="true">{% render 'orei-seal', bg: 'var(--orei-washi)', fg: 'var(--orei-shu)' %}</div>
+    <div class="orei-cta__copy">
+      <h2 id="OreiCtaTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="orei-lead">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="orei-btns">
+      {%- if section.settings.button_label != blank -%}
+        <a class="orei-btn orei-btn--primary" href="{{ section.settings.button_link | default: '/pages/cotizar' }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.button2_label != blank -%}
+        <a class="orei-btn orei-btn--ghost" href="{{ section.settings.button2_link | default: routes.all_products_collection_url }}">{{ section.settings.button2_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .orei-cta__inner { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+  @media (min-width: 990px) { .orei-cta__inner { grid-template-columns: auto 1fr auto; gap: 40px; } }
+  .orei-cta__seal { width: 72px; transform: rotate(-6deg); }
+  .orei-cta__copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Llamado final",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "¿Tienes una fecha encima?" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Fin de año, aniversario, feria u onboarding: cuéntanos la fecha y te decimos qué alcanzamos a producir." },
+    { "type": "text", "id": "button_label", "label": "Botón principal", "default": "Cotizar ahora" },
+    { "type": "url", "id": "button_link", "label": "Enlace botón principal" },
+    { "type": "text", "id": "button2_label", "label": "Botón secundario", "default": "Ver catálogo" },
+    { "type": "url", "id": "button2_link", "label": "Enlace botón secundario" },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "shu",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" },
+        { "value": "shu", "label": "Shu (bermellón)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 }
+  ],
+  "presets": [{ "name": "Orei · Llamado final" }]
+}
+{% endschema %}

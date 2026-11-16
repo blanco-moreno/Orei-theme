@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "builder": {
+      "type": "orei-kit-builder",
+      "settings": {}
+    },
+    "why": {
+      "type": "orei-why",
+      "blocks": {
+        "r1": {
+          "type": "razon",
+          "settings": {
+            "icon": "eye",
+            "title": "Ves tu logo antes de pagar",
+            "text": "Prueba tu logo en cualquier producto aquí mismo y recibe un mockup sin costo antes de aprobar."
+          }
+        },
+        "r2": {
+          "type": "razon",
+          "settings": {
+            "icon": "tag",
+            "title": "Precios a la vista",
+            "text": "Cada producto muestra su precio desde 25 unidades. Sabes cuánto cuesta sin esperar una cotización."
+          }
+        },
+        "r3": {
+          "type": "razon",
+          "settings": {
+            "icon": "pen",
+            "title": "Tu marca en manos de un diseñador",
+            "text": "Revisamos tu logo y lo adaptamos a cada técnica, bordado, láser o serigrafía, para que se vea nítido."
+          }
+        },
+        "r4": {
+          "type": "razon",
+          "settings": {
+            "icon": "refresh",
+            "title": "Stock en Chile, actualizado cada día",
+            "text": "El catálogo se sincroniza a diario con el stock disponible. Lo que ves, se puede pedir."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "layout": "compact",
+        "show_founder": false,
+        "scheme": "blanco",
+        "heading": "Por qué armar tu kit con Orei",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "builder",
+    "why"
+  ]
+}

@@ -1,0 +1,183 @@
+{%- assign step_total = section.blocks.size -%}
+<section
+  class="orei-section orei-process orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiProcessTitle-{{ section.id }}"
+>
+  <orei-parallax class="orei-process__scene"{% unless section.settings.animate %} data-static{% endunless %}>
+    <span class="orei-process__watermark" data-orei-speed="-90" aria-hidden="true" lang="ja">礼</span>
+
+    <orei-steps class="orei-container orei-process__layout" data-animate="{{ section.settings.animate }}">
+      <div class="orei-process__intro">
+        <div class="orei-head">
+          {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+          <h2 id="OreiProcessTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+          {%- if section.settings.intro != blank -%}<p class="orei-lead">{{ section.settings.intro }}</p>{%- endif -%}
+        </div>
+
+        {%- if step_total > 0 -%}
+          <div class="orei-process__meter" aria-hidden="true">
+            <span class="orei-process__big" data-orei-big>01</span>
+            <span class="orei-process__count">Paso <b data-orei-count>01</b> de {{ step_total | prepend: '0' | slice: -2, 2 }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <div class="orei-btns orei-process__cta">
+            <a class="orei-btn orei-btn--primary" href="{{ section.settings.button_link | default: '/pages/cotizar' }}">{{ section.settings.button_label }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="orei-process__timeline">
+        <div class="orei-process__track" aria-hidden="true"><span class="orei-process__fill"></span></div>
+        <ol class="orei-process__steps" role="list">
+          {%- for block in section.blocks -%}
+            <li class="orei-process__step" {{ block.shopify_attributes }}>
+              <span class="orei-process__num" aria-hidden="true">{{ forloop.index }}</span>
+              <div class="orei-process__body">
+                <h3 class="orei-h3">{{ block.settings.title }}</h3>
+                {%- if block.settings.text != blank -%}<p class="orei-text">{{ block.settings.text }}</p>{%- endif -%}
+                {%- if block.settings.time != blank -%}<p class="orei-process__time">{{ block.settings.time }}</p>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+    </orei-steps>
+  </orei-parallax>
+</section>
+
+<style>
+  .orei-process { position: relative; overflow: clip; }
+  .orei-process__scene { display: block; position: relative; }
+  .orei-process__watermark {
+    position: absolute; right: -2vw; top: 4%; z-index: 0; pointer-events: none; user-select: none;
+    font-size: clamp(260px, 38vw, 560px); line-height: 1; font-weight: 700; color: var(--o-fg); opacity: .045;
+    transform: translate3d(0, var(--orei-py, 0px), 0); will-change: transform;
+  }
+  .orei-process__layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 56px); }
+  .orei-process__intro { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .orei-process__intro .orei-head { margin-bottom: 0; }
+  .orei-process__meter { display: none; }
+
+  @media (min-width: 990px) {
+    .orei-process__layout { grid-template-columns: 0.9fr 1.1fr; gap: clamp(56px, 8vw, 112px); align-items: start; }
+    .orei-process__intro { position: sticky; top: 128px; padding-bottom: 24px; }
+    .orei-process__steps { gap: 0; }
+    .orei-process__step { min-height: clamp(220px, 36vh, 380px); }
+    .orei-process__step:last-child { min-height: 0; }
+    .orei-process__meter { display: flex; flex-direction: column; gap: 6px; }
+    .orei-process__big {
+      display: block; font-size: clamp(120px, 12vw, 176px); line-height: .85; font-weight: 700; letter-spacing: -.04em;
+      color: transparent; -webkit-text-stroke: 1.5px var(--orei-shu); font-variant-numeric: tabular-nums;
+    }
+    .orei-process__count { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--o-muted); }
+    .orei-process__count b { color: var(--o-fg); font-weight: 700; }
+  }
+
+  .orei-process__timeline { position: relative; min-width: 0; }
+  .orei-process__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(40px, 9vh, 104px); }
+  .orei-process__step { position: relative; display: grid; grid-template-columns: 44px 1fr; column-gap: clamp(18px, 3vw, 32px); }
+  .orei-process__num {
+    position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center;
+    background: var(--orei-shu); color: var(--orei-washi); font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 0 0 1.5px var(--orei-shu);
+  }
+  .orei-process__body { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; min-width: 0; }
+  .orei-process__body .orei-text { max-width: 46ch; }
+  .orei-process__time { margin: 0; font-size: 13px; color: var(--o-muted); display: inline-flex; align-items: center; gap: 8px; }
+  .orei-process__time::before { content: ""; width: 16px; height: 1px; background: currentColor; }
+
+  .orei-process__track {
+    position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; z-index: 0;
+    background: var(--o-line); border-radius: 2px; overflow: hidden;
+  }
+  .orei-process__fill {
+    position: absolute; inset: 0; background: var(--orei-shu);
+    transform-origin: top center; transform: scaleY(var(--orei-progress, 1));
+  }
+
+  .orei-scheme--shu .orei-process__num,
+  .orei-scheme--shu .orei-process__fill { background: var(--orei-sumi); box-shadow: inset 0 0 0 1.5px var(--orei-sumi); }
+  .orei-scheme--shu .orei-process__big { -webkit-text-stroke-color: var(--orei-washi); }
+
+  /* Estado animado: lo activa orei-motion.js */
+  orei-steps.is-enhanced .orei-process__num {
+    background: var(--o-bg); color: var(--o-muted); box-shadow: inset 0 0 0 1.5px var(--o-line);
+    transition: background-color .35s ease, color .35s ease, box-shadow .35s ease, transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  orei-steps.is-enhanced .is-active .orei-process__num { background: var(--orei-shu); color: var(--orei-washi); box-shadow: inset 0 0 0 1.5px var(--orei-shu); }
+  .orei-scheme--shu orei-steps.is-enhanced .is-active .orei-process__num { background: var(--orei-sumi); box-shadow: inset 0 0 0 1.5px var(--orei-sumi); }
+  orei-steps.is-enhanced .is-current .orei-process__num { transform: rotate(-8deg) scale(1.14); }
+  orei-steps.is-enhanced .orei-process__num::after {
+    content: ""; position: absolute; inset: -6px; border-radius: 12px; border: 1.5px solid var(--orei-shu); opacity: 0; transform: scale(.8);
+  }
+  orei-steps.is-enhanced .is-current .orei-process__num::after { animation: orei-ring .9s cubic-bezier(.2,.8,.2,1); }
+  @keyframes orei-ring { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.6); } }
+
+  orei-steps.is-enhanced .orei-process__body {
+    opacity: .3; transform: translateY(16px);
+    transition: opacity .6s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  orei-steps.is-enhanced .is-active .orei-process__body { opacity: 1; transform: none; }
+
+  .orei-process__big.is-swapping { animation: orei-num-swap .6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes orei-num-swap { from { opacity: 0; transform: translateY(24%); } to { opacity: 1; transform: none; } }
+
+  .orei-process__cta { margin-top: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orei-process__watermark { transform: none; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Cómo funciona",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Cómo funciona" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "De la idea a la entrega en cuatro pasos" },
+    { "type": "textarea", "id": "intro", "label": "Texto", "default": "Tú eliges, nosotros nos encargamos del resto: proveedores, personalización, control de calidad y despacho." },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Pedir mi cotización" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    { "type": "checkbox", "id": "animate", "label": "Animar al hacer scroll", "default": true, "info": "La línea avanza y cada paso se marca a medida que el visitante baja." },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "sumi",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" },
+        { "value": "shu", "label": "Shu (bermellón)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "blocks": [
+    {
+      "type": "paso",
+      "name": "Paso",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Cotiza" },
+        { "type": "textarea", "id": "text", "label": "Texto" },
+        { "type": "text", "id": "time", "label": "Plazo (opcional)" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Orei · Cómo funciona",
+      "blocks": [
+        { "type": "paso", "settings": { "title": "Cuéntanos qué necesitas", "text": "Elige productos o un kit, la cantidad y la fecha. Si no sabes qué regalar, te proponemos opciones según tu presupuesto.", "time": "Respuesta en 1 día hábil" } },
+        { "type": "paso", "settings": { "title": "Recibe tu mockup y cotización", "text": "Te enviamos una imagen con tu logo aplicado en cada producto y el precio final con IVA.", "time": "1 a 2 días hábiles" } },
+        { "type": "paso", "settings": { "title": "Aprueba y producimos", "text": "Con tu aprobación y el abono, personalizamos y revisamos cada unidad antes de despachar.", "time": "7 a 15 días hábiles según producto" } },
+        { "type": "paso", "settings": { "title": "Entregamos", "text": "Despachamos a tu oficina o directo a cada persona, en cualquier región de Chile.", "time": "Con factura electrónica" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

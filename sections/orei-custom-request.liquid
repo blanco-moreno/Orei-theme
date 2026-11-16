@@ -1,0 +1,216 @@
+{%- liquid
+  assign wa = section.settings.whatsapp | default: settings.orei_whatsapp | remove: '+' | remove: ' ' | remove: '-'
+  assign form_id = 'OreiCustom-' | append: section.id
+  assign show = true
+  case section.settings.visibility
+    when 'search_empty'
+      if search.performed != true or search.results_count > 0
+        assign show = false
+      endif
+    when 'search_results'
+      if search.performed != true or search.results_count == 0
+        assign show = false
+      endif
+  endcase
+  assign heading = section.settings.heading
+  if section.settings.visibility == 'search_empty' and search.terms != blank
+    assign terms = search.terms | escape
+    assign heading = heading | replace: '[busqueda]', terms
+  endif
+-%}
+{%- if show -%}
+<section
+  class="orei-section orei-custom orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiCustomTitle-{{ section.id }}"
+  id="a-pedido"
+>
+  <div class="orei-container">
+    <div class="orei-custom__box">
+      <div class="orei-custom__intro">
+        {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 id="OreiCustomTitle-{{ section.id }}" class="orei-h2">{{ heading }}</h2>
+        {%- if section.settings.intro != blank -%}<div class="orei-text orei-custom__lead">{{ section.settings.intro }}</div>{%- endif -%}
+        <ol class="orei-custom__steps" role="list">
+          <li><span>1</span>{{ section.settings.step_1 }}</li>
+          <li><span>2</span>{{ section.settings.step_2 }}</li>
+          <li><span>3</span>{{ section.settings.step_3 }}</li>
+        </ol>
+        {%- if wa != blank -%}
+          <a class="orei-custom__wa" href="https://wa.me/{{ wa }}?text={{ section.settings.wa_message | url_encode }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+            {{ section.settings.wa_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="orei-card orei-custom__card">
+        {%- form 'contact', id: form_id, class: 'orei-custom__form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="orei-custom__success" role="status" tabindex="-1">
+              <span class="orei-custom__seal">{% render 'orei-seal' %}</span>
+              <h3 class="orei-h3">{{ section.settings.success_title }}</h3>
+              <p class="orei-text">{{ section.settings.success_text }}</p>
+            </div>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="orei-custom__errors" role="alert">
+                <p><strong>Revisa estos campos:</strong></p>
+                <ul>
+                  {%- for field in form.errors -%}
+                    <li>{% if field == 'form' %}{{ form.errors.messages[field] }}{% else %}{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}{% endif %}</li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+            <input type="hidden" name="contact[Origen]" value="Producto a pedido">
+            <input type="hidden" name="contact[Página]" value="{{ request.path }}">
+
+            <div class="orei-field">
+              <label for="{{ form_id }}-what">¿Qué producto buscas? <span aria-hidden="true">*</span></label>
+              <textarea id="{{ form_id }}-what" name="contact[body]" required placeholder="Ej: termo de vidrio con funda de corcho, color negro, con grabado láser">{{ form.body }}</textarea>
+            </div>
+            <div class="orei-field">
+              <label for="{{ form_id }}-ref">Foto o enlace de referencia</label>
+              <input id="{{ form_id }}-ref" type="url" name="contact[Referencia]" placeholder="Enlace a una foto, Instagram, Pinterest o la web donde lo viste">
+              <small>¿Tienes una foto en el teléfono? Envíanosla con el botón "Enviar foto por WhatsApp".</small>
+            </div>
+            <div class="orei-custom__row">
+              <div class="orei-field">
+                <label for="{{ form_id }}-qty">Cantidad <span aria-hidden="true">*</span></label>
+                <select id="{{ form_id }}-qty" name="contact[Cantidad]" required>
+                  <option value="">Elige un rango</option>
+                  <option>25 a 49 unidades</option>
+                  <option>50 a 99 unidades</option>
+                  <option>100 a 249 unidades</option>
+                  <option>250 a 499 unidades</option>
+                  <option>500 o más unidades</option>
+                </select>
+              </div>
+              <div class="orei-field">
+                <label for="{{ form_id }}-budget">Presupuesto por unidad</label>
+                <select id="{{ form_id }}-budget" name="contact[Presupuesto por unidad]">
+                  <option value="">Prefiero que me propongan</option>
+                  <option>Hasta $3.000</option>
+                  <option>$3.000 a $8.000</option>
+                  <option>$8.000 a $15.000</option>
+                  <option>$15.000 a $30.000</option>
+                  <option>Más de $30.000</option>
+                </select>
+              </div>
+            </div>
+            <div class="orei-custom__row">
+              <div class="orei-field">
+                <label for="{{ form_id }}-name">Nombre <span aria-hidden="true">*</span></label>
+                <input id="{{ form_id }}-name" type="text" name="contact[Nombre]" autocomplete="name" required>
+              </div>
+              <div class="orei-field">
+                <label for="{{ form_id }}-company">Empresa</label>
+                <input id="{{ form_id }}-company" type="text" name="contact[Empresa]" autocomplete="organization">
+              </div>
+            </div>
+            <div class="orei-custom__row">
+              <div class="orei-field">
+                <label for="{{ form_id }}-email">Correo <span aria-hidden="true">*</span></label>
+                <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required spellcheck="false" autocapitalize="off" value="{{ form.email }}">
+              </div>
+              <div class="orei-field">
+                <label for="{{ form_id }}-phone">Teléfono o WhatsApp</label>
+                <input id="{{ form_id }}-phone" type="tel" name="contact[Teléfono]" autocomplete="tel" placeholder="+56 9 1234 5678">
+              </div>
+            </div>
+            <div class="orei-custom__submit">
+              <button type="submit" class="orei-btn orei-btn--primary">{{ section.settings.button_label }}</button>
+              <p class="orei-custom__legal">Te respondemos en un día hábil con opciones y precios.</p>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    try {
+      var root = document.getElementById('shopify-section-{{ section.id }}');
+      var area = root && root.querySelector('textarea[name="contact[body]"]');
+      if (!area || area.value) return;
+      var params = new URLSearchParams(window.location.search);
+      var ref = params.get('parecido');
+      {%- if section.settings.visibility == 'search_empty' and search.terms != blank %}
+      if (!ref) { area.value = {{ search.terms | json }}; return; }
+      {%- endif %}
+      if (ref) area.value = 'Algo parecido a: ' + ref + '. ';
+    } catch (e) {}
+  })();
+</script>
+{%- endif -%}
+
+<style>
+  .orei-custom__box { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; padding: clamp(24px, 4vw, 56px); border-radius: var(--orei-radius-lg); background: var(--orei-arena); }
+  .orei-scheme--arena .orei-custom__box { background: var(--orei-washi); }
+  @media (min-width: 990px) { .orei-custom__box { grid-template-columns: 0.9fr 1.1fr; } }
+  .orei-custom__intro { display: flex; flex-direction: column; gap: 18px; min-width: 0; color: var(--orei-sumi); }
+  .orei-custom__lead { font-size: 17px; }
+  .orei-custom__steps { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .orei-custom__steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; }
+  .orei-custom__steps span { flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--orei-shu); color: var(--orei-washi); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  .orei-custom__wa { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: var(--orei-radius); border: 1px solid var(--orei-sumi); color: var(--orei-sumi); font-weight: 700; font-size: 15px; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+  .orei-custom__wa:hover { background: var(--orei-sumi); color: var(--orei-washi); }
+  .orei-custom__card { padding: clamp(20px, 3vw, 36px); background: var(--orei-white); border: 1px solid var(--o-line); min-width: 0; }
+  .orei-custom__form { display: flex; flex-direction: column; gap: 16px; }
+  .orei-custom__form small { font-size: 12px; color: var(--o-muted); }
+  .orei-custom__form .orei-field textarea { min-height: 96px; }
+  .orei-custom__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+  .orei-custom__submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 4px; }
+  .orei-custom__legal { margin: 0; font-size: 13px; color: var(--o-muted); }
+  .orei-custom__errors { background: #FBE9E3; color: #7A2414; border-radius: var(--orei-radius); padding: 14px 18px; font-size: 14px; }
+  .orei-custom__errors p, .orei-custom__errors ul { margin: 0; }
+  .orei-custom__errors ul { padding-left: 18px; margin-top: 6px; }
+  .orei-custom__success { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 16px; }
+  .orei-custom__seal { width: 64px; }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Producto a pedido",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select", "id": "visibility", "label": "Cuándo mostrar", "default": "always",
+      "options": [
+        { "value": "always", "label": "Siempre" },
+        { "value": "search_empty", "label": "Solo en búsquedas sin resultados" },
+        { "value": "search_results", "label": "Solo en búsquedas con resultados" }
+      ],
+      "info": "Las opciones de búsqueda sirven solo en la plantilla de búsqueda. En el título puedes usar [busqueda] para mostrar lo que escribió el cliente."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Producto a pedido" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "¿No encontraste lo que buscabas?" },
+    { "type": "richtext", "id": "intro", "label": "Texto", "default": "<p>Trabajamos con varios proveedores en Chile. Cuéntanos qué tienes en mente y lo buscamos por ti, con tu logo.</p>" },
+    { "type": "text", "id": "step_1", "label": "Paso 1", "default": "Nos describes el producto o nos mandas una foto." },
+    { "type": "text", "id": "step_2", "label": "Paso 2", "default": "Lo buscamos y te enviamos opciones con precio." },
+    { "type": "text", "id": "step_3", "label": "Paso 3", "default": "Eliges, aplicamos tu logo y te lo despachamos." },
+    { "type": "header", "content": "WhatsApp" },
+    { "type": "text", "id": "whatsapp", "label": "Número", "info": "Si lo dejas vacío se usa el de Configuración del tema › Orei · Modo cotización." },
+    { "type": "text", "id": "wa_label", "label": "Texto del botón", "default": "Enviar foto por WhatsApp" },
+    { "type": "text", "id": "wa_message", "label": "Mensaje inicial", "default": "Hola Orei, busco este producto para mi empresa. Les mando una foto de referencia:" },
+    { "type": "header", "content": "Formulario" },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Buscar mi producto" },
+    { "type": "text", "id": "success_title", "label": "Título al enviar", "default": "¡Recibimos tu búsqueda!" },
+    { "type": "text", "id": "success_text", "label": "Texto al enviar", "default": "Te escribimos en un día hábil con las opciones que encontremos." },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "washi",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "Orei · Producto a pedido" }]
+}
+{% endschema %}

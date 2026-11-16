@@ -1,0 +1,73 @@
+{%- doc -%}
+  Orei: fila "Selección Orei" sobre el catálogo completo. Sale de la colección elegida en
+  Configuración del tema > Orei, o de la colección con handle "seleccion-orei".
+
+  @param {object} collection - The current collection
+{%- enddoc -%}
+{%- liquid
+  assign fc = settings.orei_featured_collection
+  if fc == blank
+    assign fc = collections['seleccion-orei']
+  endif
+  assign show = true
+  if fc == blank or fc.products_count == 0
+    assign show = false
+  endif
+  if current_page > 1 or current_tags != blank
+    assign show = false
+  endif
+  for f in collection.filters
+    if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank
+      assign show = false
+    endif
+  endfor
+-%}
+{%- if show -%}
+  <section class="orei-feat" aria-labelledby="orei-feat-title">
+    <div class="orei-feat__head">
+      <div>
+        <p class="orei-feat__eyebrow">{{ settings.orei_featured_label | default: 'Recomendado' }}</p>
+        <h2 id="orei-feat-title" class="orei-feat__title">{{ settings.orei_featured_title | default: fc.title }}</h2>
+        {%- if settings.orei_featured_sub != blank -%}<p class="orei-feat__sub">{{ settings.orei_featured_sub }}</p>{%- endif -%}
+      </div>
+      <div class="orei-feat__nav">
+        <button type="button" class="orei-feat__arrow" data-dir="-1" aria-label="Anterior">&#8592;</button>
+        <button type="button" class="orei-feat__arrow" data-dir="1" aria-label="Siguiente">&#8594;</button>
+      </div>
+    </div>
+    <ul class="orei-feat__track" role="list">
+      {%- for p in fc.products limit: 12 -%}
+        <li class="orei-feat__item">
+          <a href="{{ p.url }}" class="orei-feat__card">
+            <span class="orei-feat__img">
+              {%- if p.featured_image -%}
+                {{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 280px, 60vw', widths: '300, 450, 600', alt: p.title }}
+              {%- endif -%}
+            </span>
+            <span class="orei-feat__name">{{ p.title }}</span>
+            {% render 'orei-price', product_resource: p %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  <script>
+    (() => {
+      document.querySelectorAll('.orei-feat').forEach((s) => {
+        if (s.dataset.ready) return;
+        s.dataset.ready = '1';
+        const t = s.querySelector('.orei-feat__track');
+        const upd = () => {
+          const [a, b] = s.querySelectorAll('.orei-feat__arrow');
+          a.disabled = t.scrollLeft < 4;
+          b.disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+        };
+        s.querySelectorAll('.orei-feat__arrow').forEach((btn) =>
+          btn.addEventListener('click', () => t.scrollBy({ left: +btn.dataset.dir * t.clientWidth * 0.9, behavior: 'smooth' }))
+        );
+        t.addEventListener('scroll', upd, { passive: true });
+        upd();
+      });
+    })();
+  </script>
+{%- endif -%}

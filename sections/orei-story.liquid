@@ -1,0 +1,62 @@
+<section
+  class="orei-section orei-story orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiStoryTitle-{{ section.id }}"
+>
+  <div class="orei-container orei-story__grid">
+    <div class="orei-story__art" aria-hidden="true">
+      <div class="orei-story__seal">{% render 'orei-seal', variant: 'kanji' %}</div>
+      <p class="orei-story__reading"><span lang="ja">お礼</span> · o-rei</p>
+    </div>
+    <div class="orei-story__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="OreiStoryTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}<div class="orei-text orei-story__body">{{ section.settings.body }}</div>{%- endif -%}
+      {%- if section.settings.quote != blank -%}
+        <blockquote class="orei-story__quote">{{ section.settings.quote }}</blockquote>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div class="orei-btns"><a class="orei-btn orei-btn--ghost" href="{{ section.settings.button_link | default: '/pages/nosotros' }}">{{ section.settings.button_label }}</a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .orei-story__grid { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  @media (min-width: 900px) { .orei-story__grid { grid-template-columns: 0.8fr 1.2fr; } }
+  .orei-story__art { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .orei-story__seal { width: min(280px, 60%); transform: rotate(-4deg); }
+  .orei-story__reading { margin: 0; font-size: 14px; letter-spacing: .3em; color: var(--o-muted); }
+  .orei-story__copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .orei-story__body { font-size: 17px; max-width: 60ch; }
+  .orei-story__quote { margin: 0; padding-left: 20px; border-left: 3px solid var(--orei-shu); font-size: 18px; line-height: 1.6; color: var(--o-fg); max-width: 55ch; }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Historia",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Por qué Orei" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "En Japón, el regalo que dice gracias tiene nombre" },
+    { "type": "richtext", "id": "body", "label": "Texto", "default": "<p>Orei (お礼) significa agradecimiento, y también es el regalo que se entrega para dar las gracias: a un cliente que confió en ti, a un equipo que se la jugó, a alguien que te abrió una puerta.</p><p>Eso es lo que hacemos. Te ayudamos a agradecer con objetos útiles, bien hechos y con tu marca, para que el gracias se quede en el escritorio de quien lo recibe.</p>" },
+    { "type": "textarea", "id": "quote", "label": "Cita destacada", "default": "Un buen regalo corporativo no se guarda en un cajón. Se usa todos los días y te recuerda a quien lo dio." },
+    { "type": "text", "id": "button_label", "label": "Botón (opcional)", "default": "Conoce Orei" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "washi",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" },
+        { "value": "shu", "label": "Shu (bermellón)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "presets": [{ "name": "Orei · Historia" }]
+}
+{% endschema %}

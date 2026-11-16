@@ -1,0 +1,105 @@
+<section
+  class="orei-section orei-faq orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiFaqTitle-{{ section.id }}"
+>
+  <div class="orei-container orei-faq__grid">
+    <div class="orei-head orei-faq__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="OreiFaqTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<div class="orei-text">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <div class="orei-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="orei-faq__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>
+            <span>{{ block.settings.question }}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="orei-text orei-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    {
+      "@type": "Question",
+      "name": {{ block.settings.question | json }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+
+<style>
+  .orei-faq__grid { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 5vw, 64px); }
+  @media (min-width: 990px) { .orei-faq__grid { grid-template-columns: 0.8fr 1.2fr; } .orei-faq__head { position: sticky; top: calc(var(--header-height, 80px) + 24px); align-self: start; } }
+  .orei-faq__list { border-top: 1px solid var(--o-line); min-width: 0; }
+  .orei-faq__item { border-bottom: 1px solid var(--o-line); }
+  .orei-faq__item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 17px; font-weight: 700; color: var(--o-fg); }
+  .orei-faq__item summary::-webkit-details-marker { display: none; }
+  .orei-faq__item summary:focus-visible { outline: 3px solid var(--orei-kin); outline-offset: 4px; }
+  .orei-faq__item summary svg { width: 18px; height: 18px; flex: none; transition: transform .25s ease; color: var(--orei-shu); }
+  .orei-faq__item[open] summary svg { transform: rotate(180deg); }
+  .orei-faq__answer { padding: 0 0 24px; max-width: 65ch; }
+  @media (prefers-reduced-motion: reduce) { .orei-faq__item summary svg { transition: none; } }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Preguntas",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Preguntas frecuentes" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Lo que nos preguntan antes de cotizar" },
+    { "type": "richtext", "id": "intro", "label": "Texto", "default": "<p>¿No encuentras tu respuesta? Escríbenos a hola@orei.cl.</p>" },
+    { "type": "checkbox", "id": "open_first", "label": "Abrir la primera pregunta", "default": true },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "blanco",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pregunta", "default": "¿Cuál es el pedido mínimo?" },
+        { "type": "richtext", "id": "answer", "label": "Respuesta", "default": "<p>Depende del producto, pero en la mayoría trabajamos desde 25 unidades.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Orei · Preguntas",
+      "blocks": [
+        { "type": "pregunta", "settings": { "question": "¿Cuál es el pedido mínimo?", "answer": "<p>Depende del producto y de la técnica de personalización. En la mayoría de los artículos trabajamos desde 25 unidades. Si necesitas menos, consúltanos y buscamos una alternativa.</p>" } },
+        { "type": "pregunta", "settings": { "question": "¿Cuánto se demora un pedido?", "answer": "<p>Entre 7 y 15 días hábiles desde que apruebas el mockup y recibimos el abono. Algunos productos importados o técnicas especiales pueden tardar más; te lo indicamos en la cotización.</p>" } },
+        { "type": "pregunta", "settings": { "question": "¿Puedo ver cómo queda mi logo antes de producir?", "answer": "<p>Sí. Antes de producir te enviamos un mockup digital con tu logo aplicado en cada producto. Solo producimos cuando lo apruebas por escrito.</p>" } },
+        { "type": "pregunta", "settings": { "question": "¿Qué técnicas de personalización usan?", "answer": "<p>Serigrafía, tampografía, grabado láser, bordado, sublimación e impresión UV, según el material de cada producto. Te recomendamos la que mejor se ve y más dura.</p>" } },
+        { "type": "pregunta", "settings": { "question": "¿Emiten factura?", "answer": "<p>Sí, emitimos factura electrónica a nombre de tu empresa. Todos los precios de la cotización se indican con IVA.</p>" } },
+        { "type": "pregunta", "settings": { "question": "¿Cómo se paga?", "answer": "<p>Trabajamos con un abono del 50% para iniciar la producción y el saldo contra entrega. Aceptamos transferencia bancaria y pago con tarjeta.</p>" } },
+        { "type": "pregunta", "settings": { "question": "¿Despachan a regiones?", "answer": "<p>Sí, despachamos a todo Chile. El costo y el plazo dependen de la comuna y del volumen, y se incluyen en tu cotización.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

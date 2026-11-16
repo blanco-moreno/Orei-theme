@@ -1,0 +1,124 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "header": {
+      "type": "orei-page-header",
+      "settings": {
+        "eyebrow": "Ayuda",
+        "heading": "Preguntas frecuentes"
+      }
+    },
+    "faq": {
+      "type": "orei-faq",
+      "blocks": {
+        "f1": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuál es el pedido mínimo?",
+            "answer": "<p>Depende del producto y de la técnica de personalización. En la mayoría de los artículos trabajamos desde 25 unidades. Si necesitas menos, consúltanos y buscamos una alternativa.</p>"
+          }
+        },
+        "f2": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuánto se demora un pedido?",
+            "answer": "<p>Entre 7 y 15 días hábiles desde que apruebas el mockup y recibimos el abono. Algunos productos o técnicas especiales pueden tardar más; te lo indicamos en la cotización.</p>"
+          }
+        },
+        "f3": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Puedo ver cómo queda mi logo antes de producir?",
+            "answer": "<p>Sí. Antes de producir te enviamos un mockup digital con tu logo aplicado en cada producto. Solo producimos cuando lo apruebas por escrito.</p>"
+          }
+        },
+        "f4": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Emiten factura?",
+            "answer": "<p>Sí, emitimos factura electrónica a nombre de tu empresa. Los precios de la cotización se indican con IVA.</p>"
+          }
+        },
+        "f5": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Despachan a regiones?",
+            "answer": "<p>Sí, despachamos a todo Chile. El costo y el plazo dependen de la comuna y del volumen, y se incluyen en tu cotización.</p>"
+          }
+        },
+        "f6": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Qué técnicas de personalización usan?",
+            "answer": "<p>Serigrafía, tampografía, grabado láser, bordado, sublimación e impresión UV, según el material de cada producto. Te recomendamos la que mejor se ve y más dura.</p>"
+          }
+        },
+        "f7": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo se paga?",
+            "answer": "<p>Trabajamos con un abono del 50% para iniciar la producción y el saldo contra entrega. Aceptamos transferencia bancaria y pago con tarjeta.</p>"
+          }
+        },
+        "f8": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Necesito mi logo en un formato especial?",
+            "answer": "<p>Lo ideal es en vector (AI, PDF o SVG). Si solo tienes una imagen, revisamos si sirve; si no, te ayudamos a vectorizarlo.</p>"
+          }
+        },
+        "f9": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Pueden despachar a cada persona por separado?",
+            "answer": "<p>Sí. Nos envías una planilla con los nombres y direcciones y entregamos cada regalo por separado, ideal para equipos remotos.</p>"
+          }
+        },
+        "f10": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Puedo cambiar productos de un kit?",
+            "answer": "<p>Sí, los kits son una base. Puedes quitar, sumar o reemplazar productos y ajustar el empaque.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Todo sobre tu pedido",
+        "scheme": "washi"
+      }
+    },
+    "cta": {
+      "type": "orei-cta",
+      "settings": {
+        "heading": "¿Te quedó alguna duda?",
+        "text": "Escríbenos y te respondemos en un día hábil.",
+        "button2_label": ""
+      }
+    }
+  },
+  "order": [
+    "header",
+    "faq",
+    "cta"
+  ]
+}

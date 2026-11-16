@@ -1,0 +1,171 @@
+{%- comment -%}
+  Orei · Arma tu kit: lógica compartida.
+  - Guarda la selección del visitante en su navegador (localStorage, con respaldo en memoria).
+  - Maneja los botones [data-orei-kit-add] de tarjetas y fichas.
+  - Muestra la barra flotante "Mi kit" en el lado opuesto al botón de WhatsApp.
+  Se renderiza una vez desde layout/theme.liquid.
+{%- endcomment -%}
+{%- if settings.orei_kit_enabled -%}
+  {%- liquid
+    assign kit_url = settings.orei_kit_page | default: '/pages/arma-tu-kit'
+    assign side = 'left'
+    if settings.orei_wa_float_side == 'left'
+      assign side = 'right'
+    endif
+    assign on_kit_page = false
+    if request.path == kit_url
+      assign on_kit_page = true
+    endif
+  -%}
+  {%- unless on_kit_page -%}
+    <a class="orei-kitbar orei-kitbar--{{ side }}" href="{{ kit_url }}" data-orei-kitbar hidden>
+      <span class="orei-kitbar__icon" aria-hidden="true">{% render 'orei-icon', name: 'gift' %}</span>
+      <span class="orei-kitbar__text">
+        <strong>Mi kit · <span data-orei-kit-count>0</span> <span data-orei-kit-noun>productos</span></strong>
+        <small data-orei-kit-sum></small>
+      </span>
+      <span class="orei-kitbar__go">Ver kit <span aria-hidden="true">→</span></span>
+    </a>
+  {%- endunless -%}
+  <div class="orei-kit-toast" role="status" aria-live="polite" data-orei-kit-toast hidden></div>
+
+  <style>
+    .orei-kit-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1.5px solid var(--orei-sumi); border-radius: 999px; background: var(--orei-white); color: var(--orei-sumi); font: 600 13px/1 var(--orei-font); cursor: pointer; transition: background .15s, color .15s, border-color .15s; white-space: nowrap; }
+    .orei-kit-add:hover { background: var(--orei-sumi); color: var(--orei-white); }
+    .orei-kit-add:focus-visible { outline: 3px solid var(--orei-kin); outline-offset: 2px; }
+    .orei-kit-add .orei-icon, .card-gallery .orei-kit-add .orei-icon { display: block; width: 15px !important; height: 15px !important; flex: none; }
+    .orei-kit-add__off, .orei-kit-add__on { display: inline-flex; align-items: center; gap: 5px; line-height: 1; }
+    .orei-kit-add.is-in { background: var(--orei-shu); border-color: var(--orei-shu); color: var(--orei-white); }
+    .orei-kit-add__on { display: none; }
+    .orei-kit-add.is-in .orei-kit-add__on { display: inline-flex; }
+    .orei-kit-add.is-in .orei-kit-add__off { display: none; }
+    .orei-kit-add--card { position: absolute; z-index: var(--layer-raised, 2); right: 10px; bottom: 10px; min-height: 32px; padding: 0 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(34,32,29,.12); pointer-events: auto; }
+    .orei-kit-add--page { width: 100%; min-height: 46px; font-size: 15px; border-radius: var(--orei-radius); margin: 4px 0 16px; }
+    .orei-kitbar { position: fixed; z-index: 59; bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 110px); padding: 8px 8px 8px 8px; border-radius: 999px; background: var(--orei-white); color: var(--orei-sumi); border: 1px solid var(--orei-line); box-shadow: 0 10px 30px rgba(34,32,29,.18); text-decoration: none; font-family: var(--orei-font); animation: orei-kitbar-in .35s ease both; }
+    .orei-kitbar[hidden] { display: none; }
+    .orei-kitbar--left { left: 20px; }
+    .orei-kitbar--right { right: 20px; }
+    .orei-kitbar__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--orei-shu); color: var(--orei-white); flex: none; }
+    .orei-kitbar__icon svg { width: 22px; height: 22px; }
+    .orei-kitbar__text { display: grid; line-height: 1.2; min-width: 0; }
+    .orei-kitbar__text strong { font-size: 14px; white-space: nowrap; }
+    .orei-kitbar__text small { font-size: 12px; color: var(--orei-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .orei-kitbar__go { display: none; padding: 10px 16px; border-radius: 999px; background: var(--orei-sumi); color: var(--orei-white); font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .orei-kitbar:hover .orei-kitbar__go { background: #000; }
+    .orei-kitbar.is-bump { animation: orei-kitbar-bump .4s ease; }
+    @media (min-width: 750px) { .orei-kitbar { bottom: 28px; } .orei-kitbar--left { left: 28px; } .orei-kitbar--right { right: 28px; } .orei-kitbar__go { display: inline-block; } }
+    .orei-kit-toast { position: fixed; z-index: 61; left: 50%; top: 20px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; background: var(--orei-sumi); color: var(--orei-washi); font: 500 14px/1.3 var(--orei-font); box-shadow: 0 10px 30px rgba(34,32,29,.25); }
+    .orei-kit-toast[hidden] { display: none; }
+    @keyframes orei-kitbar-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes orei-kitbar-bump { 40% { transform: scale(1.05); } }
+    @media (prefers-reduced-motion: reduce) { .orei-kitbar, .orei-kitbar.is-bump { animation: none; } }
+    @media print { .orei-kitbar, .orei-kit-toast { display: none; } }
+  </style>
+
+  <script>
+    (() => {
+      if (window.OreiKit) return;
+      const KEY = 'orei-kit-v1';
+      const MAX = 8;
+      let mem = { items: [], q: 25 };
+      const read = () => {
+        try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.items)) mem = s; } catch (e) {}
+        return mem;
+      };
+      const write = (s) => {
+        mem = s;
+        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+        window.dispatchEvent(new CustomEvent('orei-kit:change', { detail: s }));
+      };
+      const priceAt = (tramos, q) => {
+        if (!Array.isArray(tramos) || !tramos.length) return 0;
+        let p = tramos[0][1];
+        for (const t of tramos) if (q >= t[0]) p = t[1];
+        return p;
+      };
+      const money = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+      const perKit = (s) => s.items.reduce((a, it) => a + priceAt(it.p, s.q || 25), 0);
+      const has = (h) => read().items.some((it) => it.h === h);
+
+      const api = {
+        get: () => read(),
+        has,
+        priceAt,
+        money,
+        perKit: () => perKit(read()),
+        add(item) {
+          const s = read();
+          if (s.items.some((it) => it.h === item.h)) return 'dup';
+          if (s.items.length >= MAX) return 'full';
+          s.items.push(item);
+          write(s);
+          return 'ok';
+        },
+        remove(h) { const s = read(); s.items = s.items.filter((it) => it.h !== h); write(s); },
+        setQ(q) { const s = read(); s.q = Math.max(1, parseInt(q, 10) || 25); write(s); },
+        clear() { write({ items: [], q: 25 }); },
+        MAX,
+      };
+      window.OreiKit = api;
+
+      const toastEl = document.querySelector('[data-orei-kit-toast]');
+      let toastT;
+      const toast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastT);
+        toastT = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      };
+
+      const fromBtn = (b) => {
+        let tramos = [];
+        try { tramos = JSON.parse(b.dataset.tramos || '[]'); } catch (e) {}
+        return { h: b.dataset.handle, t: b.dataset.title, u: b.dataset.url, i: b.dataset.img, p: tramos };
+      };
+
+      const syncButtons = () => {
+        document.querySelectorAll('[data-orei-kit-add]').forEach((b) => {
+          const on = has(b.dataset.handle);
+          b.classList.toggle('is-in', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      };
+
+      const syncBar = (bump) => {
+        const bar = document.querySelector('[data-orei-kitbar]');
+        if (!bar) return;
+        const s = read();
+        const n = s.items.length;
+        bar.hidden = n === 0;
+        bar.querySelector('[data-orei-kit-count]').textContent = n;
+        bar.querySelector('[data-orei-kit-noun]').textContent = n === 1 ? 'producto' : 'productos';
+        const pk = perKit(s);
+        bar.querySelector('[data-orei-kit-sum]').textContent = pk ? 'Aprox. ' + money(pk) + ' + IVA por kit' : 'Toca para revisar tu kit';
+        if (bump) { bar.classList.remove('is-bump'); void bar.offsetWidth; bar.classList.add('is-bump'); }
+      };
+
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-orei-kit-add]');
+        if (!b) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const h = b.dataset.handle;
+        if (has(h)) {
+          api.remove(h);
+          toast('Quitado de tu kit');
+          return;
+        }
+        const r = api.add(fromBtn(b));
+        if (r === 'full') toast('Tu kit ya tiene ' + MAX + ' productos. Quita uno para agregar otro.');
+        else toast('Agregado a tu kit · ' + read().items.length + ' de ' + MAX);
+      }, true);
+
+      window.addEventListener('orei-kit:change', () => { syncButtons(); syncBar(true); });
+      window.addEventListener('storage', (e) => { if (e.key === KEY) { syncButtons(); syncBar(false); } });
+      const init = () => { syncButtons(); syncBar(false); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+      new MutationObserver(() => syncButtons()).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+{%- endif -%}

@@ -1,0 +1,148 @@
+{%- liquid
+  assign wa = settings.orei_whatsapp | default: '+56 9 9586 3946' | remove: '+' | remove: ' ' | remove: '-'
+  assign compact = false
+  if section.settings.layout == 'compact'
+    assign compact = true
+  endif
+-%}
+<section
+  class="orei-section orei-why{% if compact %} orei-why--compact{% endif %} orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiWhyTitle-{{ section.id }}"
+>
+  <div class="orei-container">
+    <div class="orei-why__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="OreiWhyTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank and compact == false -%}<p class="orei-lead">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+
+    <ul class="orei-why__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="orei-why__item" {{ block.shopify_attributes }}>
+          <span class="orei-why__icon">{% render 'orei-icon', name: block.settings.icon %}</span>
+          <h3 class="orei-why__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}<p class="orei-why__text">{{ block.settings.text }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.show_founder -%}
+      <div class="orei-why__founder">
+        <span class="orei-why__avatar">
+          {%- if settings.orei_founder_photo != blank -%}
+            {{ settings.orei_founder_photo | image_url: width: 160 | image_tag: loading: 'lazy', alt: settings.orei_founder_name, width: 80, height: 80 }}
+          {%- else -%}
+            <span class="orei-why__initials" aria-hidden="true">{{ settings.orei_founder_name | default: 'Orei' | split: ' ' | first | slice: 0 }}{{ settings.orei_founder_name | default: 'Orei' | split: ' ' | last | slice: 0 }}</span>
+          {%- endif -%}
+        </span>
+        <p class="orei-why__founder-text">
+          {{ section.settings.founder_text | default: 'Te atiende directamente el fundador, de la cotización a la entrega.' }}
+          <span class="orei-why__founder-name">{{ settings.orei_founder_name }}{% if settings.orei_founder_role != blank %}, {{ settings.orei_founder_role }}{% endif %}</span>
+        </p>
+        <div class="orei-btns">
+          {%- if section.settings.button_label != blank -%}
+            <a class="orei-btn orei-btn--primary" href="{{ section.settings.button_link | default: '/pages/cotizar' }}">{{ section.settings.button_label }}</a>
+          {%- endif -%}
+          {%- if wa != blank -%}
+            <a class="orei-btn orei-btn--ghost" href="https://wa.me/{{ wa }}?text={{ 'Hola Sergio, quiero cotizar regalos corporativos' | url_encode }}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .orei-why__head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 48px); max-width: 720px; }
+  .orei-why__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .orei-why__item { display: grid; align-content: start; gap: 10px; padding: 24px; border-radius: var(--orei-radius-lg); background: var(--o-card); border: 1px solid var(--o-line); min-width: 0; }
+  .orei-why__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--o-bg); color: var(--orei-shu); }
+  .orei-scheme--sumi .orei-why__icon, .orei-scheme--shu .orei-why__icon { color: var(--o-fg); }
+  .orei-why__icon .orei-icon { width: 24px; height: 24px; }
+  .orei-why__title { margin: 4px 0 0; font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--o-fg); }
+  .orei-why__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--o-soft); }
+  .orei-why__founder { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px 20px; margin-top: 24px; padding: 20px 24px; border-radius: var(--orei-radius-lg); background: var(--o-card); border: 1px solid var(--o-line); }
+  .orei-why__founder .orei-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (min-width: 900px) { .orei-why__founder { grid-template-columns: auto 1fr auto; } .orei-why__founder .orei-btns { grid-column: auto; } }
+  .orei-why__avatar { display: block; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--orei-arena); flex: none; }
+  .orei-why__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .orei-why__initials { display: grid; place-items: center; width: 100%; height: 100%; font-size: 22px; font-weight: 700; color: var(--orei-sumi); }
+  .orei-why__founder-text { margin: 0; font-size: 16px; line-height: 1.5; color: var(--o-fg); }
+  .orei-why__founder-name { display: block; margin-top: 2px; font-size: 14px; color: var(--o-muted); }
+  @media (max-width: 749px) {
+    .orei-why__grid { gap: 10px; }
+    .orei-why__item { grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; padding: 16px; }
+    .orei-why__icon { grid-row: span 2; width: 40px; height: 40px; }
+    .orei-why__title { margin: 0; font-size: 16px; }
+    .orei-why__text { font-size: 14px; }
+  }
+  .orei-why--compact .orei-why__head { margin-bottom: 20px; }
+  .orei-why--compact .orei-why__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  .orei-why--compact .orei-why__item { padding: 16px; gap: 6px; }
+  .orei-why--compact .orei-why__icon { width: 36px; height: 36px; border-radius: 10px; }
+  .orei-why--compact .orei-why__icon .orei-icon { width: 20px; height: 20px; }
+  .orei-why--compact .orei-why__title { font-size: 15px; margin: 0; }
+  .orei-why--compact .orei-why__text { font-size: 14px; }
+  .orei-why--compact .orei-h2 { font-size: clamp(22px, 2.6vw, 30px); }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Por qué elegirnos",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Por qué elegirnos" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Regalos con tu marca, sin sorpresas" },
+    { "type": "textarea", "id": "intro", "label": "Bajada", "default": "Sabes cómo queda, cuánto cuesta y cuándo llega antes de pagar un peso." },
+    { "type": "select", "id": "layout", "label": "Formato", "default": "full", "options": [
+      { "value": "full", "label": "Completo" },
+      { "value": "compact", "label": "Compacto (para fichas de producto)" }
+    ] },
+    { "type": "header", "content": "Fundador" },
+    { "type": "checkbox", "id": "show_founder", "label": "Mostrar franja del fundador", "default": true, "info": "La foto y el nombre se configuran en Configuración del tema > Orei · Fundador." },
+    { "type": "text", "id": "founder_text", "label": "Texto de la franja", "default": "Te atiende directamente el fundador, de la cotización a la entrega." },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Cotizar ahora" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    { "type": "header", "content": "Diseño" },
+    { "type": "select", "id": "scheme", "label": "Color de fondo", "default": "washi", "options": [
+      { "value": "washi", "label": "Washi (papel)" },
+      { "value": "blanco", "label": "Blanco" },
+      { "value": "arena", "label": "Arena" },
+      { "value": "sumi", "label": "Sumi (tinta)" },
+      { "value": "shu", "label": "Shu (bermellón)" }
+    ] },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "razon",
+      "name": "Razón",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícono", "default": "eye", "options": [
+          { "value": "eye", "label": "Ojo" }, { "value": "tag", "label": "Etiqueta de precio" }, { "value": "pen", "label": "Lápiz" },
+          { "value": "refresh", "label": "Actualizar" }, { "value": "chat", "label": "Conversación" }, { "value": "doc", "label": "Documento" },
+          { "value": "truck", "label": "Despacho" }, { "value": "gift", "label": "Regalo" }, { "value": "clock", "label": "Reloj" }, { "value": "box", "label": "Caja" }
+        ] },
+        { "type": "text", "id": "title", "label": "Título", "default": "Ves tu logo antes de pagar" },
+        { "type": "textarea", "id": "text", "label": "Texto" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Orei · Por qué elegirnos",
+      "blocks": [
+        { "type": "razon", "settings": { "icon": "eye", "title": "Ves tu logo antes de pagar", "text": "Prueba tu logo en cualquier producto aquí mismo y recibe un mockup sin costo antes de aprobar." } },
+        { "type": "razon", "settings": { "icon": "tag", "title": "Precios a la vista", "text": "Cada producto muestra su precio desde 25 unidades. Sabes cuánto cuesta sin esperar una cotización." } },
+        { "type": "razon", "settings": { "icon": "pen", "title": "Tu marca en manos de un diseñador", "text": "Revisamos tu logo y lo adaptamos a cada técnica, bordado, láser o serigrafía, para que se vea nítido." } },
+        { "type": "razon", "settings": { "icon": "refresh", "title": "Stock en Chile, actualizado cada día", "text": "El catálogo se sincroniza a diario con el stock disponible. Lo que ves, se puede pedir." } },
+        { "type": "razon", "settings": { "icon": "chat", "title": "Un solo contacto", "text": "Hablas con una persona, por WhatsApp o correo, desde la primera pregunta hasta la entrega." } },
+        { "type": "razon", "settings": { "icon": "doc", "title": "Factura y plazos claros", "text": "Factura electrónica y entrega en 7 a 15 días hábiles según el producto, confirmados al cotizar." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

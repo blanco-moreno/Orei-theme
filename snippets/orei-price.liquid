@@ -1,0 +1,18 @@
+{%- doc -%}
+  Precio "desde" de Orei en modo cotización. Lo calcula cada noche el sync de Zecat
+  y lo guarda en product.metafields.custom.precio_tramos como JSON:
+  {"min":25,"u":"unidades","t":[[25,1990],[50,1790],[100,1690]]} (pesos sin IVA, por unidad).
+
+  @param {product} product_resource
+{%- enddoc -%}
+{%- assign pt = product_resource.metafields.custom.precio_tramos.value -%}
+{%- if pt != blank and pt.t != blank -%}
+  {%- assign first = pt.t | first -%}
+  {%- assign desde = first[1] | times: 100 -%}
+  <div class="orei-price" ref="priceContainer">
+    <span class="orei-price__from">Desde</span>
+    <span class="orei-price__amount">{{ desde | money_without_trailing_zeros }}</span>
+    <span class="orei-price__tax">+ IVA c/u</span>
+    <small class="orei-price__note">en {{ pt.min }} {{ pt.u | default: 'unidades' }}{% if pt.l == 1 %} con tu logo{% endif %}</small>
+  </div>
+{%- endif -%}

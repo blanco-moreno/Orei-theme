@@ -1,0 +1,75 @@
+{%- doc -%}
+  Orei: "Ver más productos" con contador y barra de progreso. Reemplaza la paginación numerada.
+  Sin JavaScript el botón sigue siendo un enlace a la página siguiente.
+
+  @param {object} paginate - The paginate object
+  @param {object} section - The section object
+{%- enddoc -%}
+{%- liquid
+  assign shown = paginate.current_offset | plus: paginate.page_size
+  if shown > paginate.items
+    assign shown = paginate.items
+  endif
+  assign pct = shown | times: 100 | divided_by: paginate.items
+-%}
+{%- if paginate.items > 0 -%}
+  <div class="orei-more" data-orei-more data-section="{{ section.id }}" data-total="{{ paginate.items }}">
+    <p class="orei-more__count" aria-live="polite">
+      Mostrando <strong data-orei-shown>{{ shown }}</strong> de {{ paginate.items }} productos
+    </p>
+    <div class="orei-more__bar" aria-hidden="true"><span data-orei-bar style="width: {{ pct }}%"></span></div>
+    {%- if paginate.next -%}
+      <a class="orei-more__btn" href="{{ paginate.next.url }}" data-orei-next>
+        <span class="orei-more__label">Ver más productos</span>
+        <span class="orei-more__spin" aria-hidden="true"></span>
+      </a>
+    {%- endif -%}
+  </div>
+  <noscript>{% render 'pagination-controls', paginate: paginate %}</noscript>
+{%- endif -%}
+<script>
+  (() => {
+    if (window.__oreiMore) return;
+    window.__oreiMore = true;
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-orei-next]');
+      if (!btn || btn.dataset.loading) return;
+      const box = btn.closest('[data-orei-more]');
+      const wrap = box && box.closest('#ResultsList');
+      const grid = wrap && wrap.querySelector('ul.product-grid');
+      if (!grid) return;
+      e.preventDefault();
+      btn.dataset.loading = '1';
+      btn.classList.add('is-loading');
+      try {
+        const url = new URL(btn.href, location.origin);
+        url.searchParams.set('section_id', box.dataset.section);
+        const html = await (await fetch(url)).text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const items = doc.querySelectorAll('ul.product-grid > li');
+        const first = items[0] ? items[0].id : null;
+        items.forEach((li) => grid.appendChild(document.importNode(li, true)));
+        const total = +box.dataset.total;
+        const shown = Math.min(grid.querySelectorAll(':scope > li').length, total);
+        box.querySelector('[data-orei-shown]').textContent = shown;
+        box.querySelector('[data-orei-bar]').style.width = Math.round((shown * 100) / total) + '%';
+        const next = doc.querySelector('[data-orei-next]');
+        if (next) {
+          btn.href = next.getAttribute('href');
+        } else {
+          btn.remove();
+        }
+        if (first) {
+          const el = document.getElementById(first);
+          const link = el && el.querySelector('a[href]');
+          if (link) link.focus({ preventScroll: true });
+        }
+      } catch (err) {
+        location.href = btn.href;
+        return;
+      }
+      delete btn.dataset.loading;
+      btn.classList.remove('is-loading');
+    });
+  })();
+</script>

@@ -1,0 +1,100 @@
+{%- liquid
+  assign nav_menu = linklists[section.settings.menu_nav]
+  assign legal_menu = linklists[section.settings.menu_legal]
+-%}
+<footer class="orei-section orei-footer orei-scheme--sumi" style="--o-pad-top: 72px; --o-pad-bottom: 40px;">
+  <div class="orei-container">
+    <div class="orei-footer__top">
+      <div class="orei-footer__brand">
+        <a href="{{ routes.root_url }}" class="orei-footer__logo" aria-label="{{ shop.name }}, inicio">
+          {% render 'orei-logo', ink: 'var(--orei-washi)', label: shop.name %}
+        </a>
+        {%- if section.settings.tagline != blank -%}<p class="orei-text">{{ section.settings.tagline }}</p>{%- endif -%}
+        <a class="orei-btn orei-btn--primary" href="{{ section.settings.cta_link | default: '/pages/cotizar' }}">{{ section.settings.cta_label }}</a>
+      </div>
+
+      <nav class="orei-footer__col" aria-label="{{ section.settings.nav_title | escape }}">
+        <p class="orei-footer__title">{{ section.settings.nav_title }}</p>
+        <ul role="list">
+          {%- if nav_menu.links.size > 0 -%}
+            {%- for link in nav_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.all_products_collection_url }}">Catálogo</a></li>
+            <li><a href="/pages/como-funciona">Cómo funciona</a></li>
+            <li><a href="/pages/nosotros">Nosotros</a></li>
+            <li><a href="/pages/preguntas-frecuentes">Preguntas frecuentes</a></li>
+            <li><a href="/pages/cotizar">Cotizar</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <nav class="orei-footer__col" aria-label="{{ section.settings.legal_title | escape }}">
+        <p class="orei-footer__title">{{ section.settings.legal_title }}</p>
+        <ul role="list">
+          {%- if legal_menu.links.size > 0 -%}
+            {%- for link in legal_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          {%- else -%}
+            <li><a href="/pages/terminos-y-condiciones">Términos y condiciones</a></li>
+            <li><a href="/pages/politica-de-privacidad">Política de privacidad</a></li>
+            <li><a href="/pages/despachos">Despachos</a></li>
+            <li><a href="/pages/cambios-y-devoluciones">Cambios y devoluciones</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <div class="orei-footer__col">
+        <p class="orei-footer__title">Contacto</p>
+        <ul role="list">
+          {%- if section.settings.email != blank -%}<li><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></li>{%- endif -%}
+          {%- if section.settings.phone != blank -%}<li><a href="https://wa.me/{{ section.settings.phone | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">WhatsApp {{ section.settings.phone }}</a></li>{%- endif -%}
+          {%- if section.settings.instagram != blank -%}<li><a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{%- endif -%}
+          {%- if section.settings.linkedin != blank -%}<li><a href="{{ section.settings.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>{%- endif -%}
+        </ul>
+      </div>
+    </div>
+
+    <div class="orei-footer__bottom">
+      <div class="orei-footer__legal-id">{{ section.settings.company }}</div>
+      <p class="orei-footer__copy">© {{ 'now' | date: '%Y' }} {{ shop.name }}. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .orei-footer a { color: var(--o-soft); text-decoration: none; }
+  .orei-footer a:hover { color: var(--o-fg); text-decoration: underline; text-underline-offset: 3px; }
+  .orei-footer .orei-btn--primary { color: var(--orei-washi); }
+  .orei-footer .orei-btn--primary:hover { text-decoration: none; }
+  .orei-footer__top { display: grid; grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--o-line); }
+  @media (min-width: 750px) { .orei-footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .orei-footer__brand { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .orei-footer__top { grid-template-columns: 1.6fr 1fr 1fr 1fr; } .orei-footer__brand { grid-column: auto; } }
+  .orei-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 360px; }
+  .orei-footer__logo { display: block; width: 140px; }
+  .orei-footer__col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .orei-footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .orei-footer__title { margin: 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--o-muted); }
+  .orei-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; font-size: 13px; color: var(--o-muted); }
+  .orei-footer__bottom p { margin: 0; }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Pie de página",
+  "tag": "div",
+  "settings": [
+    { "type": "textarea", "id": "tagline", "label": "Frase", "default": "Regalos corporativos y merchandising con tu marca. Un gracias, con sello propio." },
+    { "type": "text", "id": "cta_label", "label": "Botón", "default": "Cotizar" },
+    { "type": "url", "id": "cta_link", "label": "Enlace del botón" },
+    { "type": "text", "id": "nav_title", "label": "Título navegación", "default": "Orei" },
+    { "type": "link_list", "id": "menu_nav", "label": "Menú navegación" },
+    { "type": "text", "id": "legal_title", "label": "Título legal", "default": "Legal" },
+    { "type": "link_list", "id": "menu_legal", "label": "Menú legal" },
+    { "type": "text", "id": "email", "label": "Correo", "default": "hola@orei.cl" },
+    { "type": "text", "id": "phone", "label": "WhatsApp", "default": "+56 9 9586 3946" },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "linkedin", "label": "LinkedIn" },
+    { "type": "text", "id": "company", "label": "Razón social y RUT", "default": "Comercializadora Indahouse SpA · RUT 77.750.436-3 · Providencia, Santiago" }
+  ],
+  "presets": [{ "name": "Orei · Pie de página" }]
+}
+{% endschema %}

@@ -1,0 +1,86 @@
+{%- liquid
+  assign legal_menu = linklists[section.settings.menu]
+-%}
+<section
+  class="orei-section orei-legal orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="orei-container orei-legal__grid">
+    <nav class="orei-legal__nav" aria-label="Información legal">
+      <p class="orei-eyebrow">Información legal</p>
+      <ul role="list">
+        {%- if legal_menu.links.size > 0 -%}
+          {%- for link in legal_menu.links -%}
+            <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign handles = 'terminos-y-condiciones,politica-de-privacidad,despachos,cambios-y-devoluciones' | split: ',' -%}
+          {%- assign titles = 'Términos y condiciones,Política de privacidad,Despachos,Cambios y devoluciones' | split: ',' -%}
+          {%- for h in handles -%}
+            <li><a href="/pages/{{ h }}" {% if page.handle == h %}aria-current="page"{% endif %}>{{ titles[forloop.index0] }}</a></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      {%- if section.settings.company != blank -%}
+        <div class="orei-legal__company">{{ section.settings.company }}</div>
+      {%- endif -%}
+    </nav>
+
+    <article class="orei-legal__doc">
+      <header class="orei-legal__header">
+        <h1 class="orei-h1 orei-legal__title">{{ page.title }}</h1>
+        {%- if section.settings.updated != blank -%}<p class="orei-legal__updated">Última actualización: {{ section.settings.updated }}</p>{%- endif -%}
+      </header>
+      <div class="orei-legal__body rte">
+        {{ page.content }}
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .orei-legal__grid { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  @media (min-width: 990px) { .orei-legal__grid { grid-template-columns: 260px 1fr; } .orei-legal__nav { position: sticky; top: calc(var(--header-height, 80px) + 24px); } }
+  .orei-legal__nav { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .orei-legal__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--o-line); }
+  .orei-legal__nav a { display: block; padding: 8px 0 8px 16px; margin-left: -1px; border-left: 2px solid transparent; color: var(--o-soft); text-decoration: none; font-size: 15px; }
+  .orei-legal__nav a:hover { color: var(--o-fg); }
+  .orei-legal__nav a[aria-current="page"] { color: var(--o-fg); font-weight: 700; border-left-color: var(--orei-shu); }
+  .orei-legal__company { font-size: 13px; line-height: 1.6; color: var(--o-muted); padding-top: 16px; border-top: 1px solid var(--o-line); }
+  .orei-legal__company p { margin: 0; }
+  .orei-legal__doc { min-width: 0; max-width: 72ch; }
+  .orei-legal__header { display: flex; flex-direction: column; gap: 10px; padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid var(--o-line); }
+  .orei-legal__title { font-size: clamp(32px, 4.5vw, 48px); }
+  .orei-legal__updated { margin: 0; font-size: 13px; color: var(--o-muted); }
+  .orei-legal__body { font-size: 16px; line-height: 1.75; color: var(--o-soft); }
+  .orei-legal__body h2 { font-size: 22px; line-height: 1.3; color: var(--o-fg); margin: 2em 0 0.6em; }
+  .orei-legal__body h3 { font-size: 17px; color: var(--o-fg); margin: 1.6em 0 0.4em; }
+  .orei-legal__body p, .orei-legal__body ul, .orei-legal__body ol { margin: 0 0 1em; }
+  .orei-legal__body ul, .orei-legal__body ol { padding-left: 1.25em; }
+  .orei-legal__body li { margin-bottom: 0.4em; }
+  .orei-legal__body a { color: var(--orei-shu); text-underline-offset: 3px; }
+  .orei-legal__body table { width: 100%; border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
+  .orei-legal__body th, .orei-legal__body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--o-line); }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Página legal",
+  "tag": "div",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menú legal", "info": "Crea un menú llamado Legal con tus páginas legales. Si está vacío se muestran los enlaces por defecto." },
+    { "type": "text", "id": "updated", "label": "Fecha de actualización", "default": "[FECHA]" },
+    { "type": "richtext", "id": "company", "label": "Datos de la empresa", "default": "<p>[RAZÓN SOCIAL] SpA<br>RUT [RUT]<br>[DIRECCIÓN], [COMUNA], Chile<br>hola@orei.cl</p>" },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "washi",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "presets": [{ "name": "Orei · Página legal" }]
+}
+{% endschema %}

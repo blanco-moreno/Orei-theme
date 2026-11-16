@@ -1,0 +1,214 @@
+{%- liquid
+  assign words = section.settings.heading | split: ' '
+  assign mark = section.settings.highlight | strip | downcase
+  assign step = 70
+  assign title_end = words.size | times: step | plus: 450
+  assign lead_delay = title_end | minus: 150
+  assign note_delay = title_end | plus: 140
+  assign stamp_delay = title_end | plus: 120
+  assign motion_class = ''
+  if section.settings.animate
+    assign motion_class = ' orei-motion'
+  endif
+-%}
+<section
+  class="orei-section orei-hero orei-scheme--{{ section.settings.scheme }}{{ motion_class }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiHeroTitle-{{ section.id }}"
+>
+  <orei-parallax class="orei-hero__scene"{% unless section.settings.animate %} data-static{% endunless %}>
+    <div class="orei-container orei-hero__grid">
+      <div class="orei-hero__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="orei-eyebrow orei-hero__in" style="--d: 0ms;">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1 id="OreiHeroTitle-{{ section.id }}" class="orei-h1 orei-hero__title">
+          {%- for word in words -%}
+            {%- assign clean = word | remove: ',' | remove: '.' | remove: ';' | remove: ':' | remove: '!' | remove: '¡' | remove: '?' | remove: '¿' | downcase -%}
+            {%- assign delay = forloop.index0 | times: step | plus: 150 -%}
+            <span class="orei-word{% if mark != blank and clean == mark %} orei-word--mark{% endif %}">
+              <span class="orei-word__clip"><span class="orei-word__in" style="--d: {{ delay }}ms;">{{ word }}</span></span>
+              {%- if mark != blank and clean == mark -%}
+                <svg class="orei-word__line" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="--d: {{ title_end | minus: 60 }}ms;"><path d="M4 13 C 46 6, 110 4, 196 9" pathLength="1"/></svg>
+              {%- endif -%}
+            </span>
+            {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
+          {%- endfor -%}
+        </h1>
+        {%- if section.settings.subheading != blank -%}
+          <p class="orei-lead orei-hero__in" style="--d: {{ lead_delay }}ms;">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+        <div class="orei-btns orei-hero__in" style="--d: {{ title_end }}ms;">
+          {%- if section.settings.button_label != blank -%}
+            <a class="orei-btn orei-btn--primary" href="{{ section.settings.button_link | default: '/pages/cotizar' }}">
+              {{ section.settings.button_label }}
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button2_label != blank -%}
+            <a class="orei-btn orei-btn--ghost" href="{{ section.settings.button2_link | default: routes.all_products_collection_url }}">{{ section.settings.button2_label }}</a>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.note != blank -%}
+          <p class="orei-hero__note orei-hero__in" style="--d: {{ note_delay }}ms;">{{ section.settings.note }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="orei-hero__art">
+        {%- if section.settings.image != blank -%}
+          <div class="orei-hero__media">
+            <div class="orei-hero__media-inner" data-orei-speed="70">
+              {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'orei-hero__image', loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: section.settings.image.alt | default: section.settings.heading }}
+            </div>
+          </div>
+        {%- else -%}
+          <div class="orei-hero__composition" data-orei-tilt aria-hidden="true">
+            <div class="orei-hero__layer orei-hero__layer--paper" data-orei-speed="36">
+              <div class="orei-hero__paper">
+                <svg class="orei-hero__string" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M200 60 C150 60 120 10 60 30 C30 40 15 70 0 64"/><path pathLength="1" d="M200 64 C152 66 126 22 66 40 C36 50 18 80 2 76"/></svg>
+                <span class="orei-hero__hole"></span>
+                <div class="orei-hero__tagrow">
+                  <span class="orei-hero__field">Para</span>
+                  <span class="orei-hero__to">
+                    {%- assign recipients = section.settings.recipients | default: 'Tu equipo, Tus clientes, Tu evento' | split: ',' -%}
+                    {%- for r in recipients -%}<span style="--i: {{ forloop.index0 }}; --n: {{ recipients.size }};">{{ r | strip }}</span>{%- endfor -%}
+                  </span>
+                </div>
+                {% render 'orei-logo', class: 'orei-hero__logo', ink: 'var(--orei-sumi)' %}
+                <span class="orei-hero__kana">お礼 · gracias</span>
+                <div class="orei-hero__tagrow orei-hero__tagrow--from">
+                  <span class="orei-hero__field">De</span>
+                  <span class="orei-hero__sign">{{ section.settings.sender | default: 'Tu empresa' }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="orei-hero__layer orei-hero__layer--stamp" data-orei-speed="-80">
+              <div class="orei-hero__stamp" style="--d: {{ stamp_delay }}ms;">{% render 'orei-seal', variant: 'kanji' %}</div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </orei-parallax>
+</section>
+
+<style>
+  .orei-hero { overflow: clip; }
+  .orei-hero__scene { display: block; }
+  .orei-hero__grid { display: grid; grid-template-columns: 1fr; gap: clamp(40px, 6vw, 72px); align-items: center; }
+  @media (min-width: 990px) { .orei-hero__grid { grid-template-columns: 1.05fr 0.95fr; } }
+  .orei-hero__copy { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .orei-hero__note { font-size: 13px; color: var(--o-muted); margin: 0; }
+  .orei-hero__art { position: relative; min-width: 0; }
+
+  /* Título palabra por palabra */
+  .orei-word { position: relative; display: inline-block; }
+  .orei-word__clip { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .orei-word__in { display: inline-block; }
+  .orei-word__line {
+    position: absolute; left: -2%; width: 104%; bottom: -.14em; height: .3em; overflow: visible; pointer-events: none;
+  }
+  .orei-word__line path { fill: none; stroke: var(--orei-shu); stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .orei-scheme--shu .orei-word__line path { stroke: var(--orei-washi); }
+
+  /* Imagen con parallax */
+  .orei-hero__media { position: relative; overflow: hidden; border-radius: var(--orei-radius-lg); aspect-ratio: 4 / 5; }
+  .orei-hero__media-inner { position: absolute; inset: -8% 0; transform: translate3d(0, var(--orei-py, 0px), 0); will-change: transform; }
+  .orei-hero__image { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  /* Composición sin imagen */
+  .orei-hero__composition {
+    position: relative; aspect-ratio: 5 / 4; max-width: 560px; margin-inline: auto;
+    transform: perspective(1100px) rotateX(var(--orei-rx, 0deg)) rotateY(var(--orei-ry, 0deg));
+    transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .orei-hero__layer { position: absolute; transform: translate3d(0, var(--orei-py, 0px), 0); will-change: transform; }
+  .orei-hero__layer--paper { inset: 0 8% 10% 0; }
+  .orei-hero__layer--stamp { right: 0; bottom: 0; width: 26%; z-index: 2; }
+  .orei-hero__paper {
+    position: absolute; inset: 0; background: var(--orei-washi); border: 1px solid var(--o-line);
+    border-radius: var(--orei-radius-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    box-shadow: 0 30px 60px -30px rgba(34, 32, 29, 0.35); padding: 9% 10%;
+  }
+  .orei-scheme--washi .orei-hero__paper { background: var(--orei-white); }
+  .orei-hero__logo { width: 56%; }
+  .orei-hero__kana { font-size: 13px; letter-spacing: 0.3em; color: var(--orei-muted); }
+  .orei-hero__hole { position: absolute; left: 5.5%; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--o-bg, var(--orei-arena)); box-shadow: inset 0 0 0 3px var(--orei-kin), inset 0 2px 4px rgba(34,32,29,.25); }
+  .orei-hero__string { position: absolute; right: calc(94.5% - 9px); top: calc(50% - 22%); width: 22%; height: 44%; overflow: visible; pointer-events: none; }
+  .orei-hero__string path { fill: none; stroke: var(--orei-shu); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .orei-hero__string path + path { stroke: var(--orei-kin); stroke-width: 1.6; }
+  .orei-hero__tagrow { position: absolute; left: 14%; right: 9%; top: 9%; display: flex; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--o-line); font-size: 14px; color: var(--orei-sumi); }
+  .orei-hero__tagrow--from { top: auto; bottom: 9%; }
+  .orei-hero__field { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--orei-muted); flex: none; }
+  .orei-hero__to { position: relative; display: inline-grid; flex: 1; font-weight: 700; }
+  .orei-hero__to span { grid-area: 1 / 1; }
+  .orei-hero__to span:not(:first-child) { opacity: 0; }
+  .orei-hero__sign { font-weight: 700; font-style: italic; letter-spacing: .01em; }
+  .orei-hero__stamp { transform: rotate(-6deg); filter: drop-shadow(0 10px 18px rgba(200, 64, 43, 0.25)); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orei-motion .orei-hero__in { animation: orei-fade-up .9s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) both; }
+    .orei-motion .orei-word__in { animation: orei-word-rise .95s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) both; }
+    .orei-motion .orei-word__line path { stroke-dashoffset: 1; animation: orei-draw .8s cubic-bezier(.6,0,.2,1) var(--d, 0ms) forwards; }
+    .orei-motion .orei-hero__media { animation: orei-curtain 1.3s cubic-bezier(.7,0,.2,1) .15s both; }
+    .orei-motion .orei-hero__image { animation: orei-settle 1.8s cubic-bezier(.2,.8,.2,1) .15s both; }
+    .orei-motion .orei-hero__paper { animation: orei-paper 1.1s cubic-bezier(.2,.8,.2,1) .2s both; }
+    .orei-motion .orei-hero__string path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: orei-draw 1.2s cubic-bezier(.6,0,.2,1) .9s forwards; }
+    .orei-motion .orei-hero__to span { opacity: 0; animation: orei-recipient calc(var(--n) * 2.6s) ease calc(var(--i) * 2.6s + 1.2s) infinite; }
+    .orei-motion .orei-hero__to span:first-child { animation-name: orei-recipient-first; }
+    .orei-motion .orei-hero__stamp { animation: orei-stamp .7s cubic-bezier(.2,.9,.25,1.2) var(--d, 600ms) both; }
+
+    @keyframes orei-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes orei-word-rise { from { transform: translateY(110%) rotate(4deg); } to { transform: none; } }
+    @keyframes orei-draw { to { stroke-dashoffset: 0; } }
+    @keyframes orei-curtain { from { clip-path: inset(100% 0 0 0 round var(--orei-radius-lg)); } to { clip-path: inset(0 0 0 0 round var(--orei-radius-lg)); } }
+    @keyframes orei-settle { from { transform: scale(1.18); } to { transform: scale(1); } }
+    @keyframes orei-recipient { 0% { opacity: 0; transform: translateY(8px); } 4%, 30% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: translateY(-8px); } }
+    @keyframes orei-recipient-first { 0%, 30% { opacity: 1; transform: none; } 34%, 96% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: none; } }
+    @keyframes orei-paper { from { opacity: 0; transform: translateY(40px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+    @keyframes orei-stamp {
+      0% { opacity: 0; transform: rotate(-14deg) scale(1.6); }
+      60% { opacity: 1; transform: rotate(-5deg) scale(.94); }
+      100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orei-hero__composition, .orei-hero__layer, .orei-hero__media-inner { transform: none; transition: none; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Portada",
+  "tag": "div",
+  "class": "orei-section-wrapper",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Regalos corporativos con tu marca" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Un gracias, con sello propio." },
+    { "type": "text", "id": "highlight", "label": "Palabra subrayada", "default": "sello", "info": "Una palabra del título que se subraya con un trazo bermellón." },
+    { "type": "textarea", "id": "subheading", "label": "Texto", "default": "Kits y artículos promocionales personalizados con el logo de tu empresa, para clientes, equipos y eventos. Te enviamos el mockup antes de producir y despachamos a todo Chile." },
+    { "type": "text", "id": "button_label", "label": "Botón principal", "default": "Cotizar ahora" },
+    { "type": "url", "id": "button_link", "label": "Enlace botón principal" },
+    { "type": "text", "id": "button2_label", "label": "Botón secundario", "default": "Ver catálogo" },
+    { "type": "url", "id": "button2_link", "label": "Enlace botón secundario" },
+    { "type": "text", "id": "note", "label": "Nota bajo los botones", "default": "Cotización sin costo · Factura electrónica · Desde 25 unidades" },
+    { "type": "text", "id": "recipients", "label": "Tarjeta: destinatarios", "default": "Tu equipo, Tus clientes, Tu evento", "info": "Separados por coma. Van rotando en la línea \"Para\"." },
+    { "type": "text", "id": "sender", "label": "Tarjeta: remitente", "default": "Tu empresa" },
+    { "type": "checkbox", "id": "animate", "label": "Animaciones de entrada y parallax", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Imagen (opcional)", "info": "Si no subes una imagen, se muestra la tarjeta de dedicatoria con el logo y el sello." },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "arena",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" },
+        { "value": "shu", "label": "Shu (bermellón)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Orei · Portada" }]
+}
+{% endschema %}

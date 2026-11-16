@@ -1,0 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "header": {
+      "type": "orei-page-header",
+      "settings": {
+        "eyebrow": "Producto a pedido",
+        "heading": "Lo que buscas, con tu logo",
+        "text": "¿No encontraste el producto en el catálogo? Trabajamos con varios proveedores en Chile y lo conseguimos por ti."
+      }
+    },
+    "form": {
+      "type": "orei-custom-request",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Cuéntanos qué necesitas",
+        "padding_top": 32,
+        "scheme": "washi"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "form"
+  ]
+}

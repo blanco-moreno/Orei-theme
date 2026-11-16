@@ -1,0 +1,88 @@
+{%- liquid
+  assign photo = section.settings.photo | default: settings.orei_founder_photo
+  assign name = settings.orei_founder_name | default: 'Sergio Blanco'
+  assign role = settings.orei_founder_role
+  assign wa = settings.orei_whatsapp | default: '+56 9 9586 3946' | remove: '+' | remove: ' ' | remove: '-'
+-%}
+<section
+  class="orei-section orei-founder orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiFounderTitle-{{ section.id }}"
+>
+  <div class="orei-container orei-founder__grid">
+    <figure class="orei-founder__media">
+      {%- if photo != blank -%}
+        {{ photo | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 420px, 90vw', widths: '400, 600, 800, 1000', alt: name, class: 'orei-founder__img' }}
+      {%- else -%}
+        <div class="orei-founder__placeholder">
+          <span class="orei-founder__initials" aria-hidden="true">{{ name | split: ' ' | first | slice: 0 }}{{ name | split: ' ' | last | slice: 0 }}</span>
+          {%- if request.design_mode -%}<small>Sube tu foto en Configuración del tema &gt; Orei · Fundador</small>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <figcaption class="orei-founder__cap">
+        <strong>{{ name }}</strong>
+        {%- if role != blank -%}<span>{{ role }}</span>{%- endif -%}
+      </figcaption>
+    </figure>
+
+    <div class="orei-founder__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="OreiFounderTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}<div class="orei-text orei-founder__body">{{ section.settings.body }}</div>{%- endif -%}
+      {%- if section.settings.quote != blank -%}<blockquote class="orei-founder__quote">{{ section.settings.quote }}</blockquote>{%- endif -%}
+      <div class="orei-btns">
+        {%- if wa != blank -%}
+          <a class="orei-btn orei-btn--primary" href="https://wa.me/{{ wa }}?text={{ 'Hola Sergio, quiero cotizar regalos corporativos' | url_encode }}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+        {%- endif -%}
+        {%- if settings.orei_founder_linkedin != blank -%}
+          <a class="orei-btn orei-btn--ghost" href="{{ settings.orei_founder_linkedin }}" target="_blank" rel="noopener">Mi LinkedIn</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .orei-founder__grid { display: grid; gap: clamp(32px, 6vw, 72px); align-items: center; }
+  @media (min-width: 900px) { .orei-founder__grid { grid-template-columns: minmax(280px, 420px) 1fr; } }
+  .orei-founder__media { position: relative; margin: 0; max-width: 420px; width: 100%; justify-self: center; }
+  .orei-founder__img, .orei-founder__placeholder { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--orei-radius-lg); background: var(--orei-arena); }
+  .orei-founder__placeholder { display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--orei-muted); font-size: 13px; }
+  .orei-founder__initials { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: var(--orei-washi); color: var(--orei-sumi); font-size: 44px; font-weight: 700; letter-spacing: .02em; }
+  .orei-founder__cap { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--orei-radius); background: rgba(255,255,255,.94); color: var(--orei-sumi); font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+  .orei-founder__cap strong { font-size: 15px; }
+  .orei-founder__cap span { color: var(--orei-muted); }
+  .orei-founder__copy { display: grid; gap: 20px; min-width: 0; }
+  .orei-founder__body { font-size: 17px; max-width: 62ch; }
+  .orei-founder__body p { margin: 0 0 12px; }
+  .orei-founder__quote { margin: 0; padding-left: 20px; border-left: 3px solid var(--orei-shu); font-size: 18px; line-height: 1.6; color: var(--o-fg); max-width: 55ch; }
+  .orei-founder .orei-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Fundador",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "La foto, el nombre, el cargo y el LinkedIn se configuran una sola vez en Configuración del tema > Orei · Fundador, y se usan también en \"Por qué elegirnos\"." },
+    { "type": "image_picker", "id": "photo", "label": "Foto para esta página (opcional)", "info": "Úsala solo si quieres una foto distinta aquí. Ideal vertical 4:5." },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Quién está detrás" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Hola, soy Sergio" },
+    { "type": "richtext", "id": "body", "label": "Texto", "default": "<p>Soy diseñador gráfico y llevo 15 años diseñando productos digitales para empresas de tecnología. Ahí aprendí que los detalles se notan: un logo mal aplicado arruina el mejor producto.</p><p>Creé Orei para que los regalos de tu empresa se vean tan bien como tu marca. Reviso personalmente cada logo y cada mockup antes de producir, y te acompaño desde la primera pregunta hasta que el pedido llega a tu oficina.</p>" },
+    { "type": "textarea", "id": "quote", "label": "Cita destacada", "default": "Si no lo usaría yo, no te lo recomiendo." },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "blanco",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" },
+        { "value": "shu", "label": "Shu (bermellón)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Orei · Fundador" }]
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+<section
+  class="orei-section orei-benefits orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-label="{{ section.settings.label | escape }}"
+>
+  <div class="orei-container">
+    <ul class="orei-benefits__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="orei-benefits__item" {{ block.shopify_attributes }}>
+          <span class="orei-benefits__mark" aria-hidden="true"></span>
+          <div>
+            <p class="orei-benefits__title">{{ block.settings.title }}</p>
+            {%- if block.settings.text != blank -%}<p class="orei-benefits__text">{{ block.settings.text }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .orei-benefits__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px 32px; }
+  .orei-benefits__item { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+  .orei-benefits__mark { width: 12px; height: 12px; border-radius: 3px; background: var(--orei-shu); margin-top: 6px; flex: none; }
+  .orei-scheme--shu .orei-benefits__mark { background: var(--orei-washi); }
+  .orei-benefits__title { margin: 0; font-size: 16px; font-weight: 700; color: var(--o-fg); }
+  .orei-benefits__text { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--o-soft); }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Beneficios",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Etiqueta accesible", "default": "Por qué Orei" },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "washi",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" },
+        { "value": "shu", "label": "Shu (bermellón)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "beneficio",
+      "name": "Beneficio",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Mockup antes de producir" },
+        { "type": "text", "id": "text", "label": "Texto", "default": "Ves tu logo aplicado antes de aprobar." }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Orei · Beneficios",
+      "blocks": [
+        { "type": "beneficio", "settings": { "title": "Mockup antes de producir", "text": "Ves tu logo aplicado en el producto antes de aprobar." } },
+        { "type": "beneficio", "settings": { "title": "Desde 25 unidades", "text": "Pedidos pequeños para pymes y grandes para empresas." } },
+        { "type": "beneficio", "settings": { "title": "Factura electrónica", "text": "Emitimos factura para que lo rindas sin problemas." } },
+        { "type": "beneficio", "settings": { "title": "Despacho a todo Chile", "text": "Entregamos en tu oficina o directo a tu equipo." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

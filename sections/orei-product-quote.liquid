@@ -1,0 +1,102 @@
+{%- liquid
+  assign quote_url = section.settings.quote_page | default: '/pages/cotizar'
+  assign product_name = product.title | default: ''
+-%}
+<section
+  class="orei-section orei-pq orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiPqTitle-{{ section.id }}"
+>
+  <div class="orei-container">
+    {%- if settings.orei_quote_mode -%}
+      <ul class="orei-pq__perks" role="list">
+        <li>
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="7" width="22" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M10 19l4-4 3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><strong>Mockup antes de producir</strong><span>Ves tu logo aplicado y apruebas antes de pagar el saldo.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 9h14v13H4zM18 13h5l4 4v5h-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="24" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="24" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+          <div><strong>Despacho a todo Chile</strong><span>A tu oficina o directo a cada persona, en cualquier región.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4l3.5 7 7.5 1-5.5 5.3 1.3 7.7L16 21.3 9.2 25l1.3-7.7L5 12l7.5-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><strong>Muestra disponible</strong><span>Pide una unidad de prueba antes del pedido completo.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 4h12l5 5v19H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 15h9M12 20h9M12 10h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><strong>Factura electrónica</strong><span>Precios con IVA y factura a nombre de tu empresa.</span></div>
+        </li>
+      </ul>
+    {%- else -%}
+    <div class="orei-card orei-pq__card">
+      <div class="orei-pq__seal" aria-hidden="true">{% render 'orei-seal' %}</div>
+      <div class="orei-pq__copy">
+        <h2 id="OreiPqTitle-{{ section.id }}" class="orei-h3 orei-pq__title">{{ section.settings.heading }}</h2>
+        <p class="orei-text">{{ section.settings.text }}</p>
+        <dl class="orei-pq__facts">
+          {%- assign min_qty = product.metafields.custom.cantidad_minima | default: section.settings.min_qty -%}
+          {%- assign technique = product.metafields.custom.tecnica | default: section.settings.technique -%}
+          {%- assign lead = product.metafields.custom.plazo | default: section.settings.lead_time -%}
+          {%- if min_qty != blank -%}<div><dt>Mínimo</dt><dd>{{ min_qty }}</dd></div>{%- endif -%}
+          {%- if technique != blank -%}<div><dt>Personalización</dt><dd>{{ technique }}</dd></div>{%- endif -%}
+          {%- if lead != blank -%}<div><dt>Plazo</dt><dd>{{ lead }}</dd></div>{%- endif -%}
+        </dl>
+      </div>
+      <div class="orei-btns orei-pq__btns">
+        <a class="orei-btn orei-btn--primary" href="{{ quote_url }}?producto={{ product_name | url_encode }}#cotizar">{{ section.settings.button_label }}</a>
+        {%- if section.settings.whatsapp != blank -%}
+          {%- capture wa_text -%}Hola Orei, quiero cotizar: {{ product_name }} {{ shop.url }}{{ product.url }}{%- endcapture -%}
+          <a class="orei-btn orei-btn--ghost" href="https://wa.me/{{ section.settings.whatsapp | remove: '+' | remove: ' ' }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .orei-pq__perks { list-style: none; margin: 0; padding: clamp(20px, 3vw, 28px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px 28px; border: 1px solid var(--o-line); border-radius: var(--orei-radius-lg); }
+  .orei-pq__perks li { display: flex; gap: 14px; align-items: flex-start; }
+  .orei-pq__perks svg { width: 30px; height: 30px; flex: none; color: var(--orei-shu); }
+  .orei-pq__perks strong { display: block; font-size: 15px; margin-bottom: 2px; color: var(--o-fg); }
+  .orei-pq__perks span { font-size: 13px; line-height: 1.55; color: var(--o-muted); }
+  .orei-pq__card { display: grid; grid-template-columns: 1fr; gap: 24px; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--o-line); align-items: center; }
+  @media (min-width: 990px) { .orei-pq__card { grid-template-columns: 72px 1fr auto; gap: 32px; } }
+  .orei-pq__seal { width: 64px; transform: rotate(-6deg); }
+  .orei-pq__copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .orei-pq__title { font-size: 22px; }
+  .orei-pq__facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 6px 0 0; }
+  .orei-pq__facts div { display: flex; flex-direction: column; gap: 2px; }
+  .orei-pq__facts dt { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--o-muted); }
+  .orei-pq__facts dd { margin: 0; font-size: 15px; font-weight: 500; color: var(--o-fg); }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Cotizar producto",
+  "tag": "div",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "¿Lo quieres con el logo de tu empresa?" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Te enviamos un mockup con tu logo y el precio por volumen en un día hábil, sin compromiso." },
+    { "type": "text", "id": "button_label", "label": "Botón", "default": "Cotizar con mi logo" },
+    { "type": "url", "id": "quote_page", "label": "Página de cotización" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp (opcional)", "default": "+56 9 9586 3946", "info": "Con código de país, por ejemplo +56 9 1234 5678" },
+    { "type": "header", "content": "Datos por defecto", "info": "Puedes definirlos por producto con los metacampos custom.cantidad_minima, custom.tecnica y custom.plazo." },
+    { "type": "text", "id": "min_qty", "label": "Cantidad mínima", "default": "25 unidades" },
+    { "type": "text", "id": "technique", "label": "Técnica", "default": "Según material" },
+    { "type": "text", "id": "lead_time", "label": "Plazo", "default": "7 a 15 días hábiles" },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "washi",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 56 }
+  ],
+  "presets": [{ "name": "Orei · Cotizar producto" }]
+}
+{% endschema %}

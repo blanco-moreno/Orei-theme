@@ -1,0 +1,37 @@
+{%- doc -%}
+  Orei: botón "Agregar a mi kit". No se muestra en productos que ya son kits ni en cajas.
+  @param {product} product
+  @param {string} [variant] - 'card' (sobre la foto de la tarjeta) o 'page' (en la ficha)
+{%- enddoc -%}
+{%- liquid
+  assign show = settings.orei_kit_enabled
+  if product == blank or product.type == 'Kits' or product.tags contains 'Kit' or product.type == 'Packaging'
+    assign show = false
+  endif
+  assign pt = product.metafields.custom.precio_tramos.value
+  assign tramos = '[]'
+  if pt != blank and pt.t != blank
+    assign tramos = pt.t | json
+  endif
+  assign img = ''
+  if product.featured_image != blank
+    assign img = product.featured_image | image_url: width: 240
+  endif
+  assign v = variant | default: 'card'
+-%}
+{%- if show -%}
+  <button
+    type="button"
+    class="orei-kit-add orei-kit-add--{{ v }}"
+    data-orei-kit-add
+    data-handle="{{ product.handle | escape }}"
+    data-title="{{ product.title | escape }}"
+    data-url="{{ product.url }}"
+    data-img="{{ img }}"
+    data-tramos="{{ tramos | escape }}"
+    aria-pressed="false"
+  >
+    <span class="orei-kit-add__off">{% render 'orei-icon', name: 'gift' %}{% if v == 'page' %}Agregar a mi kit{% else %}+ Kit{% endif %}</span>
+    <span class="orei-kit-add__on">{% if v == 'page' %}✓ En tu kit · quitar{% else %}✓ En kit{% endif %}</span>
+  </button>
+{%- endif -%}

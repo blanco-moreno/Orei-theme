@@ -1,0 +1,375 @@
+<section
+  class="orei-section orei-kits orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiKitsTitle-{{ section.id }}"
+>
+  <div class="orei-container">
+    <div class="orei-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="OreiKitsTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<p class="orei-lead">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.all_label != blank -%}
+      <p class="orei-kits__all"><a class="orei-btn orei-btn--ghost" href="{{ section.settings.all_link | default: '/collections/kits' }}">{{ section.settings.all_label }}</a></p>
+    {%- endif -%}
+
+    <div class="orei-kits__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign seal_bg = 'var(--orei-shu)'
+          assign seal_fg = 'var(--orei-washi)'
+          case block.settings.tone
+            when 'sumi'
+              assign seal_bg = 'var(--orei-sumi)'
+            when 'kin'
+              assign seal_bg = 'var(--orei-kin)'
+              assign seal_fg = 'var(--orei-sumi)'
+          endcase
+          assign kit = block.settings.product
+          assign link = block.settings.link
+          if link == blank and kit != blank
+            assign link = kit.url
+          endif
+          if link == blank
+            assign link = '/pages/cotizar'
+          endif
+          assign kit_title = block.settings.title
+          if kit_title == blank and kit != blank
+            assign kit_title = kit.title
+          endif
+          assign kit_price = block.settings.price
+          if kit_price contains '[PRECIO]'
+            assign kit_price = ''
+          endif
+        -%}
+        <article class="orei-card orei-kits__card" {{ block.shopify_attributes }}>
+          <a class="orei-kits__media" href="{{ link }}" tabindex="-1" aria-hidden="true">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 100vw', widths: '400, 600, 900', alt: '' }}
+            {%- elsif kit != blank and kit.featured_image != blank -%}
+              {{ kit.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 100vw', widths: '400, 600, 900', alt: '', class: 'orei-kits__img--contain' }}
+            {%- else -%}
+              <span class="orei-kits__placeholder">
+                <span class="orei-kits__seal">{% render 'orei-seal', bg: seal_bg, fg: seal_fg, variant: block.settings.seal %}</span>
+              </span>
+            {%- endif -%}
+          </a>
+          <div class="orei-kits__body">
+            {%- if block.settings.tag != blank -%}<p class="orei-kits__tag">{{ block.settings.tag }}</p>{%- endif -%}
+            <h3 class="orei-h3"><a href="{{ link }}">{{ kit_title }}</a></h3>
+            {%- if block.settings.text != blank -%}<p class="orei-text">{{ block.settings.text }}</p>{%- endif -%}
+            {%- if block.settings.items != blank -%}
+              <ul class="orei-kits__items" role="list">
+                {%- assign items = block.settings.items | newline_to_br | split: '<br />' -%}
+                {%- for item in items -%}
+                  {%- assign clean = item | strip -%}
+                  {%- if clean != blank -%}<li>{{ clean }}</li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            <div class="orei-kits__foot">
+              {%- if kit_price != blank -%}<p class="orei-kits__price">{{ kit_price }}</p>{%- endif -%}
+              <a class="orei-kits__link" href="{{ link }}">{{ block.settings.cta | default: 'Cotizar kit' }} <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if settings.orei_kit_enabled and section.settings.show_builder -%}
+      <div class="orei-kits__diy">
+        <span class="orei-kits__diy-icon" aria-hidden="true">{% render 'orei-icon', name: 'gift' %}</span>
+        <div>
+          <p class="orei-kits__diy-title">{{ section.settings.builder_title }}</p>
+          <p class="orei-text">{{ section.settings.builder_text }}</p>
+        </div>
+        <a class="orei-btn orei-btn--primary" href="{{ settings.orei_kit_page | default: '/pages/arma-tu-kit' }}">{{ section.settings.builder_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .orei-kits__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px; }
+  .orei-kits__card { display: flex; flex-direction: column; overflow: hidden; min-width: 0; border: 1px solid var(--o-line); }
+  .orei-kits__media { display: block; aspect-ratio: 4 / 3; background: var(--o-bg); overflow: hidden; }
+  .orei-kits__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .orei-kits__card:hover .orei-kits__media img { transform: scale(1.03); }
+  .orei-kits__media img.orei-kits__img--contain { object-fit: contain; background: var(--orei-washi); }
+  .orei-kits__all { margin: -12px 0 28px; }
+  .orei-kits__placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(34,32,29,.05) 23px 24px), var(--orei-arena); }
+  .orei-scheme--arena .orei-kits__placeholder { background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(34,32,29,.05) 23px 24px), var(--orei-washi); }
+  .orei-kits__seal { width: 30%; transform: rotate(-5deg); transition: transform .4s ease; }
+  .orei-kits__card:hover .orei-kits__seal { transform: rotate(0deg); }
+  .orei-kits__body { display: flex; flex-direction: column; gap: 10px; padding: 24px; flex: 1; }
+  .orei-kits__tag { margin: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--o-muted); }
+  .orei-kits__body .orei-h3 a { color: inherit; text-decoration: none; }
+  .orei-kits__body .orei-h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .orei-kits__items { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--o-soft); }
+  .orei-kits__items li { display: flex; gap: 10px; }
+  .orei-kits__items li::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: var(--orei-shu); margin-top: 8px; flex: none; }
+  .orei-kits__foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--o-line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .orei-kits__price { margin: 0; font-size: 14px; font-weight: 500; color: var(--o-fg); font-variant-numeric: tabular-nums; }
+  .orei-kits__link { font-size: 14px; font-weight: 700; color: var(--orei-shu); text-decoration: none; }
+  .orei-scheme--sumi .orei-kits__link, .orei-scheme--shu .orei-kits__link { color: var(--o-fg); }
+  .orei-kits__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .orei-kits__diy { display: grid; grid-template-columns: auto 1fr; gap: 16px 20px; align-items: center; margin-top: 24px; padding: 24px; border: 1.5px dashed var(--o-line); border-radius: var(--orei-radius-lg); background: var(--o-card); }
+  .orei-kits__diy .orei-btn { grid-column: 1 / -1; justify-self: start; }
+  @media (min-width: 750px) { .orei-kits__diy { grid-template-columns: auto 1fr auto; } .orei-kits__diy .orei-btn { grid-column: auto; } }
+  .orei-kits__diy-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--o-bg); color: var(--orei-shu); }
+  .orei-kits__diy-icon svg { width: 28px; height: 28px; }
+  .orei-kits__diy-title { margin: 0 0 4px; font-size: 18px; font-weight: 700; color: var(--o-fg); }
+  @media (prefers-reduced-motion: reduce) { .orei-kits__media img, .orei-kits__seal { transition: none; } }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Kits",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Antetítulo",
+      "default": "Kits listos para regalar"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Elige un kit y nosotros le ponemos tu sello"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Texto",
+      "default": "Combinaciones probadas para cada ocasión. Puedes cambiar cualquier producto del kit."
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "Botón ver todos",
+      "default": "Ver todos los kits"
+    },
+    {
+      "type": "url",
+      "id": "all_link",
+      "label": "Enlace ver todos",
+      "info": "Si lo dejas vacío se usa /collections/kits."
+    },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Color de fondo",
+      "default": "washi",
+      "options": [
+        {
+          "value": "washi",
+          "label": "Washi (papel)"
+        },
+        {
+          "value": "blanco",
+          "label": "Blanco"
+        },
+        {
+          "value": "arena",
+          "label": "Arena"
+        },
+        {
+          "value": "sumi",
+          "label": "Sumi (tinta)"
+        },
+        {
+          "value": "shu",
+          "label": "Shu (bermellón)"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Margen superior",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Margen inferior",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "header",
+      "content": "Arma tu kit"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_builder",
+      "label": "Mostrar invitación a armar un kit propio",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "builder_title",
+      "label": "Título",
+      "default": "¿Ninguno calza? Arma el tuyo"
+    },
+    {
+      "type": "text",
+      "id": "builder_text",
+      "label": "Texto",
+      "default": "Elige de 2 a 8 productos del catálogo, mira el precio aproximado por kit y te lo cotizamos con tu logo."
+    },
+    {
+      "type": "text",
+      "id": "builder_label",
+      "label": "Botón",
+      "default": "Armar mi kit"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "kit",
+      "name": "Kit",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Producto del kit",
+          "info": "Usa su foto y su página. Lo que escribas abajo tiene prioridad."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen (opcional)",
+          "info": "Sin imagen se usa la foto del producto o el sello Orei."
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Etiqueta",
+          "default": "Para tu equipo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nombre del kit"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Descripción",
+          "default": "Para el primer día de cada persona nueva."
+        },
+        {
+          "type": "textarea",
+          "id": "items",
+          "label": "Contenido (uno por línea)",
+          "default": "Botella térmica\nLibreta tapa dura\nLápiz metálico"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Texto inferior",
+          "default": "Desde 25 kits",
+          "info": "Por ejemplo el pedido mínimo o un precio de referencia."
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Texto del enlace",
+          "default": "Cotizar kit"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enlace"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Color del sello",
+          "default": "shu",
+          "options": [
+            {
+              "value": "shu",
+              "label": "Bermellón"
+            },
+            {
+              "value": "sumi",
+              "label": "Tinta"
+            },
+            {
+              "value": "kin",
+              "label": "Oro"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "seal",
+          "label": "Tipo de sello",
+          "default": "enso",
+          "options": [
+            {
+              "value": "enso",
+              "label": "Ensō"
+            },
+            {
+              "value": "kanji",
+              "label": "Kanji 礼"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Orei · Kits",
+      "blocks": [
+        {
+          "type": "kit",
+          "settings": {
+            "tag": "Para tu equipo",
+            "title": "Kit Bienvenida",
+            "text": "Para el primer día de cada persona nueva en tu empresa.",
+            "items": "Botella térmica de acero\nLibreta tapa dura A5\nLápiz metálico\nTote bag de algodón",
+            "tone": "shu",
+            "seal": "enso"
+          }
+        },
+        {
+          "type": "kit",
+          "settings": {
+            "tag": "Fin de año",
+            "title": "Kit Agradecimiento",
+            "text": "El gracias de fin de año para clientes y equipos.",
+            "items": "Mug Double\nCuaderno Corks\nLápiz Desert\nSet de queso Laguiole",
+            "tone": "sumi",
+            "seal": "kanji"
+          }
+        },
+        {
+          "type": "kit",
+          "settings": {
+            "tag": "Eventos y ferias",
+            "title": "Kit Evento",
+            "text": "Volumen y buena presencia para ferias, seminarios y lanzamientos.",
+            "items": "Lápiz bambú\nLibreta ecológica\nCordón porta credencial\nTote bag de algodón",
+            "tone": "kin",
+            "seal": "enso"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

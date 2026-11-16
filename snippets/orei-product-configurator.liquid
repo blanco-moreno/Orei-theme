@@ -1,0 +1,422 @@
+{% comment %}
+  Configurador de cotización en la ficha de producto (modo cotización).
+  Envía un formulario de contacto de Shopify con todas las opciones elegidas.
+  Parámetros:
+  - product: producto actual
+  - attrs: atributos del bloque (block.shopify_attributes)
+  Datos opcionales por producto (metacampos custom):
+  - cantidad_minima: "50 unidades"
+  - tecnica: "Grabado láser o tampografía"
+  - plazo: "7 a 10 días hábiles"
+  - colores: "Negro, Blanco, Azul" (si no existe, se usan las opciones de color del producto o un campo libre)
+{% endcomment %}
+{%- liquid
+  assign p = product
+  assign uid = 'OreiPq-' | append: p.id
+  assign variant = p.selected_or_first_available_variant
+
+  assign min_text = p.metafields.custom.cantidad_minima.value | default: p.metafields.custom.cantidad_minima | default: ''
+  assign min_qty = 1
+  if min_text != blank
+    assign min_first = min_text | split: ' ' | first
+    assign min_qty = min_first | plus: 0
+    if min_qty < 1
+      assign min_qty = 1
+    endif
+  endif
+
+  assign tecnica_text = p.metafields.custom.tecnica.value | default: p.metafields.custom.tecnica | default: ''
+  assign tecnicas = ''
+  if tecnica_text != blank
+    unless tecnica_text contains 'Según'
+      assign tecnicas = tecnica_text | replace: ' o ', ',' | replace: ' y ', ',' | split: ','
+    endunless
+  endif
+
+  assign tec_lower = tecnica_text | downcase
+  assign has_laser = false
+  assign has_full = false
+  assign has_spot = false
+  if tec_lower contains 'láser' or tec_lower contains 'laser' or tec_lower contains 'grabado'
+    assign has_laser = true
+  endif
+  if tec_lower contains 'full color' or tec_lower contains 'sublimación' or tec_lower contains 'uv' or tec_lower contains 'dtf' or tec_lower contains 'digital' or tec_lower contains 'transfer full'
+    assign has_full = true
+  endif
+  if tec_lower contains 'tampograf' or tec_lower contains 'serigraf' or tec_lower contains 'bordado' or tec_lower contains 'transfer' or tec_lower contains 'hot stamping'
+    assign has_spot = true
+  endif
+  if has_laser == false and has_full == false and has_spot == false
+    assign has_laser = true
+    assign has_full = true
+    assign has_spot = true
+  endif
+
+  assign plazo_text = p.metafields.custom.plazo.value | default: p.metafields.custom.plazo | default: ''
+
+  assign colores = ''
+  assign colores_text = p.metafields.custom.colores.value | default: p.metafields.custom.colores | default: ''
+  if colores_text != blank
+    assign colores = colores_text | split: ','
+  else
+    for option in p.options_with_values
+      assign oname = option.name | downcase
+      if oname contains 'color'
+        assign colores = option.values
+      endif
+    endfor
+  endif
+
+  assign is_kit = false
+  if p.type == 'Kits' or p.tags contains 'Kit'
+    assign is_kit = true
+  endif
+  assign unit_label = 'unidades'
+  if is_kit
+    assign unit_label = 'kits'
+  endif
+
+  assign wa = settings.orei_whatsapp | default: '+56 9 9586 3946' | remove: '+' | remove: ' '
+-%}
+
+<div class="orei-pc" {{ attrs }}>
+  {%- if variant.sku != blank -%}
+    <p class="orei-pc__sku">SKU <span>{{ variant.sku }}</span></p>
+  {%- endif -%}
+
+  {%- if tecnicas != blank -%}
+    <ul class="orei-pc__chips" role="list" aria-label="Técnicas de marcación disponibles">
+      {%- for t in tecnicas -%}
+        {%- assign tt = t | strip -%}
+        {%- if tt != blank -%}<li>{{ tt | capitalize }}</li>{%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- unless is_kit -%}
+    {%- render 'orei-kit-add', product: p, variant: 'page' -%}
+  {%- endunless -%}
+
+  {%- form 'contact', id: uid, class: 'orei-pc__form', data-orei-pc: '' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="orei-pc__success" role="status" tabindex="-1">
+        <span class="orei-pc__seal" aria-hidden="true">{% render 'orei-seal' %}</span>
+        <div>
+          <p class="orei-pc__success-title">¡Recibimos tu solicitud!</p>
+          <p class="orei-pc__success-text">Te enviamos el mockup con tu logo y el precio por volumen en 1 día hábil. Si es urgente, escríbenos por WhatsApp.</p>
+        </div>
+      </div>
+    {%- else -%}
+      {%- if form.errors -%}
+        <div class="orei-pc__errors" role="alert">
+          Revisa {% for field in form.errors %}{% if field == 'form' %}{{ form.errors.messages[field] }}{% else %}{{ form.errors.translated_fields[field] | downcase }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.
+        </div>
+      {%- endif -%}
+
+      <input type="hidden" name="contact[Origen]" value="Ficha de producto">
+      <input type="hidden" name="contact[Producto]" value="{{ p.title | escape }}">
+      <input type="hidden" name="contact[SKU]" value="{{ variant.sku | escape }}">
+      <input type="hidden" name="contact[Enlace]" value="{{ shop.url }}{{ p.url }}">
+
+      <fieldset class="orei-pc__group">
+        <legend class="orei-pc__legend"><span class="orei-pc__step">1</span> Personaliza tu producto</legend>
+
+        <div class="orei-pc__grid">
+          {%- if colores != blank -%}
+            <div class="orei-field">
+              <label for="{{ uid }}-color">Color del producto</label>
+              <select id="{{ uid }}-color" name="contact[Color]" data-orei-label="Color">
+                <option value="">Elegir color</option>
+                {%- for c in colores -%}
+                  {%- assign cc = c | strip -%}
+                  <option value="{{ cc | escape }}">{{ cc }}</option>
+                {%- endfor -%}
+                <option value="Otro (lo indico en comentarios)">Otro</option>
+              </select>
+            </div>
+          {%- else -%}
+            <div class="orei-field">
+              <label for="{{ uid }}-color">Color del producto</label>
+              <input id="{{ uid }}-color" type="text" name="contact[Color]" placeholder="Ej: azul, como mi logo" data-orei-label="Color">
+            </div>
+          {%- endif -%}
+
+          {%- if tecnicas != blank and tecnicas.size > 1 -%}
+            <div class="orei-field">
+              <label for="{{ uid }}-tec">Técnica de marcación</label>
+              <select id="{{ uid }}-tec" name="contact[Técnica]" data-orei-label="Técnica">
+                <option value="Que Orei me recomiende">Recomiéndame</option>
+                {%- for t in tecnicas -%}
+                  {%- assign tt = t | strip | capitalize -%}
+                  {%- if tt != blank -%}<option value="{{ tt | escape }}">{{ tt }}</option>{%- endif -%}
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+
+          <div class="orei-field">
+            <label for="{{ uid }}-logos">Cantidad de logos</label>
+            <select id="{{ uid }}-logos" name="contact[Cantidad de logos]" data-orei-label="Logos" data-orei-logos>
+              <option value="1">1 logo</option>
+              <option value="2">2 logos</option>
+              <option value="3">3 logos</option>
+            </select>
+          </div>
+
+          <div class="orei-field">
+            <label for="{{ uid }}-print">Impresión del logo</label>
+            <select id="{{ uid }}-print" name="contact[Impresión del logo]" data-orei-label="Impresión" data-orei-print>
+              {%- if has_spot -%}
+                <option value="1 color">1 color</option>
+                <option value="2 colores">2 colores</option>
+              {%- endif -%}
+              {%- if has_full -%}
+                <option value="Full color" data-mode="full">Full color (degradados o fotos)</option>
+              {%- endif -%}
+              {%- if has_laser -%}
+                <option value="Grabado láser" data-mode="laser">Grabado láser (sin tinta)</option>
+              {%- endif -%}
+              <option value="Que Orei me recomiende">No sé, recomiéndenme</option>
+            </select>
+          </div>
+
+          <div class="orei-field">
+            <label for="{{ uid }}-qty">Cantidad <span aria-hidden="true">*</span></label>
+            <input id="{{ uid }}-qty" type="number" inputmode="numeric" name="contact[Cantidad]" min="{{ min_qty }}" step="1" value="{{ min_qty }}" required data-orei-label="Cantidad">
+            <small>Mínimo {{ min_qty }} {{ unit_label }}</small>
+          </div>
+
+          <div class="orei-field">
+            <label for="{{ uid }}-date">Fecha requerida</label>
+            <input id="{{ uid }}-date" type="date" name="contact[Fecha requerida]" data-orei-label="Fecha">
+            {%- if plazo_text != blank -%}<small>Producción: {{ plazo_text }}</small>{%- endif -%}
+          </div>
+        </div>
+
+        {%- assign pt = p.metafields.custom.precio_tramos.value -%}
+        {%- if pt != blank and pt.t != blank -%}
+          <div class="orei-pc__estimate" data-orei-estimate data-tramos='{{ pt.t | json | escape }}'>
+            <p class="orei-pc__tierhint">Precio por unidad según cantidad. Toca un tramo o escribe tu cantidad arriba.</p>
+            <div class="orei-pc__tiers" role="group" aria-label="Elegir cantidad por tramo">
+              {%- for t in pt.t -%}
+                <button type="button" data-q="{{ t[0] }}" aria-pressed="false"><span>{{ t[0] }}+ {{ unit_label }}</span><b>{{ t[1] | times: 100 | money_without_trailing_zeros }}</b><small>c/u + IVA</small></button>
+              {%- endfor -%}
+            </div>
+            <p class="orei-pc__total">
+              <span>Total estimado</span>
+              <b data-orei-total>&nbsp;</b>
+              <small data-orei-unit></small>
+            </p>
+            <input type="hidden" name="contact[Precio estimado]" data-orei-estimate-input data-orei-label="Precio estimado">
+            <small class="orei-pc__estnote">Precios + IVA por unidad, con 1 logo en la técnica más económica. El valor final lo confirmamos con el mockup.</small>
+          </div>
+        {%- endif -%}
+
+        <label class="orei-pc__check">
+          <input type="checkbox" name="contact[Muestra]" value="Sí, quiero una muestra antes del pedido" data-orei-label="Muestra">
+          <span><strong>Quiero una muestra</strong> antes de confirmar el pedido completo</span>
+        </label>
+
+        {%- render 'orei-logo-preview', uid: uid, p: p -%}
+
+        <div class="orei-pc__logos" data-orei-logo-fields>
+          {%- for i in (1..3) -%}
+            <div class="orei-field" data-orei-logo-field="{{ i }}"{% if i > 1 %} hidden{% endif %}>
+              <label for="{{ uid }}-logo{{ i }}">{% if i == 1 %}O pega el enlace a tu logo <span data-orei-logo-n hidden>1</span>{% else %}Enlace al logo {{ i }}{% endif %} <small class="orei-pc__opt">(opcional)</small></label>
+              <input id="{{ uid }}-logo{{ i }}" type="url" name="contact[Logo {{ i }}]" placeholder="Drive, Dropbox o tu sitio web"{% if i > 1 %} disabled{% endif %}>
+            </div>
+          {%- endfor -%}
+          <small>Ideal en vector (AI, PDF, SVG o EPS) con todos sus colores. Si no lo tienes a mano, envíalo después a hola@orei.cl.</small>
+        </div>
+      </fieldset>
+
+      <fieldset class="orei-pc__group">
+        <legend class="orei-pc__legend"><span class="orei-pc__step">2</span> Tus datos</legend>
+        <div class="orei-pc__grid">
+          <div class="orei-field">
+            <label for="{{ uid }}-name">Nombre <span aria-hidden="true">*</span></label>
+            <input id="{{ uid }}-name" type="text" name="contact[Nombre]" autocomplete="name" required>
+          </div>
+          <div class="orei-field">
+            <label for="{{ uid }}-co">Empresa <span aria-hidden="true">*</span></label>
+            <input id="{{ uid }}-co" type="text" name="contact[Empresa]" autocomplete="organization" required>
+          </div>
+          <div class="orei-field">
+            <label for="{{ uid }}-mail">Correo <span aria-hidden="true">*</span></label>
+            <input id="{{ uid }}-mail" type="email" name="contact[email]" autocomplete="email" required>
+          </div>
+          <div class="orei-field">
+            <label for="{{ uid }}-tel">Teléfono</label>
+            <input id="{{ uid }}-tel" type="tel" name="contact[Teléfono]" autocomplete="tel" placeholder="+56 9">
+          </div>
+        </div>
+        <div class="orei-field">
+          <label for="{{ uid }}-body">Comentarios</label>
+          <textarea id="{{ uid }}-body" name="contact[body]" rows="3" placeholder="Ubicación del logo, presupuesto, dirección de despacho…" data-orei-label="Comentarios"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="orei-pc__actions">
+        <button type="submit" class="orei-btn orei-btn--primary orei-pc__submit">
+          {{ settings.orei_quote_label | default: 'Solicitar cotización' }}
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="orei-btn orei-btn--ghost orei-pc__wa" href="https://wa.me/{{ wa }}?text={{ 'Hola Orei, quiero cotizar: ' | append: p.title | url_encode }}" target="_blank" rel="noopener" data-orei-wa data-product="{{ p.title | escape }}" data-sku="{{ variant.sku | escape }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <p class="orei-pc__note">Sin costo ni compromiso. Te respondemos con mockup y precio en 1 día hábil.</p>
+      {%- assign alt_page = settings.orei_custom_page | default: '/pages/a-pedido' -%}
+      <p class="orei-pc__alt">¿Lo necesitas en otro color, material o tamaño? <a href="{{ alt_page }}?parecido={{ p.title | url_encode }}">Te conseguimos algo parecido</a></p>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+<script>
+  (() => {
+    const form = document.getElementById({{ uid | json }});
+    if (!form || form.dataset.oreiReady) return;
+    form.dataset.oreiReady = '1';
+    const logos = form.querySelector('[data-orei-logos]');
+    const syncLogos = () => {
+      const n = parseInt(logos && logos.value, 10) || 1;
+      form.querySelectorAll('[data-orei-logo-field]').forEach((f) => {
+        const on = parseInt(f.dataset.oreiLogoField, 10) <= n;
+        f.hidden = !on;
+        const input = f.querySelector('input');
+        if (input) input.disabled = !on;
+      });
+      const tag = form.querySelector('[data-orei-logo-n]');
+      if (tag) tag.hidden = n < 2;
+    };
+    if (logos) { logos.addEventListener('change', syncLogos); syncLogos(); }
+    const tec = form.querySelector('select[name="contact[Técnica]"]');
+    const print = form.querySelector('[data-orei-print]');
+    if (tec && print) {
+      const laserOpt = print.querySelector('[data-mode="laser"]');
+      tec.addEventListener('change', () => {
+        const v = tec.value.toLowerCase();
+        const isLaser = v.includes('láser') || v.includes('laser') || v.includes('grabado');
+        Array.from(print.options).forEach((o) => {
+          if (o === laserOpt || o.value === 'Que Orei me recomiende') return;
+          o.disabled = isLaser;
+        });
+        if (isLaser && laserOpt) print.value = laserOpt.value;
+        else if (!isLaser && print.value === (laserOpt && laserOpt.value)) print.selectedIndex = 0;
+      });
+      print.addEventListener('change', () => {
+        if (print.value !== (laserOpt && laserOpt.value)) return;
+        const match = Array.from(tec.options).find((o) => /l[aá]ser|grabado/i.test(o.value));
+        if (match) tec.value = match.value;
+      });
+    }
+    const est = form.querySelector('[data-orei-estimate]');
+    if (est) {
+      const tiers = JSON.parse(est.dataset.tramos || '[]');
+      const qty = form.querySelector('input[name="contact[Cantidad]"]');
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('es-CL');
+      const out = est.querySelector('[data-orei-total]');
+      const unit = est.querySelector('[data-orei-unit]');
+      const hidden = est.querySelector('[data-orei-estimate-input]');
+      const calc = () => {
+        const q = parseInt(qty && qty.value, 10) || 0;
+        let pick = null;
+        tiers.forEach((t) => { if (q >= t[0]) pick = t; });
+        est.querySelectorAll('[data-q]').forEach((b) => { const on = !!pick && +b.dataset.q === pick[0]; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        if (!pick) { out.textContent = 'Desde ' + (tiers[0] ? tiers[0][0] : '') + ' unidades'; unit.textContent = ''; hidden.value = ''; return; }
+        const total = pick[1] * q;
+        out.textContent = fmt(total) + ' + IVA';
+        unit.textContent = q + ' × ' + fmt(pick[1]);
+        hidden.value = fmt(total) + ' + IVA (' + q + ' × ' + fmt(pick[1]) + ')';
+      };
+      if (qty) { qty.addEventListener('input', calc); qty.addEventListener('change', calc); }
+      est.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {
+        if (!qty) return;
+        qty.value = b.dataset.q;
+        qty.dispatchEvent(new Event('input', { bubbles: true }));
+        qty.focus({ preventScroll: true });
+        qty.select && qty.select();
+        qty.classList.remove('is-flash'); void qty.offsetWidth; qty.classList.add('is-flash');
+        if (qty.getBoundingClientRect().top < 0) qty.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+      calc();
+    }
+    const wa = form.querySelector('[data-orei-wa]');
+    if (!wa) return;
+    const base = wa.getAttribute('href').split('?')[0];
+    const build = () => {
+      const lines = ['Hola Orei, quiero cotizar: ' + wa.dataset.product + (wa.dataset.sku ? ' (' + wa.dataset.sku + ')' : '')];
+      form.querySelectorAll('[data-orei-label]').forEach((el) => {
+        let v = el.type === 'checkbox' ? (el.checked ? 'Sí' : '') : (el.value || '').trim();
+        if (v) lines.push(el.dataset.oreiLabel + ': ' + v);
+      });
+      lines.push(location.href.split('?')[0]);
+      wa.setAttribute('href', base + '?text=' + encodeURIComponent(lines.join('\n')));
+    };
+    form.addEventListener('input', build);
+    form.addEventListener('change', build);
+    build();
+    const ok = form.querySelector('.orei-pc__success');
+    if (ok) ok.focus();
+  })();
+</script>
+
+<style>
+  .orei-pc { display: flex; flex-direction: column; gap: 16px; width: 100%; font-family: var(--orei-font); color: var(--orei-sumi);
+    --o-line: var(--orei-line); --o-muted: var(--orei-muted); --o-fg: var(--orei-sumi); }
+  .orei-pc [hidden] { display: none !important; }
+  .orei-pc label [data-orei-logo-n] { color: inherit; }
+  .orei-pc__opt { font-weight: 400; color: var(--orei-muted); font-size: 12px; }
+  .orei-pc__logos { display: flex; flex-direction: column; gap: 12px; }
+  .orei-pc__logos > small { font-size: 12px; color: var(--orei-muted); margin-top: -4px; }
+  .orei-pc__sku { margin: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--orei-muted); }
+  .orei-pc__sku span { color: var(--orei-sumi); font-weight: 500; letter-spacing: .06em; }
+  .orei-pc__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .orei-pc__chips li { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--orei-arena); color: var(--orei-ink-2); }
+  .orei-pc__form { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 3vw, 24px); border: 1px solid var(--orei-line); border-radius: var(--orei-radius-lg); background: var(--orei-white); }
+  .orei-pc__group { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .orei-pc__group + .orei-pc__group { padding-top: 18px; box-shadow: 0 -1px 0 var(--orei-line); }
+  .orei-pc, .orei-pc *, .orei-pc *::before, .orei-pc *::after { box-sizing: border-box; }
+  .orei-pc__legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 2px; font-size: 15px; font-weight: 700; }
+  .orei-pc__step { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; background: var(--orei-shu); color: var(--orei-washi); font-size: 13px; transform: rotate(-6deg); }
+  .orei-pc__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 420px) { .orei-pc__grid { grid-template-columns: 1fr; } }
+  .orei-pc .orei-field label { font-size: 12px; font-weight: 500; color: var(--orei-ink-2); }
+  .orei-pc .orei-field input, .orei-pc .orei-field select, .orei-pc .orei-field textarea { min-height: 44px; padding: 10px 12px; font-size: 14px; background: var(--orei-washi); }
+  .orei-pc .orei-field textarea { min-height: 80px; }
+  .orei-pc .orei-field small { font-size: 11px; color: var(--orei-muted); }
+  .orei-pc__check { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--orei-radius); background: var(--orei-washi); font-size: 13px; line-height: 1.5; cursor: pointer; }
+  .orei-pc__check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--orei-shu); flex: none; }
+  .orei-pc__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .orei-pc__estimate { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--orei-radius); background: var(--orei-washi); }
+  .orei-pc__tierhint { margin: 0; font-size: 12px; color: var(--orei-muted); }
+  .orei-pc__tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; }
+  .orei-pc__tiers button { font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--orei-line); background: var(--orei-white); font-size: 12px; color: var(--orei-muted); transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .orei-pc__tiers button:hover { border-color: var(--orei-sumi); transform: translateY(-1px); }
+  .orei-pc__tiers button:focus-visible { outline: 2px solid var(--orei-shu); outline-offset: 2px; }
+  .orei-pc__tiers button b { font-size: 14px; color: var(--orei-sumi); font-variant-numeric: tabular-nums; }
+  .orei-pc__tiers button small { font-size: 11px; }
+  .orei-pc__tiers button.is-on { border-color: var(--orei-shu); box-shadow: 0 0 0 1px var(--orei-shu); }
+  .orei-pc input.is-flash { animation: orei-flash 1.1s ease-out; }
+  @keyframes orei-flash { 0% { box-shadow: 0 0 0 0 rgba(200,64,43,.55); border-color: var(--orei-shu); } 100% { box-shadow: 0 0 0 10px rgba(200,64,43,0); } }
+  @media (prefers-reduced-motion: reduce) { .orei-pc__tiers button, .orei-pc input.is-flash { transition: none; animation: none; } }
+  .orei-pc__total { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .orei-pc__total span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--orei-muted); }
+  .orei-pc__total b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .orei-pc__total small { font-size: 12px; color: var(--orei-muted); }
+  .orei-pc__estnote { font-size: 12px; color: var(--orei-muted); line-height: 1.45; }
+  .orei-pc__submit { flex: 1 1 200px; white-space: nowrap; padding: 0 16px; }
+  .orei-pc__wa { flex: 0 0 auto; }
+  .orei-pc__submit { min-height: 52px; font-size: 15px; }
+  .orei-pc__wa { min-height: 52px; padding: 0 18px; }
+  .orei-pc__wa svg { width: 18px; height: 18px; }
+  .orei-pc__note { margin: -6px 0 0; font-size: 12px; color: var(--orei-muted); text-align: center; }
+  .orei-pc__alt { text-align: center; margin: 10px 0 0; padding-top: 12px; border-top: 1px dashed var(--o-line, #E0D6C4); font-size: 13px; color: var(--o-muted, #6B645A); }
+  .orei-pc__alt a { color: var(--orei-shu, #C8402B); font-weight: 700; text-underline-offset: 3px; }
+  .orei-pc__errors { padding: 10px 14px; border-radius: var(--orei-radius); background: #FBE9E3; color: var(--orei-shu-dark); font-size: 13px; }
+  .orei-pc__success { display: flex; gap: 16px; align-items: center; outline: none; }
+  .orei-pc__seal { width: 56px; flex: none; transform: rotate(-6deg); }
+  .orei-pc__success-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+  .orei-pc__success-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--orei-ink-2); }
+</style>

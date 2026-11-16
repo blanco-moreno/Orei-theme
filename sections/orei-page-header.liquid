@@ -1,0 +1,45 @@
+<section
+  class="orei-section orei-ph orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="orei-container orei-ph__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="orei-h1 orei-ph__title">{{ section.settings.heading | default: page.title }}</h1>
+    {%- if section.settings.text != blank -%}<p class="orei-lead">{{ section.settings.text }}</p>{%- endif -%}
+    {%- if section.settings.show_content and page.content != blank -%}
+      <div class="orei-text orei-ph__content rte">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .orei-ph__inner { display: flex; flex-direction: column; gap: 18px; }
+  .orei-ph__title { font-size: clamp(34px, 5vw, 56px); max-width: 20ch; }
+  .orei-ph__content { max-width: 65ch; font-size: 17px; }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Encabezado",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo" },
+    { "type": "text", "id": "heading", "label": "Título", "info": "Si lo dejas vacío se usa el título de la página." },
+    { "type": "textarea", "id": "text", "label": "Bajada" },
+    { "type": "checkbox", "id": "show_content", "label": "Mostrar el contenido de la página", "default": false },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "arena",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" },
+        { "value": "shu", "label": "Shu (bermellón)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "Orei · Encabezado" }]
+}
+{% endschema %}

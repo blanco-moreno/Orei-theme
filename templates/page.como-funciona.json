@@ -1,0 +1,205 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "header": {
+      "type": "orei-page-header",
+      "settings": {
+        "eyebrow": "Cómo funciona",
+        "heading": "Simple para ti, prolijo de principio a fin",
+        "text": "Nos encargamos de proveedores, personalización, control de calidad y despacho."
+      }
+    },
+    "process": {
+      "type": "orei-process",
+      "blocks": {
+        "p1": {
+          "type": "paso",
+          "settings": {
+            "title": "Cuéntanos qué necesitas",
+            "text": "Elige productos o un kit, la cantidad y la fecha. Si no sabes qué regalar, te proponemos opciones según tu presupuesto.",
+            "time": "Respuesta en 1 día hábil"
+          }
+        },
+        "p2": {
+          "type": "paso",
+          "settings": {
+            "title": "Recibe tu mockup y cotización",
+            "text": "Te enviamos una imagen con tu logo aplicado en cada producto y el precio final con IVA.",
+            "time": "1 a 2 días hábiles"
+          }
+        },
+        "p3": {
+          "type": "paso",
+          "settings": {
+            "title": "Aprueba y producimos",
+            "text": "Con tu aprobación y el abono, personalizamos y revisamos cada unidad antes de despachar.",
+            "time": "7 a 15 días hábiles según producto"
+          }
+        },
+        "p4": {
+          "type": "paso",
+          "settings": {
+            "title": "Entregamos",
+            "text": "Despachamos a tu oficina o directo a cada persona, en cualquier región de Chile.",
+            "time": "Con factura electrónica"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {}
+    },
+    "benefits": {
+      "type": "orei-benefits",
+      "blocks": {
+        "b1": {
+          "type": "beneficio",
+          "settings": {
+            "title": "Mockup antes de producir",
+            "text": "Ves tu logo aplicado en el producto antes de aprobar."
+          }
+        },
+        "b2": {
+          "type": "beneficio",
+          "settings": {
+            "title": "Desde 25 unidades",
+            "text": "Pedidos pequeños para pymes y grandes para empresas."
+          }
+        },
+        "b3": {
+          "type": "beneficio",
+          "settings": {
+            "title": "Factura electrónica",
+            "text": "Emitimos factura para que lo rindas sin problemas."
+          }
+        },
+        "b4": {
+          "type": "beneficio",
+          "settings": {
+            "title": "Despacho a todo Chile",
+            "text": "Entregamos en tu oficina o directo a tu equipo."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "orei-faq",
+      "blocks": {
+        "f1": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuál es el pedido mínimo?",
+            "answer": "<p>Depende del producto y de la técnica de personalización. En la mayoría de los artículos trabajamos desde 25 unidades. Si necesitas menos, consúltanos y buscamos una alternativa.</p>"
+          }
+        },
+        "f2": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuánto se demora un pedido?",
+            "answer": "<p>Entre 7 y 15 días hábiles desde que apruebas el mockup y recibimos el abono. Algunos productos o técnicas especiales pueden tardar más; te lo indicamos en la cotización.</p>"
+          }
+        },
+        "f3": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Puedo ver cómo queda mi logo antes de producir?",
+            "answer": "<p>Sí. Antes de producir te enviamos un mockup digital con tu logo aplicado en cada producto. Solo producimos cuando lo apruebas por escrito.</p>"
+          }
+        },
+        "f4": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Emiten factura?",
+            "answer": "<p>Sí, emitimos factura electrónica a nombre de tu empresa. Los precios de la cotización se indican con IVA.</p>"
+          }
+        },
+        "f5": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Despachan a regiones?",
+            "answer": "<p>Sí, despachamos a todo Chile. El costo y el plazo dependen de la comuna y del volumen, y se incluyen en tu cotización.</p>"
+          }
+        },
+        "f6": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Qué técnicas de personalización usan?",
+            "answer": "<p>Serigrafía, tampografía, grabado láser, bordado, sublimación e impresión UV, según el material de cada producto. Te recomendamos la que mejor se ve y más dura.</p>"
+          }
+        },
+        "f7": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo se paga?",
+            "answer": "<p>Trabajamos con un abono del 50% para iniciar la producción y el saldo contra entrega. Aceptamos transferencia bancaria y pago con tarjeta.</p>"
+          }
+        },
+        "f8": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Necesito mi logo en un formato especial?",
+            "answer": "<p>Lo ideal es en vector (AI, PDF o SVG). Si solo tienes una imagen, revisamos si sirve; si no, te ayudamos a vectorizarlo.</p>"
+          }
+        },
+        "f9": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Pueden despachar a cada persona por separado?",
+            "answer": "<p>Sí. Nos envías una planilla con los nombres y direcciones y entregamos cada regalo por separado, ideal para equipos remotos.</p>"
+          }
+        },
+        "f10": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Puedo cambiar productos de un kit?",
+            "answer": "<p>Sí, los kits son una base. Puedes quitar, sumar o reemplazar productos y ajustar el empaque.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10"
+      ],
+      "settings": {
+        "scheme": "blanco"
+      }
+    },
+    "cta": {
+      "type": "orei-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "process",
+    "benefits",
+    "faq",
+    "cta"
+  ]
+}

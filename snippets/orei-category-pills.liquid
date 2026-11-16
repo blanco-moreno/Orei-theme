@@ -1,0 +1,79 @@
+{%- doc -%}
+  Orei: píldoras de categorías sobre el catálogo, y subcategorías (tipo de producto) dentro de cada categoría.
+  Las categorías salen del menú elegido en Configuración del tema > Orei. Si no hay menú, usa todas las colecciones con productos.
+
+  @param {object} collection - The current collection
+{%- enddoc -%}
+{%- liquid
+  assign menu = settings.orei_catalog_menu
+  assign all_url = routes.all_products_collection_url
+  assign is_all = false
+  if collection.handle == 'all' or collection.handle == blank
+    assign is_all = true
+  endif
+-%}
+<nav class="orei-pills" aria-label="Categorías">
+  <ul class="orei-pills__row" role="list">
+    <li>
+      <a href="{{ all_url }}" class="orei-pill{% if is_all %} is-active{% endif %}"{% if is_all %} aria-current="page"{% endif %}>
+        Todos <span class="orei-pill__n">{{ collections.all.products_count }}</span>
+      </a>
+    </li>
+    {%- if menu != blank and menu.links.size > 0 -%}
+      {%- for link in menu.links -%}
+        {%- liquid
+          assign c = link.object
+          assign active = false
+          if link.type == 'collection_link' and c.handle == collection.handle
+            assign active = true
+          endif
+        -%}
+        <li>
+          <a href="{{ link.url }}" class="orei-pill{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+            {{ link.title }}
+            {%- if link.type == 'collection_link' %} <span class="orei-pill__n">{{ c.products_count }}</span>{% endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for c in collections -%}
+        {%- if c.handle == 'all' or c.handle == 'frontpage' or c.products_count == 0 -%}{% continue %}{%- endif -%}
+        {%- assign active = false -%}
+        {%- if c.handle == collection.handle -%}{%- assign active = true -%}{%- endif -%}
+        <li>
+          <a href="{{ c.url }}" class="orei-pill{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+            {{ c.title }} <span class="orei-pill__n">{{ c.products_count }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+
+  {%- unless is_all -%}
+    {%- assign types = collection.all_types -%}
+    {%- if types.size > 1 and types.size <= 30 -%}
+      <ul class="orei-pills__row orei-pills__row--sub" role="list" aria-label="Tipo de producto">
+        <li>
+          <a href="{{ collection.url }}" class="orei-pill orei-pill--sub{% if current_tags == blank %} is-active{% endif %}">Todo {{ collection.title | downcase }}</a>
+        </li>
+        {%- for t in types -%}
+          {%- if t == blank -%}{% continue %}{%- endif -%}
+          {%- assign th = t | handleize -%}
+          {%- assign active = false -%}
+          {%- for ct in current_tags -%}{%- assign cth = ct | handleize -%}{%- if cth == th -%}{%- assign active = true -%}{%- endif -%}{%- endfor -%}
+          <li>
+            <a href="{{ collection.url }}/{{ th }}" class="orei-pill orei-pill--sub{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>{{ t }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endunless -%}
+</nav>
+<script>
+  (() => {
+    document.querySelectorAll('.orei-pills .is-active').forEach((a) => {
+      const row = a.closest('.orei-pills__row');
+      if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = a.offsetLeft - row.clientWidth / 2 + a.offsetWidth / 2;
+    });
+  })();
+</script>
