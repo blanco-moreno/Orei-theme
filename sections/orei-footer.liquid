@@ -19,10 +19,10 @@
           {%- if nav_menu.links.size > 0 -%}
             {%- for link in nav_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
           {%- else -%}
-            <li><a href="{{ routes.all_products_collection_url }}">Catálogo</a></li>
-            <li><a href="/pages/como-funciona">Cómo funciona</a></li>
+            <li><a href="/#servicios">Servicios</a></li>
+            <li><a href="/#portafolio">Portafolio</a></li>
             <li><a href="/pages/nosotros">Nosotros</a></li>
-            <li><a href="/pages/preguntas-frecuentes">Preguntas frecuentes</a></li>
+            <li><a href="{{ routes.all_products_collection_url }}">Merchandising</a></li>
             <li><a href="/pages/cotizar">Cotizar</a></li>
           {%- endif -%}
         </ul>
