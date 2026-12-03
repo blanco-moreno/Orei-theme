@@ -3,10 +3,10 @@
     "hero": {
       "type": "orei-hero",
       "settings": {
-        "eyebrow": "Estudio de diseño para marcas y empresas",
-        "heading": "Tu marca, lista para vender.",
-        "highlight": "vender",
-        "subheading": "Diseñamos logos, etiquetas, contenido para redes, sitios web y apps. Lo hacemos igual que con nuestras propias marcas, que ya están en el mercado.",
+        "eyebrow": "Estudio de diseño · Santiago de Chile",
+        "heading": "Marcas con sello propio.",
+        "highlight": "sello",
+        "subheading": "Diseñamos logos, etiquetas, contenido para redes, sitios web y apps. Lo hacemos igual que con nuestras propias marcas, que ya se venden en Chile.",
         "button_label": "Cotizar mi proyecto",
         "button_link": "/pages/cotizar",
         "button2_label": "Ver trabajos",
@@ -14,7 +14,7 @@
         "note": "Cotización sin costo · Factura electrónica · Todo Chile",
         "mosaic": "orei-pf-blackrhino-250-naranja.jpg\norei-pf-aweku-guasacaca.jpg\norei-pf-glossen.jpg\norei-pf-cimik.jpg",
         "animate": true,
-        "scheme": "arena",
+        "scheme": "sumi",
         "padding_top": 96,
         "padding_bottom": 96
       }
@@ -102,7 +102,7 @@
             "category": "Packaging",
             "text": "Marca, etiqueta y fotos de la línea de magnesio líquido.",
             "bg": "white",
-            "size": "normal"
+            "size": "tall"
           }
         },
         "w2": {
@@ -319,7 +319,7 @@
         "intro": "Black Rhino, Glossen, Aweku y Pikku son marcas propias: las diseñamos, las fotografiamos y hoy se venden. Así trabajamos también para ti.",
         "logos_title": "Logos",
         "note": "",
-        "scheme": "arena",
+        "scheme": "sumi",
         "padding_top": 96,
         "padding_bottom": 96
       }
@@ -373,7 +373,7 @@
         "button_label": "Cotizar mi proyecto",
         "button_link": "/pages/cotizar",
         "animate": true,
-        "scheme": "sumi"
+        "scheme": "arena"
       }
     },
     "why": {
