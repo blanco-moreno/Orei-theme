@@ -13,7 +13,7 @@
       { "type": "paragraph", "content": "Orei vende por cotización. Estas opciones quitan los elementos de compra directa de la tienda." },
       { "type": "checkbox", "id": "orei_hide_cart", "label": "Ocultar carrito en el encabezado", "default": true },
       { "type": "header", "content": "Arma tu kit" },
-      { "type": "checkbox", "id": "orei_kit_enabled", "label": "Permitir que los clientes armen su propio kit", "default": true, "info": "Agrega el botón \"+ Kit\" en productos y la barra flotante \"Mi kit\"." },
+      { "type": "checkbox", "id": "orei_kit_enabled", "label": "Permitir que los clientes armen su propio kit", "default": false, "info": "Agrega el botón \"+ Kit\" en productos y la barra flotante \"Mi kit\"." },
       { "type": "url", "id": "orei_kit_page", "label": "Página de Arma tu kit", "info": "Si lo dejas vacío se usa /pages/arma-tu-kit." },
       { "type": "header", "content": "Orei · Fundador" },
       { "type": "image_picker", "id": "orei_founder_photo", "label": "Foto del fundador", "info": "Vertical 4:5, buena luz, fondo simple. Se usa en Quiénes somos y en \"Por qué elegirnos\"." },

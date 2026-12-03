@@ -1,0 +1,25 @@
+{%- comment -%}
+  Sitio de regalos corporativos (catálogo, kits, a pedido): redirige esas
+  páginas al inicio del estudio. Para restaurarlas, quita el render de este
+  snippet en layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign go = false
+  case request.page_type
+    when 'collection', 'list-collections', 'product', 'cart'
+      assign go = true
+    when 'page'
+      assign legacy = 'arma-tu-kit,a-pedido,como-funciona,preguntas-frecuentes' | split: ','
+      if legacy contains template.suffix or legacy contains page.handle
+        assign go = true
+      endif
+  endcase
+  if request.design_mode
+    assign go = false
+  endif
+-%}
+{%- if go -%}
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ routes.root_url }}">
+  <script>window.location.replace({{ routes.root_url | json }});</script>
+{%- endif -%}
