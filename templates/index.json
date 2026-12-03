@@ -69,8 +69,8 @@
             "text": "Tazas, botellas, cuadernos y kits con tu logo, desde 25 unidades, con mockup antes de producir.",
             "items": "",
             "price": "",
-            "cta_label": "Ver catálogo",
-            "cta_link": "/collections/all",
+            "cta_label": "Cotizar merchandising",
+            "cta_link": "/pages/cotizar?servicio=Merchandising%20con%20logo",
             "tone": "card",
             "compact": true
           }
@@ -465,7 +465,7 @@
           "type": "pregunta",
           "settings": {
             "question": "¿Siguen haciendo merchandising?",
-            "answer": "<p>Sí. Puedes ver el catálogo de productos con logo y cotizarlos desde 25 unidades.</p>"
+            "answer": "<p>Sí. Hacemos tazas, botellas, cuadernos y kits con tu logo desde 25 unidades, con un mockup antes de producir. Elige \"Merchandising con logo\" en el formulario de cotización.</p>"
           }
         }
       },
