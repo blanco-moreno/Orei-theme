@@ -1,0 +1,117 @@
+<section
+  class="orei-section orei-services orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiServicesTitle-{{ section.id }}"
+  id="servicios"
+>
+  <div class="orei-container">
+    <div class="orei-services__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="OreiServicesTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<p class="orei-lead">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+
+    <ul class="orei-services__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign items = block.settings.items | newline_to_br | split: '<br />' -%}
+        <li class="orei-services__card{% if block.settings.compact %} orei-services__card--compact{% endif %} orei-services__card--{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+          <div class="orei-services__top">
+            {%- if block.settings.number != blank -%}<span class="orei-services__num">{{ block.settings.number }}</span>{%- endif -%}
+            <h3 class="orei-h3 orei-services__title">{{ block.settings.title }}</h3>
+            {%- if block.settings.text != blank -%}<p class="orei-text">{{ block.settings.text }}</p>{%- endif -%}
+          </div>
+          {%- if block.settings.items != blank -%}
+            <ul class="orei-services__items" role="list">
+              {%- for item in items -%}
+                {%- assign clean = item | strip -%}
+                {%- if clean != blank -%}<li>{{ clean }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <div class="orei-services__foot">
+            {%- if block.settings.price != blank -%}<p class="orei-services__price">{{ block.settings.price }}</p>{%- endif -%}
+            {%- if block.settings.cta_label != blank -%}
+              <a class="orei-services__link" href="{{ block.settings.cta_link | default: '/pages/cotizar' }}">
+                {{ block.settings.cta_label }}
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .orei-services__head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 48px); max-width: 760px; }
+  .orei-services__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 750px) { .orei-services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .orei-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .orei-services__card--compact { grid-column: 1 / -1; } }
+  .orei-services__card {
+    display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3vw, 32px); min-width: 0;
+    border-radius: var(--orei-radius-lg); background: var(--o-card); border: 1px solid var(--o-line);
+  }
+  .orei-services__card--sumi { background: var(--orei-sumi); border-color: var(--orei-sumi); --o-fg: var(--orei-washi); --o-soft: #D9D1C3; --o-muted: #B8B0A3; --o-line: #3A3631; color: var(--orei-washi); }
+  .orei-services__top { display: grid; gap: 10px; }
+  .orei-services__num { font-size: 13px; letter-spacing: .2em; color: var(--orei-shu); font-weight: 600; }
+  .orei-services__title { font-size: clamp(22px, 2.2vw, 26px); }
+  .orei-services__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: start; }
+  .orei-services__items li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.5; color: var(--o-fg); }
+  .orei-services__items li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--orei-shu); }
+  .orei-services__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--o-line); }
+  .orei-services__price { margin: 0; font-size: 15px; font-weight: 600; color: var(--o-fg); }
+  .orei-services__link { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--o-fg); text-decoration: none; }
+  .orei-services__link svg { width: 16px; height: 16px; transition: transform .2s ease; }
+  .orei-services__link:hover svg { transform: translateX(3px); }
+  @media (min-width: 1100px) {
+    .orei-services__card--compact { flex-direction: row; align-items: center; gap: 32px; }
+    .orei-services__card--compact .orei-services__top { flex: 1; }
+    .orei-services__card--compact .orei-services__items { flex: 1; }
+    .orei-services__card--compact .orei-services__foot { border-top: 0; padding-top: 0; flex-direction: column; align-items: flex-end; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Servicios",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Servicios" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Todo lo que tu marca necesita para vender" },
+    { "type": "textarea", "id": "intro", "label": "Texto" },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "washi",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "linea",
+      "name": "Línea de servicio",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Número o etiqueta", "default": "01" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Marca y packaging" },
+        { "type": "textarea", "id": "text", "label": "Texto" },
+        { "type": "textarea", "id": "items", "label": "Qué incluye", "info": "Uno por línea." },
+        { "type": "text", "id": "price", "label": "Precio", "info": "Por ejemplo: Desde $150.000 + IVA" },
+        { "type": "text", "id": "cta_label", "label": "Texto del enlace", "default": "Cotizar" },
+        { "type": "url", "id": "cta_link", "label": "Enlace" },
+        {
+          "type": "select", "id": "tone", "label": "Estilo", "default": "card",
+          "options": [ { "value": "card", "label": "Tarjeta clara" }, { "value": "sumi", "label": "Tarjeta oscura" } ]
+        },
+        { "type": "checkbox", "id": "compact", "label": "Ocupar todo el ancho (fila horizontal)", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Orei · Servicios" }]
+}
+{% endschema %}

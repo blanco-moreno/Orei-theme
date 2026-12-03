@@ -45,7 +45,7 @@
             <a class="orei-btn orei-btn--primary" href="{{ section.settings.button_link | default: '/pages/cotizar' }}">{{ section.settings.button_label }}</a>
           {%- endif -%}
           {%- if wa != blank -%}
-            <a class="orei-btn orei-btn--ghost" href="https://wa.me/{{ wa }}?text={{ 'Hola Sergio, quiero cotizar regalos corporativos' | url_encode }}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+            <a class="orei-btn orei-btn--ghost" href="https://wa.me/{{ wa }}?text={{ section.settings.wa_text | default: 'Hola Sergio, quiero cotizar un proyecto' | url_encode }}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
           {%- endif -%}
         </div>
       </div>
@@ -100,6 +100,7 @@
       { "value": "compact", "label": "Compacto (para fichas de producto)" }
     ] },
     { "type": "header", "content": "Fundador" },
+    { "type": "text", "id": "wa_text", "label": "Mensaje inicial de WhatsApp", "default": "Hola Sergio, quiero cotizar un proyecto" },
     { "type": "checkbox", "id": "show_founder", "label": "Mostrar franja del fundador", "default": true, "info": "La foto y el nombre se configuran en Configuración del tema > Orei · Fundador." },
     { "type": "text", "id": "founder_text", "label": "Texto de la franja", "default": "Te atiende directamente el fundador, de la cotización a la entrega." },
     { "type": "text", "id": "button_label", "label": "Botón", "default": "Cotizar ahora" },

@@ -1,0 +1,189 @@
+{%- liquid
+  assign cats = ''
+  for block in section.blocks
+    if block.type == 'pieza' and block.settings.category != blank
+      unless cats contains block.settings.category
+        assign cats = cats | append: block.settings.category | append: '|'
+      endunless
+    endif
+  endfor
+  assign cat_list = cats | split: '|'
+-%}
+<section
+  class="orei-section orei-pf orei-scheme--{{ section.settings.scheme }}"
+  style="--o-pad-top: {{ section.settings.padding_top }}px; --o-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="OreiPfTitle-{{ section.id }}"
+  id="portafolio"
+>
+  <div class="orei-container">
+    <div class="orei-pf__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="orei-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="OreiPfTitle-{{ section.id }}" class="orei-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<p class="orei-lead">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+
+    {%- if cat_list.size > 1 -%}
+      <div class="orei-pf__filters" role="group" aria-label="Filtrar trabajos">
+        <button type="button" class="orei-pf__filter" data-pf-filter="*" aria-pressed="true">Todo</button>
+        {%- for c in cat_list -%}
+          <button type="button" class="orei-pf__filter" data-pf-filter="{{ c | handleize }}" aria-pressed="false">{{ c }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="orei-pf__grid" role="list" data-pf-grid>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pieza' -%}
+          <li class="orei-pf__item orei-pf__item--{{ block.settings.size }}" data-pf-cat="{{ block.settings.category | handleize }}" {{ block.shopify_attributes }}>
+            <figure class="orei-pf__fig orei-pf__fig--{{ block.settings.bg }}">
+              <div class="orei-pf__media">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw', widths: '400, 600, 900, 1200', alt: block.settings.title, class: 'orei-pf__img' }}
+                {%- elsif block.settings.asset != blank -%}
+                  <img class="orei-pf__img" src="{{ block.settings.asset | asset_url }}" width="1200" height="1200" alt="{{ block.settings.title | escape }}" loading="lazy" decoding="async">
+                {%- endif -%}
+              </div>
+              <figcaption class="orei-pf__cap">
+                <span class="orei-pf__cat">{{ block.settings.category }}</span>
+                <strong class="orei-pf__title">{{ block.settings.title }}</strong>
+                {%- if block.settings.text != blank -%}<span class="orei-pf__text">{{ block.settings.text }}</span>{%- endif -%}
+              </figcaption>
+            </figure>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- assign has_logos = false -%}
+    {%- for block in section.blocks -%}{%- if block.type == 'logo' -%}{%- assign has_logos = true -%}{%- endif -%}{%- endfor -%}
+    {%- if has_logos -%}
+      <div class="orei-pf__logos">
+        {%- if section.settings.logos_title != blank -%}<p class="orei-eyebrow">{{ section.settings.logos_title }}</p>{%- endif -%}
+        <ul class="orei-pf__logo-grid" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'logo' -%}
+              <li class="orei-pf__logo" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: block.settings.name }}
+                {%- elsif block.settings.asset != blank -%}
+                  <img src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.name | escape }}" width="300" height="120" loading="lazy" decoding="async">
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.note != blank -%}<p class="orei-pf__note">{{ section.settings.note }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var buttons = root.querySelectorAll('[data-pf-filter]');
+    var items = root.querySelectorAll('[data-pf-cat]');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-pf-filter');
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        items.forEach(function (it) { it.hidden = !(f === '*' || it.getAttribute('data-pf-cat') === f); });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .orei-pf__head { display: grid; gap: 14px; margin-bottom: clamp(24px, 3vw, 36px); max-width: 760px; }
+  .orei-pf__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .orei-pf__filter {
+    font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--o-fg); border: 1px solid var(--o-line);
+  }
+  .orei-pf__filter[aria-pressed="true"] { background: var(--o-fg); color: var(--o-bg); border-color: var(--o-fg); }
+  .orei-pf__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 750px) { .orei-pf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 990px) { .orei-pf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .orei-pf__item--wide { grid-column: span 2; } }
+  .orei-pf__item[hidden] { display: none; }
+  .orei-pf__fig { margin: 0; height: 100%; display: flex; flex-direction: column; border-radius: var(--orei-radius-lg); overflow: hidden; background: var(--o-card); border: 1px solid var(--o-line); }
+  .orei-pf__media { aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; background: #fff; }
+  .orei-pf__item--wide .orei-pf__media { aspect-ratio: 2 / 1; }
+  .orei-pf__fig--dark .orei-pf__media { background: #000; }
+  .orei-pf__fig--paper .orei-pf__media { background: var(--orei-washi); }
+  .orei-pf__img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .orei-pf__fig--cover .orei-pf__img { object-fit: cover; object-position: top center; }
+  .orei-pf__fig:hover .orei-pf__img { transform: scale(1.03); }
+  .orei-pf__cap { display: grid; gap: 4px; padding: 16px 18px 18px; }
+  .orei-pf__cat { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--o-muted); }
+  .orei-pf__title { font-size: 16px; color: var(--o-fg); font-weight: 600; }
+  .orei-pf__text { font-size: 14px; color: var(--o-soft); line-height: 1.5; }
+  .orei-pf__logos { margin-top: clamp(40px, 5vw, 64px); display: grid; gap: 18px; }
+  .orei-pf__logo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 750px) { .orei-pf__logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .orei-pf__logo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .orei-pf__logo { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: 18px 20px; background: var(--orei-white); border: 1px solid var(--o-line); border-radius: var(--orei-radius); }
+  .orei-pf__logo img { max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain; }
+  .orei-pf__note { margin: 0; font-size: 13px; color: var(--o-muted); }
+</style>
+
+{% schema %}
+{
+  "name": "Orei · Portafolio",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Portafolio" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Marcas que creamos y lanzamos" },
+    { "type": "textarea", "id": "intro", "label": "Texto" },
+    { "type": "text", "id": "logos_title", "label": "Título de la fila de logos", "default": "Logos y marcas" },
+    { "type": "text", "id": "note", "label": "Nota bajo los logos" },
+    {
+      "type": "select", "id": "scheme", "label": "Color de fondo", "default": "arena",
+      "options": [
+        { "value": "washi", "label": "Washi (papel)" },
+        { "value": "blanco", "label": "Blanco" },
+        { "value": "arena", "label": "Arena" },
+        { "value": "sumi", "label": "Sumi (tinta)" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Margen superior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Margen inferior", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "pieza",
+      "name": "Trabajo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "asset", "label": "Imagen del tema (archivo en assets)", "info": "Se usa si no eliges una imagen arriba." },
+        { "type": "text", "id": "title", "label": "Título", "default": "Proyecto" },
+        { "type": "text", "id": "category", "label": "Categoría (filtro)", "default": "Packaging" },
+        { "type": "text", "id": "text", "label": "Descripción corta" },
+        {
+          "type": "select", "id": "bg", "label": "Fondo de la imagen", "default": "white",
+          "options": [
+            { "value": "white", "label": "Blanco, imagen completa" },
+            { "value": "paper", "label": "Papel, imagen completa" },
+            { "value": "dark", "label": "Negro, imagen completa" },
+            { "value": "cover", "label": "Llenar el recuadro" }
+          ]
+        },
+        {
+          "type": "select", "id": "size", "label": "Tamaño", "default": "normal",
+          "options": [ { "value": "normal", "label": "Normal" }, { "value": "wide", "label": "Ancho (2 columnas)" } ]
+        }
+      ]
+    },
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "asset", "label": "Imagen del tema (archivo en assets)" },
+        { "type": "text", "id": "name", "label": "Nombre de la marca" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Orei · Portafolio" }]
+}
+{% endschema %}

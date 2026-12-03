@@ -55,7 +55,20 @@
       </div>
 
       <div class="orei-hero__art">
-        {%- if section.settings.image != blank -%}
+        {%- assign mosaic = section.settings.mosaic | newline_to_br | split: '<br />' -%}
+        {%- if section.settings.mosaic != blank -%}
+          <div class="orei-hero__mosaic" data-orei-tilt>
+            {%- for m in mosaic -%}
+              {%- assign f = m | strip -%}
+              {%- if f != blank -%}
+                {%- assign spd = forloop.index | modulo: 2 | times: 50 | minus: 25 -%}
+                <div class="orei-hero__tile orei-hero__tile--{{ forloop.index }}" data-orei-speed="{{ spd }}">
+                  <img src="{{ f | asset_url }}" alt="" width="600" height="600" loading="{% if forloop.index < 3 %}eager{% else %}lazy{% endif %}" decoding="async">
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- elsif section.settings.image != blank -%}
           <div class="orei-hero__media">
             <div class="orei-hero__media-inner" data-orei-speed="70">
               {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'orei-hero__image', loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: section.settings.image.alt | default: section.settings.heading }}
@@ -110,6 +123,12 @@
   }
   .orei-word__line path { fill: none; stroke: var(--orei-shu); stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .orei-scheme--shu .orei-word__line path { stroke: var(--orei-washi); }
+
+  /* Mosaico de trabajos */
+  .orei-hero__mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 560px; margin-inline: auto; }
+  .orei-hero__tile { aspect-ratio: 1 / 1; border-radius: var(--orei-radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--o-line); box-shadow: 0 24px 48px -30px rgba(34,32,29,.35); transform: translate3d(0, var(--orei-py, 0px), 0); will-change: transform; }
+  .orei-hero__tile:nth-child(2), .orei-hero__tile:nth-child(4) { margin-top: 36px; }
+  .orei-hero__tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
   /* Imagen con parallax */
   .orei-hero__media { position: relative; overflow: hidden; border-radius: var(--orei-radius-lg); aspect-ratio: 4 / 5; }
@@ -195,6 +214,7 @@
     { "type": "text", "id": "recipients", "label": "Tarjeta: destinatarios", "default": "Tu equipo, Tus clientes, Tu evento", "info": "Separados por coma. Van rotando en la línea \"Para\"." },
     { "type": "text", "id": "sender", "label": "Tarjeta: remitente", "default": "Tu empresa" },
     { "type": "checkbox", "id": "animate", "label": "Animaciones de entrada y parallax", "default": true },
+    { "type": "textarea", "id": "mosaic", "label": "Mosaico de trabajos (archivos del tema)", "info": "Un archivo de assets por línea, hasta 4. Si lo llenas, reemplaza la imagen." },
     { "type": "image_picker", "id": "image", "label": "Imagen (opcional)", "info": "Si no subes una imagen, se muestra la tarjeta de dedicatoria con el logo y el sello." },
     {
       "type": "select", "id": "scheme", "label": "Color de fondo", "default": "arena",

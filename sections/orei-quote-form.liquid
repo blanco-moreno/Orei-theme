@@ -43,7 +43,7 @@
             </div>
           {%- endif -%}
 
-          <input type="hidden" name="contact[Origen]" value="Formulario de cotización">
+          <input type="hidden" name="contact[Origen]" value="{% if section.settings.mode == 'proyecto' %}Formulario de proyecto (estudio){% else %}Formulario de cotización{% endif %}">
 
           <fieldset class="orei-quote__fieldset">
             <legend>Tus datos</legend>
@@ -74,6 +74,54 @@
             </div>
           </fieldset>
 
+          {%- if section.settings.mode == 'proyecto' -%}
+          <fieldset class="orei-quote__fieldset">
+            <legend>Tu proyecto</legend>
+            <div class="orei-quote__row">
+              <div class="orei-field">
+                <label for="OreiService-{{ section.id }}">¿Qué necesitas? <span aria-hidden="true">*</span></label>
+                <select id="OreiService-{{ section.id }}" name="contact[Servicio]" required data-orei-prefill="servicio">
+                  <option value="">Elige un servicio</option>
+                  <option>Logo y marca</option>
+                  <option>Etiquetas y packaging</option>
+                  <option>Papelería corporativa</option>
+                  <option>Fotos de producto y mockups</option>
+                  <option>Gestión de redes sociales</option>
+                  <option>Piezas para redes y anuncios</option>
+                  <option>Video de producto o marca</option>
+                  <option>Sitio web o landing page</option>
+                  <option>App a medida</option>
+                  <option>Merchandising con logo</option>
+                  <option>Otro o varios</option>
+                </select>
+              </div>
+              <div class="orei-field">
+                <label for="OreiBudgetP-{{ section.id }}">Presupuesto aproximado</label>
+                <select id="OreiBudgetP-{{ section.id }}" name="contact[Presupuesto]">
+                  <option value="">Prefiero que me propongan</option>
+                  <option>Hasta $200.000</option>
+                  <option>$200.000 a $500.000</option>
+                  <option>$500.000 a $1.500.000</option>
+                  <option>Más de $1.500.000</option>
+                </select>
+              </div>
+            </div>
+            <div class="orei-quote__row">
+              <div class="orei-field">
+                <label for="OreiDateP-{{ section.id }}">¿Para cuándo lo necesitas?</label>
+                <input id="OreiDateP-{{ section.id }}" type="date" name="contact[Fecha requerida]">
+              </div>
+              <div class="orei-field">
+                <label for="OreiLinkP-{{ section.id }}">Tu sitio o Instagram</label>
+                <input id="OreiLinkP-{{ section.id }}" type="text" name="contact[Sitio o Instagram]" placeholder="www.tumarca.cl o @tumarca">
+              </div>
+            </div>
+            <div class="orei-field">
+              <label for="OreiMsgP-{{ section.id }}">Cuéntanos tu proyecto <span aria-hidden="true">*</span></label>
+              <textarea id="OreiMsgP-{{ section.id }}" name="contact[body]" required placeholder="Qué vendes, a quién le vendes y qué quieres lograr. Si tienes referencias que te gustan, pega los enlaces.">{{ form.body }}</textarea>
+            </div>
+          </fieldset>
+          {%- else -%}
           <fieldset class="orei-quote__fieldset">
             <legend>Tu pedido</legend>
             <div class="orei-field">
@@ -124,6 +172,7 @@
               <textarea id="OreiMsg-{{ section.id }}" name="contact[body]" placeholder="Ocasión, colores, ideas o productos que te gustaron">{{ form.body }}</textarea>
             </div>
           </fieldset>
+          {%- endif -%}
 
           <div class="orei-quote__submit">
             <button type="submit" class="orei-btn orei-btn--primary">{{ section.settings.button_label }}</button>
@@ -140,9 +189,11 @@
     try {
       var params = new URLSearchParams(window.location.search);
       var product = params.get('producto');
-      if (!product) return;
       var input = document.querySelector('#shopify-section-{{ section.id }} [data-orei-prefill="producto"]');
-      if (input && !input.value) input.value = product;
+      if (product && input && !input.value) input.value = product;
+      var service = params.get('servicio');
+      var sel = document.querySelector('#shopify-section-{{ section.id }} [data-orei-prefill="servicio"]');
+      if (service && sel) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].text.toLowerCase() === service.toLowerCase()) { sel.selectedIndex = i; break; } } }
     } catch (e) {}
   })();
 </script>
@@ -182,6 +233,7 @@
   "name": "Orei · Cotización",
   "tag": "div",
   "settings": [
+    { "type": "select", "id": "mode", "label": "Tipo de formulario", "default": "merch", "options": [ { "value": "merch", "label": "Merchandising (producto y cantidad)" }, { "value": "proyecto", "label": "Proyecto de diseño o desarrollo" } ] },
     { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "Cotización sin costo" },
     { "type": "text", "id": "heading", "label": "Título", "default": "Cuéntanos qué quieres regalar" },
     { "type": "richtext", "id": "intro", "label": "Texto", "default": "<p>Completa el formulario y te respondemos en un día hábil con opciones, precios y un mockup con tu logo.</p>" },

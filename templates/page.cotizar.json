@@ -12,15 +12,28 @@
       "type": "orei-page-header",
       "settings": {
         "eyebrow": "Cotizar",
-        "heading": "Cotiza tus regalos corporativos",
-        "text": "Te respondemos en un día hábil con opciones, precios con IVA y un mockup con tu logo."
+        "heading": "Cuéntanos tu proyecto",
+        "text": "Te respondemos con una propuesta, el plazo y un precio cerrado. Sin costo."
       }
     },
     "form": {
       "type": "orei-quote-form",
       "settings": {
         "padding_top": 48,
-        "phone": "+56 9 9586 3946"
+        "phone": "+56 9 9586 3946",
+        "mode": "proyecto",
+        "eyebrow": "Cotización sin costo",
+        "heading": "¿Qué necesita tu marca?",
+        "intro": "<p>Completa el formulario y te respondemos con una propuesta y un precio cerrado. Si es merchandising, elige esa opción y te pedimos los detalles.</p>",
+        "next_1_title": "Te contactamos",
+        "next_1_text": "Revisamos tu proyecto y aclaramos dudas por correo, WhatsApp o videollamada.",
+        "next_2_title": "Recibes la propuesta",
+        "next_2_text": "Qué incluye, plazo y precio cerrado antes de empezar.",
+        "next_3_title": "Diseñamos contigo",
+        "next_3_text": "Te mostramos avances y ajustamos hasta entregar los archivos finales.",
+        "button_label": "Enviar mi proyecto",
+        "success_title": "¡Gracias! Recibimos tu proyecto",
+        "success_text": "Te escribiremos pronto con preguntas o una propuesta."
       }
     },
     "faq": {
@@ -29,36 +42,29 @@
         "f1": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Cuál es el pedido mínimo?",
-            "answer": "<p>Depende del producto y de la técnica de personalización. En la mayoría de los artículos trabajamos desde 25 unidades. Si necesitas menos, consúltanos y buscamos una alternativa.</p>"
+            "question": "¿Qué necesito para empezar?",
+            "answer": "<p>Solo contarnos qué vendes y qué quieres lograr. Si tienes logo, colores o referencias, nos sirven.</p>"
           }
         },
         "f2": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Cuánto se demora un pedido?",
-            "answer": "<p>Entre 7 y 15 días hábiles desde que apruebas el mockup y recibimos el abono. Algunos productos o técnicas especiales pueden tardar más; te lo indicamos en la cotización.</p>"
+            "question": "¿Me entregan los archivos editables?",
+            "answer": "<p>Sí, recibes los archivos finales para imprenta, redes o web, incluidos los editables.</p>"
           }
         },
         "f3": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Puedo ver cómo queda mi logo antes de producir?",
-            "answer": "<p>Sí. Antes de producir te enviamos un mockup digital con tu logo aplicado en cada producto. Solo producimos cuando lo apruebas por escrito.</p>"
+            "question": "¿Emiten factura?",
+            "answer": "<p>Sí, emitimos factura electrónica a nombre de tu empresa.</p>"
           }
         },
         "f4": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Emiten factura?",
-            "answer": "<p>Sí, emitimos factura electrónica a nombre de tu empresa. Los precios de la cotización se indican con IVA.</p>"
-          }
-        },
-        "f5": {
-          "type": "pregunta",
-          "settings": {
-            "question": "¿Despachan a regiones?",
-            "answer": "<p>Sí, despachamos a todo Chile. El costo y el plazo dependen de la comuna y del volumen, y se incluyen en tu cotización.</p>"
+            "question": "¿Y si necesito merchandising?",
+            "answer": "<p>Elige \"Merchandising con logo\" en el formulario o revisa el catálogo. Trabajamos desde 25 unidades y te enviamos un mockup antes de producir.</p>"
           }
         }
       },
@@ -66,87 +72,16 @@
         "f1",
         "f2",
         "f3",
-        "f4",
-        "f5"
+        "f4"
       ],
       "settings": {
         "scheme": "blanco"
-      }
-    },
-    "why": {
-      "type": "orei-why",
-      "blocks": {
-        "r1": {
-          "type": "razon",
-          "settings": {
-            "icon": "eye",
-            "title": "Ves tu logo antes de pagar",
-            "text": "Prueba tu logo en cualquier producto aquí mismo y recibe un mockup sin costo antes de aprobar."
-          }
-        },
-        "r2": {
-          "type": "razon",
-          "settings": {
-            "icon": "tag",
-            "title": "Precios a la vista",
-            "text": "Cada producto muestra su precio desde 25 unidades. Sabes cuánto cuesta sin esperar una cotización."
-          }
-        },
-        "r3": {
-          "type": "razon",
-          "settings": {
-            "icon": "pen",
-            "title": "Tu marca en manos de un diseñador",
-            "text": "Revisamos tu logo y lo adaptamos a cada técnica, bordado, láser o serigrafía, para que se vea nítido."
-          }
-        },
-        "r4": {
-          "type": "razon",
-          "settings": {
-            "icon": "refresh",
-            "title": "Stock en Chile, actualizado cada día",
-            "text": "El catálogo se sincroniza a diario con el stock disponible. Lo que ves, se puede pedir."
-          }
-        },
-        "r5": {
-          "type": "razon",
-          "settings": {
-            "icon": "chat",
-            "title": "Un solo contacto",
-            "text": "Hablas con una persona, por WhatsApp o correo, desde la primera pregunta hasta la entrega."
-          }
-        },
-        "r6": {
-          "type": "razon",
-          "settings": {
-            "icon": "doc",
-            "title": "Factura y plazos claros",
-            "text": "Factura electrónica y entrega en 7 a 15 días hábiles según el producto, confirmados al cotizar."
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6"
-      ],
-      "settings": {
-        "layout": "compact",
-        "show_founder": false,
-        "scheme": "washi",
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "heading": "Por qué cotizar con Orei"
       }
     }
   },
   "order": [
     "header",
     "form",
-    "why",
     "faq"
   ]
 }
