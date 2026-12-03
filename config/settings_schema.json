@@ -43,12 +43,12 @@
       { "type": "text", "id": "orei_whatsapp", "label": "WhatsApp para cotizaciones", "default": "+56 9 9586 3946", "info": "Con código de país. Lo usan el botón flotante y los botones de WhatsApp del sitio." },
       { "type": "header", "content": "Botón flotante de WhatsApp" },
       { "type": "checkbox", "id": "orei_wa_float", "label": "Mostrar en todo el sitio", "default": true },
-      { "type": "text", "id": "orei_wa_float_label", "label": "Texto", "default": "Habla con un ejecutivo" },
+      { "type": "text", "id": "orei_wa_float_label", "label": "Texto", "default": "Conversemos tu proyecto" },
       { "type": "text", "id": "orei_wa_float_sub", "label": "Texto secundario", "default": "Lunes a viernes, 9 a 18 h" },
-      { "type": "textarea", "id": "orei_wa_float_message", "label": "Mensaje inicial opción 1", "default": "Hola Orei, quiero cotizar regalos corporativos para mi empresa.", "info": "En la ficha de producto se agrega el nombre y el enlace del producto." },
-      { "type": "text", "id": "orei_wa_opt_quote", "label": "Opción 1", "default": "Cotizar un producto" },
-      { "type": "text", "id": "orei_wa_opt_custom", "label": "Opción 2", "default": "Busco algo que no está en el catálogo" },
-      { "type": "textarea", "id": "orei_wa_float_message_custom", "label": "Mensaje inicial opción 2", "default": "Hola Orei, busco un producto que no está en su catálogo. Les mando una foto de referencia:" },
+      { "type": "textarea", "id": "orei_wa_float_message", "label": "Mensaje inicial opción 1", "default": "Hola Orei, quiero cotizar un proyecto de diseño para mi marca.", "info": "En la ficha de producto se agrega el nombre y el enlace del producto." },
+      { "type": "text", "id": "orei_wa_opt_quote", "label": "Opción 1", "default": "Cotizar un proyecto de diseño" },
+      { "type": "text", "id": "orei_wa_opt_custom", "label": "Opción 2", "default": "Cotizar merchandising con mi logo" },
+      { "type": "textarea", "id": "orei_wa_float_message_custom", "label": "Mensaje inicial opción 2", "default": "Hola Orei, quiero cotizar merchandising con el logo de mi empresa." },
       { "type": "select", "id": "orei_wa_float_side", "label": "Posición", "default": "right", "options": [ { "value": "right", "label": "Derecha" }, { "value": "left", "label": "Izquierda" } ] }
     ]
   },
