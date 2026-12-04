@@ -4,7 +4,7 @@
     assign sugg = settings.orei_featured_collection | default: collections['seleccion-orei']
   endif
   assign catalog = section.settings.catalog_link | default: routes.all_products_collection_url
-  assign wa = settings.orei_whatsapp | default: '+56 9 9586 3946' | remove: '+' | remove: ' ' | remove: '-'
+  assign wa = settings.orei_whatsapp | default: '+56 9 5370 7341' | remove: '+' | remove: ' ' | remove: '-'
   assign uid = 'OreiKitB-' | append: section.id
 -%}
 <section
