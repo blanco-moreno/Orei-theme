@@ -221,7 +221,9 @@
             "text": "Marca, etiqueta y fotos de la línea de magnesio líquido.",
             "kind": "recorte",
             "image": "orei-x-cut-br-250-naranja.webp",
-            "bg": "radial-gradient(60% 55% at 50% 45%,#8a3a16 0%,#3a2016 45%,#191715 85%)"
+            "bg": "radial-gradient(60% 55% at 50% 45%,#8a3a16 0%,#3a2016 45%,#191715 85%)",
+            "gallery": "orei-pf-blackrhino-250-limon.webp\norei-g-br-1.webp\norei-g-br-2.webp\norei-g-br-3.webp\norei-g-br-4.webp\norei-x-br-logo.png",
+            "about": "Marca propia de magnesio líquido para crossfit y escalada: logo, etiquetas para 100 y 250 ml en dos aromas, fotos de producto y videos para redes."
           }
         },
         "w2": {
@@ -234,7 +236,9 @@
             "laptop": "orei-x-dev-cimik-desk.webp",
             "phone1": "orei-x-dev-cimik-phone.webp",
             "bg": "radial-gradient(75% 75% at 25% 20%,#3a7be0 0%,#1a3f80 55%,#0c1c3a 100%)",
-            "wide": true
+            "wide": true,
+            "gallery": "orei-g-cimik-1.webp\norei-g-cimik-2.webp\norei-g-cimik-3.webp\norei-g-cimik-4.webp\norei-g-cimik-5.webp\norei-g-cimik-6.webp\norei-g-cimik-7.webp\norei-g-cimik-8.webp\norei-g-cimik-9.webp",
+            "about": "App propia para imprentas: marca, diseño y desarrollo de la app, landing, anuncios para redes y tarjetas de presentación."
           }
         },
         "w3": {
@@ -245,7 +249,9 @@
             "text": "Marca y envase de cera en barra para cabello.",
             "kind": "recorte",
             "image": "orei-x-cut-glossen.webp",
-            "bg": "radial-gradient(60% 55% at 50% 45%,#8b6248 0%,#4a3123 50%,#22180f 90%)"
+            "bg": "radial-gradient(60% 55% at 50% 45%,#8b6248 0%,#4a3123 50%,#22180f 90%)",
+            "gallery": "orei-g-glossen-1.webp\norei-g-glossen-2.webp",
+            "about": "Marca propia de cera en barra para cabello: logo, envase y fotos de producto."
           }
         },
         "w4": {
@@ -256,7 +262,9 @@
             "text": "Calendario de escritorio para DHL Supply Chain. Propuesta 1.",
             "kind": "foto",
             "image": "orei-pf-dhl-amarillo.webp",
-            "wide": true
+            "wide": true,
+            "gallery": "orei-g-dhl1-1.webp",
+            "about": "Propuesta 1 de calendario de escritorio 2027: mockup y diseño plano."
           }
         },
         "w5": {
@@ -266,7 +274,9 @@
             "cats": "galvano,impreso",
             "text": "Reconocimientos grabados para los premios internos de Aramark.",
             "kind": "completa",
-            "image": "orei-pf-galvano-aramark.webp"
+            "image": "orei-pf-galvano-aramark.webp",
+            "gallery": "",
+            "about": "Diseño para grabado láser de reconocimientos de una premiación interna."
           }
         },
         "w6": {
@@ -276,7 +286,9 @@
             "cats": "marca,etiqueta",
             "text": "Marca y etiqueta de salsas y panes artesanales.",
             "kind": "foto",
-            "image": "orei-pf-aweku-guasacaca.webp"
+            "image": "orei-pf-aweku-guasacaca.webp",
+            "gallery": "orei-g-aweku-1.webp",
+            "about": "Marca propia de salsas y panes artesanales: logo y etiquetas."
           }
         },
         "w7": {
@@ -289,7 +301,9 @@
             "phone1": "orei-x-dev-dulcifra-app.webp",
             "phone2": "orei-x-dev-dulcifra-landing.webp",
             "bg": "radial-gradient(75% 75% at 50% 15%,#f5cf86 0%,#cf8f45 55%,#6e3f1c 100%)",
-            "wide": true
+            "wide": true,
+            "gallery": "orei-g-dulcifra-1.webp\norei-g-dulcifra-2.webp\norei-g-dulcifra-3.webp\norei-g-dulcifra-4.webp\norei-g-dulcifra-5.webp",
+            "about": "App propia para reposteras: marca, diseño y desarrollo de la app, landing y anuncios."
           }
         },
         "w8": {
@@ -300,7 +314,9 @@
             "text": "Marca y caja para productos de bebé.",
             "kind": "recorte",
             "image": "orei-x-cut-pikku.webp",
-            "bg": "radial-gradient(60% 55% at 50% 45%,#f1ebf8 0%,#d8c9ea 60%,#b9a3d6 100%)"
+            "bg": "radial-gradient(60% 55% at 50% 45%,#f1ebf8 0%,#d8c9ea 60%,#b9a3d6 100%)",
+            "gallery": "orei-x-cut-pikku.webp",
+            "about": "Marca propia de productos para bebés: logo y caja."
           }
         },
         "w9": {
@@ -311,7 +327,9 @@
             "text": "Logo y etiqueta para un apicultor.",
             "kind": "completa",
             "image": "orei-pf-campomiel-etiqueta.webp",
-            "wide": true
+            "wide": true,
+            "gallery": "orei-g-campomiel-1.webp\norei-g-campomiel-2.webp",
+            "about": "Logo y etiqueta (frente y reverso) para un apicultor."
           }
         },
         "w10": {
@@ -322,7 +340,9 @@
             "text": "Propuesta 2, en la línea roja de la marca.",
             "kind": "foto",
             "image": "orei-pf-dhl-rojo.webp",
-            "wide": true
+            "wide": true,
+            "gallery": "orei-g-dhl2-1.webp",
+            "about": "Propuesta 2 de calendario de escritorio 2027: mockup y diseño plano."
           }
         },
         "w11": {
@@ -335,7 +355,9 @@
             "laptop": "orei-x-dev-nivelo-desk.webp",
             "phone1": "orei-x-dev-nivelo-phone.webp",
             "bg": "radial-gradient(75% 75% at 25% 20%,#3f8d65 0%,#1d4a35 55%,#0e2318 100%)",
-            "wide": true
+            "wide": true,
+            "gallery": "orei-g-nivelo-1.webp\norei-g-nivelo-2.webp\norei-g-nivelo-3.webp\norei-g-nivelo-4.webp",
+            "about": "Planilla y landing propias para contratistas: presupuesto, gastos y utilidad por obra."
           }
         },
         "w12": {
@@ -346,7 +368,9 @@
             "text": "Nuevo formato en spray de agarre.",
             "kind": "recorte",
             "image": "orei-x-cut-br-spray.webp",
-            "bg": "radial-gradient(60% 55% at 50% 45%,#8a3a16 0%,#3a2016 45%,#191715 85%)"
+            "bg": "radial-gradient(60% 55% at 50% 45%,#8a3a16 0%,#3a2016 45%,#191715 85%)",
+            "gallery": "orei-g-brspray-1.webp",
+            "about": "Nuevo formato en spray de agarre para la línea Black Rhino."
           }
         },
         "w13": {
@@ -357,7 +381,9 @@
             "text": "Extensión de línea para un público nuevo.",
             "kind": "recorte",
             "image": "orei-x-cut-br-pole.webp",
-            "bg": "radial-gradient(60% 55% at 50% 45%,#3d6a8c 0%,#1d3244 55%,#10181f 90%)"
+            "bg": "radial-gradient(60% 55% at 50% 45%,#3d6a8c 0%,#1d3244 55%,#10181f 90%)",
+            "gallery": "orei-g-brpole-1.webp\norei-g-brpole-2.webp",
+            "about": "Extensión de la línea Black Rhino para pole dance, en dos versiones."
           }
         }
       },

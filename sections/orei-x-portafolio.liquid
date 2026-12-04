@@ -34,8 +34,38 @@
           {%- assign s = block.settings -%}
           {%- assign cs = s.cats | split: ',' -%}
           {%- capture cats_clean -%}{%- for c in cs -%}{{ c | strip }} {% endfor -%}{%- endcapture -%}
-          <article class="work{% if s.wide %} work--wide{% endif %}" data-cats="{{ cats_clean | strip }}" {{ block.shopify_attributes }}>
+          {%- liquid
+            assign gal = ''
+            if s.kind == 'dispositivos'
+              if s.laptop != blank
+                assign u = s.laptop | asset_url
+                assign gal = gal | append: u | append: '|'
+              endif
+              if s.phone1 != blank
+                assign u = s.phone1 | asset_url
+                assign gal = gal | append: u | append: '|'
+              endif
+              if s.phone2 != blank
+                assign u = s.phone2 | asset_url
+                assign gal = gal | append: u | append: '|'
+              endif
+            elsif s.image != blank
+              assign u = s.image | asset_url
+              assign gal = gal | append: u | append: '|'
+            endif
+            assign extra = s.gallery | newline_to_br | split: '<br />'
+            for e in extra
+              assign ef = e | strip
+              if ef != blank
+                assign u = ef | asset_url
+                assign gal = gal | append: u | append: '|'
+              endif
+            endfor
+            assign gal_count = gal | split: '|' | size
+          -%}
+          <article class="work{% if s.wide %} work--wide{% endif %}" data-cats="{{ cats_clean | strip }}" data-gallery="{{ gal }}" data-title="{{ s.title | escape }}" data-about="{{ s.about | default: s.text | escape }}" tabindex="0" role="button" aria-label="Ver proyecto {{ s.title | escape }}" {{ block.shopify_attributes }}>
             <div class="work__in">
+              <span class="work__more"><span class="ox-ico">{% render 'orei-icon', name: 'piezas' %}</span>{{ gal_count }} {% if gal_count == 1 %}imagen{% else %}imágenes{% endif %}</span>
               <div class="work__badges">
                 {%- for c in cs -%}
                   {%- assign cc = c | strip -%}
@@ -62,6 +92,18 @@
       </div>
     </div>
   </section>
+  <dialog class="ox-lb" id="oxLb" aria-labelledby="oxLbTitle">
+    <div class="ox-lb__head">
+      <div><p class="ox-lb__count" id="oxLbCount"></p><h3 id="oxLbTitle"></h3><p class="ox-lb__about" id="oxLbAbout"></p></div>
+      <button type="button" class="ox-lb__close" id="oxLbClose" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="ox-lb__track" id="oxLbTrack" tabindex="0"></div>
+    <div class="ox-lb__nav">
+      <button type="button" id="oxLbPrev" aria-label="Imagen anterior"><svg viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ox-lb__thumbs" id="oxLbThumbs"></div>
+      <button type="button" id="oxLbNext" aria-label="Imagen siguiente"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </dialog>
 </div>
 
 {% schema %}
@@ -86,6 +128,8 @@
         { "type": "text", "id": "phone1", "label": "Captura de celular 1 (archivo del tema)" },
         { "type": "text", "id": "phone2", "label": "Captura de celular 2 (archivo del tema)" },
         { "type": "text", "id": "bg", "label": "Fondo (color o degradado CSS)", "default": "#22201D" },
+        { "type": "textarea", "id": "gallery", "label": "Más imágenes del proyecto", "info": "Archivos del tema, uno por línea. Se ven al hacer clic en el trabajo." },
+        { "type": "textarea", "id": "about", "label": "Descripción en la galería (opcional)" },
         { "type": "checkbox", "id": "wide", "label": "Tarjeta ancha", "default": false }
       ]
     }
