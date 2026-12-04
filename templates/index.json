@@ -11,28 +11,28 @@
         "l1": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-blackrhino.png",
+            "asset": "orei-logo-blackrhino.webp",
             "name": "Black Rhino"
           }
         },
         "l2": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-glossen.png",
+            "asset": "orei-logo-glossen.webp",
             "name": "Glossen"
           }
         },
         "l3": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-aweku.png",
+            "asset": "orei-logo-aweku.webp",
             "name": "Aweku"
           }
         },
         "l4": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-campomiel.png",
+            "asset": "orei-logo-campomiel.webp",
             "name": "Campo Miel"
           }
         },
@@ -67,28 +67,28 @@
         "l9": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-indahouse.png",
+            "asset": "orei-logo-indahouse.webp",
             "name": "Indahouse Shop"
           }
         },
         "l10": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-achul.png",
+            "asset": "orei-logo-achul.webp",
             "name": "Achul Studio"
           }
         },
         "l11": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-samson.png",
+            "asset": "orei-logo-samson.webp",
             "name": "Samson the Lion"
           }
         },
         "l12": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-lennix.png",
+            "asset": "orei-logo-lennix.webp",
             "name": "Lennix"
           }
         }
@@ -119,7 +119,7 @@
             "title": "El logo",
             "text": "Black Rhino partió como un nombre. Le dimos un símbolo fuerte, fácil de reconocer en un gimnasio lleno.",
             "mode": "logo",
-            "main": "orei-x-br-logo.png",
+            "main": "orei-x-br-logo.webp",
             "caption": "Símbolo y logotipo",
             "tag": "Logo",
             "tag_icon": "marca"
@@ -169,7 +169,7 @@
           "type": "servicio",
           "settings": {
             "icon": "marca",
-            "image": "orei-pf-glossen.jpg",
+            "image": "orei-pf-glossen.webp",
             "title": "Marca y packaging",
             "text": "Creamos o renovamos tu marca y la llevamos al producto, lista para imprenta.",
             "items": "logo|Logo y manual de marca\netiqueta|Etiquetas y packaging\npapeleria|Papelería corporativa\nfoto|Fotos de producto y mockups\nimpreso|Calendarios y piezas impresas\ngalvano|Galvanos y reconocimientos grabados",
@@ -181,7 +181,7 @@
           "type": "servicio",
           "settings": {
             "icon": "contenido",
-            "image": "orei-pf-blackrhino-pole.jpg",
+            "image": "orei-pf-blackrhino-pole.webp",
             "title": "Contenido",
             "text": "Tu marca activa en redes todos los meses, con piezas y videos hechos para vender.",
             "items": "calendario|Gestión mensual de Instagram y Facebook\npiezas|Piezas para redes y anuncios\nvideo|Videos cortos de producto y marca",
@@ -194,7 +194,7 @@
           "type": "servicio",
           "settings": {
             "icon": "digital",
-            "image": "orei-pf-cimik.jpg",
+            "image": "orei-pf-cimik.webp",
             "title": "Digital",
             "text": "Sitios y apps diseñados y programados por nosotros, como Cimik, Dulcifra y Nivelo.",
             "items": "web|Landing pages y sitios web\ntienda|Tiendas online\napp|Diseño y desarrollo de apps",
@@ -231,8 +231,8 @@
             "cats": "app,web",
             "text": "App para imprentas: cotizaciones desde WhatsApp. Diseño, desarrollo y sitio.",
             "kind": "dispositivos",
-            "laptop": "orei-x-dev-cimik-desk.jpg",
-            "phone1": "orei-x-dev-cimik-phone.jpg",
+            "laptop": "orei-x-dev-cimik-desk.webp",
+            "phone1": "orei-x-dev-cimik-phone.webp",
             "bg": "radial-gradient(75% 75% at 25% 20%,#3a7be0 0%,#1a3f80 55%,#0c1c3a 100%)",
             "wide": true
           }
@@ -255,7 +255,7 @@
             "cats": "impreso",
             "text": "Calendario de escritorio para DHL Supply Chain. Propuesta 1.",
             "kind": "foto",
-            "image": "orei-pf-dhl-amarillo.jpg",
+            "image": "orei-pf-dhl-amarillo.webp",
             "wide": true
           }
         },
@@ -266,7 +266,7 @@
             "cats": "galvano,impreso",
             "text": "Reconocimientos grabados para los premios internos de Aramark.",
             "kind": "completa",
-            "image": "orei-pf-galvano-aramark.jpg"
+            "image": "orei-pf-galvano-aramark.webp"
           }
         },
         "w6": {
@@ -276,7 +276,7 @@
             "cats": "marca,etiqueta",
             "text": "Marca y etiqueta de salsas y panes artesanales.",
             "kind": "foto",
-            "image": "orei-pf-aweku-guasacaca.jpg"
+            "image": "orei-pf-aweku-guasacaca.webp"
           }
         },
         "w7": {
@@ -286,8 +286,8 @@
             "cats": "app,web",
             "text": "App y landing para reposteras.",
             "kind": "dispositivos",
-            "phone1": "orei-x-dev-dulcifra-app.jpg",
-            "phone2": "orei-x-dev-dulcifra-landing.jpg",
+            "phone1": "orei-x-dev-dulcifra-app.webp",
+            "phone2": "orei-x-dev-dulcifra-landing.webp",
             "bg": "radial-gradient(75% 75% at 50% 15%,#f5cf86 0%,#cf8f45 55%,#6e3f1c 100%)",
             "wide": true
           }
@@ -310,7 +310,7 @@
             "cats": "marca,etiqueta",
             "text": "Logo y etiqueta para un apicultor.",
             "kind": "completa",
-            "image": "orei-pf-campomiel-etiqueta.jpg",
+            "image": "orei-pf-campomiel-etiqueta.webp",
             "wide": true
           }
         },
@@ -321,7 +321,7 @@
             "cats": "impreso",
             "text": "Propuesta 2, en la línea roja de la marca.",
             "kind": "foto",
-            "image": "orei-pf-dhl-rojo.jpg",
+            "image": "orei-pf-dhl-rojo.webp",
             "wide": true
           }
         },
@@ -332,8 +332,8 @@
             "cats": "app,web",
             "text": "Planilla y landing para contratistas: presupuestos y utilidad por obra.",
             "kind": "dispositivos",
-            "laptop": "orei-x-dev-nivelo-desk.jpg",
-            "phone1": "orei-x-dev-nivelo-phone.jpg",
+            "laptop": "orei-x-dev-nivelo-desk.webp",
+            "phone1": "orei-x-dev-nivelo-phone.webp",
             "bg": "radial-gradient(75% 75% at 25% 20%,#3f8d65 0%,#1d4a35 55%,#0e2318 100%)",
             "wide": true
           }
