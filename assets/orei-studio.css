@@ -223,3 +223,4 @@
 @media(prefers-reduced-motion:reduce){.ox .marq__track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.ox .hero__hint span{animation:none}}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes marq{to{transform:translateX(-50%)}}
+html.lenis,html.lenis body{height:auto!important;overflow:visible!important}html.lenis .page-wrapper{height:auto!important;overflow:visible!important}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden!important}
