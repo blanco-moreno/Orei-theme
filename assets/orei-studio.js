@@ -197,9 +197,10 @@
     if (pf && track) mm.add('(min-width: 900px)', function () {
       pf.classList.add('pinned');
       var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-      var setH = function () { pf.style.height = (dist() + window.innerHeight) + 'px'; };
+      var K = 0.65; var len = function () { return Math.round(dist() * K); };
+      var setH = function () { pf.style.height = (len() + window.innerHeight) + 'px'; };
       setH();
-      var tw = gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: pf, start: function () { return 'top ' + headH(); }, end: function () { return '+=' + dist(); }, scrub: 1, invalidateOnRefresh: true, onRefreshInit: setH } });
+      var tw = gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: pf, start: function () { return 'top ' + headH(); }, end: function () { return '+=' + len(); }, scrub: 0.5, invalidateOnRefresh: true, onRefreshInit: setH } });
       $$('.work', track).forEach(function (w) {
         gsap.from($('.work__in', w), { rotateY: -18, z: -120, autoAlpha: 0.4, ease: 'none', scrollTrigger: { trigger: w, containerAnimation: tw, start: 'left 100%', end: 'left 55%', scrub: true } });
       });
@@ -268,6 +269,7 @@
       count.textContent = (cur + 1) + ' de ' + urls.length;
     };
     var open = function (w) {
+      opener = w;
       urls = (w.getAttribute('data-gallery') || '').split('|').filter(Boolean);
       if (!urls.length) return;
       var title = w.getAttribute('data-title') || '';
@@ -281,8 +283,17 @@
       go(0, false);
       track.focus();
     };
+    var opener = null;
     var close = function () { lb.close(); };
-    lb.addEventListener('close', function () { if (lenis) lenis.start(); track.innerHTML = ''; });
+    lb.addEventListener('close', function () {
+      track.innerHTML = '';
+      var pin = $('.ox .pf__pin'); if (pin) pin.scrollLeft = 0;
+      var y = window.scrollY;
+      if (opener) opener.focus({ preventScroll: true });
+      window.scrollTo(0, y);
+      if (lenis) { lenis.scrollTo(y, { immediate: true, force: true }); lenis.start(); }
+      if (window.ScrollTrigger) window.ScrollTrigger.update();
+    });
     $('#oxLbClose').addEventListener('click', close);
     $('#oxLbPrev').addEventListener('click', function () { go(cur - 1, true); });
     $('#oxLbNext').addEventListener('click', function () { go(cur + 1, true); });
