@@ -259,12 +259,12 @@
           "settings": {
             "title": "Calendario DHL 2027",
             "cats": "impreso",
-            "text": "Calendario de escritorio para DHL Supply Chain. Propuesta 1.",
+            "text": "Calendario de escritorio para DHL Supply Chain: dos propuestas.",
             "kind": "foto",
             "image": "orei-pf-dhl-amarillo.webp",
             "wide": true,
-            "gallery": "orei-g-dhl1-1.webp",
-            "about": "Propuesta 1 de calendario de escritorio 2027: mockup y diseño plano."
+            "gallery": "orei-g-dhl1-1.webp\norei-pf-dhl-rojo.webp\norei-g-dhl2-1.webp",
+            "about": "Dos propuestas de calendario de escritorio 2027 para DHL Supply Chain: mockups y diseño plano."
           }
         },
         "w5": {
@@ -332,19 +332,6 @@
             "about": "Logo y etiqueta (frente y reverso) para un apicultor."
           }
         },
-        "w10": {
-          "type": "trabajo",
-          "settings": {
-            "title": "Calendario DHL 2027",
-            "cats": "impreso",
-            "text": "Propuesta 2, en la línea roja de la marca.",
-            "kind": "foto",
-            "image": "orei-pf-dhl-rojo.webp",
-            "wide": true,
-            "gallery": "orei-g-dhl2-1.webp",
-            "about": "Propuesta 2 de calendario de escritorio 2027: mockup y diseño plano."
-          }
-        },
         "w11": {
           "type": "trabajo",
           "settings": {
@@ -385,20 +372,91 @@
             "gallery": "orei-g-brpole-1.webp\norei-g-brpole-2.webp",
             "about": "Extensión de la línea Black Rhino para pole dance, en dos versiones."
           }
+        },
+        "w20": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Lennix",
+            "cats": "app,web",
+            "text": "Plataforma para seguir obras de construcción: avance, plazos y presupuesto.",
+            "kind": "dispositivos",
+            "laptop": "orei-x-dev-lennix-desk.webp",
+            "phone1": "orei-x-dev-lennix-phone.webp",
+            "phone2": "orei-x-dev-lennix-phone2.webp",
+            "bg": "radial-gradient(75% 75% at 25% 20%,#f5a524 0%,#c46a10 50%,#1b2433 100%)",
+            "wide": true,
+            "gallery": "orei-g-lennix-1.webp\norei-g-lennix-2.webp",
+            "about": "App B2B para constructoras: diseño de producto, sistema de diseño y desarrollo front end. Panel de salud del portafolio, cronograma, presupuesto y aprobaciones."
+          }
+        },
+        "w21": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Utilisto",
+            "cats": "marca,web",
+            "text": "Marca y sitio para herramientas de oficios y negocios chicos.",
+            "kind": "dispositivos",
+            "laptop": "orei-x-dev-utilisto-desk.webp",
+            "bg": "radial-gradient(75% 75% at 25% 20%,#ffd35c 0%,#e9b10e 45%,#163238 100%)",
+            "wide": true,
+            "gallery": "orei-g-utilisto-1.webp\norei-g-utilisto-2.webp",
+            "about": "Marca, sitio y landings de venta para Utilisto y sus herramientas, como Nivelo."
+          }
+        },
+        "w22": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Tema Shopify Nuvori",
+            "cats": "web",
+            "text": "Tema premium para tiendas Shopify, con animaciones y versión móvil.",
+            "kind": "foto",
+            "image": "orei-pf-nuvori.webp",
+            "gallery": "orei-g-nuvori-1.webp\norei-g-nuvori-2.webp\norei-g-nuvori-3.webp\norei-g-nuvori-4.webp",
+            "about": "Tema para Shopify diseñado y desarrollado por nosotros: página de producto, carrito, animaciones configurables y diseño móvil."
+          }
+        },
+        "w23": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Tema Shopify Modunex",
+            "cats": "web",
+            "text": "Tema Shopify para tiendas de tecnología.",
+            "kind": "completa",
+            "image": "orei-pf-modunex.webp",
+            "gallery": "orei-g-modunex-1.webp\norei-g-modunex-2.webp\norei-g-modunex-3.webp\norei-g-modunex-4.webp",
+            "about": "Tema para Shopify: diseño para computador, tablet y celular, plantilla de producto, carrito y secciones personalizables."
+          }
+        },
+        "w24": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Sansón el León",
+            "cats": "marca,impreso",
+            "text": "Personaje, logo y libros infantiles ilustrados.",
+            "kind": "foto",
+            "image": "orei-pf-sanson.webp",
+            "wide": true,
+            "gallery": "orei-g-sanson-1.webp\norei-g-sanson-2.webp\norei-g-sanson-3.webp\norei-g-sanson-4.webp\norei-g-sanson-5.webp\norei-g-sanson-6.webp\norei-g-sanson-7.webp",
+            "about": "Marca propia de libros infantiles personalizados: personaje, logo, ilustración de los cuentos y banners."
+          }
         }
       },
       "block_order": [
         "w1",
         "w2",
+        "w20",
         "w3",
         "w4",
         "w5",
         "w6",
+        "w24",
         "w7",
         "w8",
         "w9",
-        "w10",
         "w11",
+        "w21",
+        "w22",
+        "w23",
         "w12",
         "w13"
       ]

@@ -74,7 +74,7 @@
               </div>
               {%- case s.kind -%}
                 {%- when 'dispositivos' -%}
-                  <div class="work__img dev{% if s.laptop == blank %} dev--phones{% endif %}" style="--bg:{{ s.bg }}" role="img" aria-label="{{ s.title | escape }} en computador y celular">
+                  <div class="work__img dev{% if s.laptop == blank %} dev--phones{% elsif s.phone1 == blank %} dev--lap{% endif %}" style="--bg:{{ s.bg }}" role="img" aria-label="{{ s.title | escape }} en computador y celular">
                     {%- if s.laptop != blank -%}<div class="dev__lap"><div class="dev__scr"><img src="{{ s.laptop | asset_url }}" alt="" width="1440" height="900" loading="lazy"></div><div class="dev__base"></div></div>{%- endif -%}
                     {%- if s.phone1 != blank -%}<div class="dev__ph"><img src="{{ s.phone1 | asset_url }}" alt="" width="390" height="844" loading="lazy"></div>{%- endif -%}
                     {%- if s.phone2 != blank -%}<div class="dev__ph"><img src="{{ s.phone2 | asset_url }}" alt="" width="390" height="844" loading="lazy"></div>{%- endif -%}
