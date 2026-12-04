@@ -162,7 +162,7 @@
     "servicios": {
       "type": "orei-x-servicios",
       "settings": {
-        "lead": "Tres líneas de trabajo y una sola persona a cargo, de la primera idea a los archivos finales. Te decimos el precio cerrado antes de empezar."
+        "lead": "Tres líneas de trabajo y una sola persona a cargo, de la primera idea a los archivos finales. Respondemos el mismo día, con precios bajo el promedio del mercado."
       },
       "blocks": {
         "s1": {
@@ -173,7 +173,7 @@
             "title": "Marca y packaging",
             "text": "Creamos o renovamos tu marca y la llevamos al producto, lista para imprenta.",
             "items": "logo|Logo y manual de marca\netiqueta|Etiquetas y packaging\npapeleria|Papelería corporativa\nfoto|Fotos de producto y mockups\nimpreso|Calendarios y piezas impresas\ngalvano|Galvanos y reconocimientos grabados",
-            "price": "Desde $XX.XXX + IVA",
+            "price": "Logo desde $39.990 + IVA",
             "link": "/pages/cotizar?servicio=Logo%20y%20marca"
           }
         },
@@ -185,7 +185,7 @@
             "title": "Contenido",
             "text": "Tu marca activa en redes todos los meses, con piezas y videos hechos para vender.",
             "items": "calendario|Gestión mensual de Instagram y Facebook\npiezas|Piezas para redes y anuncios\nvideo|Videos cortos de producto y marca",
-            "price": "Desde $XX.XXX + IVA al mes",
+            "price": "Desde $69.990 + IVA al mes",
             "link": "/pages/cotizar?servicio=Gesti%C3%B3n%20de%20redes%20sociales",
             "dark": true
           }
@@ -198,7 +198,7 @@
             "title": "Digital",
             "text": "Sitios y apps diseñados y programados por nosotros, como Cimik, Dulcifra y Nivelo.",
             "items": "web|Landing pages y sitios web\ntienda|Tiendas online\napp|Diseño y desarrollo de apps",
-            "price": "Desde $XX.XXX + IVA",
+            "price": "Landing desde $149.990 + IVA",
             "link": "/pages/cotizar?servicio=Sitio%20web%20o%20landing%20page"
           }
         }
