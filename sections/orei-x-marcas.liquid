@@ -1,0 +1,40 @@
+<div class="ox">
+  <section class="marq" aria-label="{{ section.settings.label | escape }}">
+    {%- if section.settings.label != blank -%}<p class="marq__label">{{ section.settings.label }}</p>{%- endif -%}
+    <div class="marq__track">
+      {%- for pass in (1..2) -%}
+        {%- for block in section.blocks -%}
+          <div class="marq__item" {% if pass == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 360 | image_tag: loading: 'lazy', alt: block.settings.name }}
+            {%- elsif block.settings.asset != blank -%}
+              <img src="{{ block.settings.asset | asset_url }}" alt="{% if pass == 1 %}{{ block.settings.name | escape }}{% endif %}" width="180" height="60" loading="lazy">
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Orei · Cinta de marcas",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Texto", "default": "Marcas que diseñamos, de la idea a la góndola y la pantalla" }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "asset", "label": "Imagen del tema (archivo en assets)" },
+        { "type": "text", "id": "name", "label": "Nombre de la marca" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Orei · Cinta de marcas" }]
+}
+{% endschema %}

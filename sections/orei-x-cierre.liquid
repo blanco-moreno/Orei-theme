@@ -1,0 +1,32 @@
+<div class="ox">
+  <section class="ox-band cta" aria-labelledby="OxCta-{{ section.id }}">
+    <div class="ox-wrap">
+      <div>
+        <h2 id="OxCta-{{ section.id }}" data-split>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p data-rise>{{ section.settings.text }}</p>{%- endif -%}
+        <div class="cta__btns" data-rise>
+          {%- if section.settings.btn1_label != blank -%}<a class="ox-btn ox-btn--light magnet" href="{{ section.settings.btn1_link | default: '/pages/cotizar' }}">{{ section.settings.btn1_label }} {% render 'orei-icon', name: 'arrow' %}</a>{%- endif -%}
+          {%- if section.settings.btn2_label != blank -%}<a class="ox-btn ox-btn--line magnet" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
+        </div>
+      </div>
+      <div class="stamp" aria-hidden="true">{{ section.settings.kanji }}</div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Orei · Cierre con sello",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "¿Tienes una marca o un producto por lanzar?" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Cuéntanos tu idea y te respondemos con una propuesta y un precio cerrado." },
+    { "type": "text", "id": "btn1_label", "label": "Botón principal", "default": "Cotizar mi proyecto" },
+    { "type": "url", "id": "btn1_link", "label": "Enlace botón principal" },
+    { "type": "text", "id": "btn2_label", "label": "Botón secundario", "default": "Escríbenos por WhatsApp" },
+    { "type": "url", "id": "btn2_link", "label": "Enlace botón secundario" },
+    { "type": "text", "id": "kanji", "label": "Kanji del sello", "default": "印" }
+  ],
+  "presets": [{ "name": "Orei · Cierre con sello" }]
+}
+{% endschema %}

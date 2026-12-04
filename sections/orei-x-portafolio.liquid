@@ -1,0 +1,95 @@
+{%- liquid
+  assign cat_keys = 'marca,etiqueta,packaging,impreso,galvano,web,app' | split: ','
+  assign cat_names = 'Marcas,Etiquetas,Packaging,Impresos,Galvanos,Webs,Apps' | split: ','
+  assign total = 0
+  for block in section.blocks
+    assign total = total | plus: 1
+  endfor
+-%}
+<div class="ox">
+  <section class="pf" id="portafolio" aria-labelledby="OxPf-{{ section.id }}">
+    <div class="pf__pin">
+      <div class="pf__head">
+        <div style="max-width:860px">
+          {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+          <h2 id="OxPf-{{ section.id }}" data-split>{{ section.settings.heading }}</h2>
+          <div class="pf__filters" id="oxPfFilters" role="group" aria-label="Filtrar trabajos">
+            <button type="button" class="ox-chip" data-f="todo" aria-pressed="true"><span class="ox-ico">{% render 'orei-icon', name: 'todo' %}</span>Todo <small>{{ total }}</small></button>
+            {%- for k in cat_keys -%}
+              {%- assign n = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- assign cs = block.settings.cats | split: ',' -%}
+                {%- for c in cs -%}{%- assign cc = c | strip -%}{%- if cc == k -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+              {%- endfor -%}
+              {%- if n > 0 -%}
+                <button type="button" class="ox-chip" data-f="{{ k }}" aria-pressed="false"><span class="ox-ico">{% render 'orei-icon', name: k %}</span>{{ cat_names[forloop.index0] }} <small>{{ n }}</small></button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="pf__nav"><button type="button" id="oxPfPrev" aria-label="Anterior"><svg viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="oxPfNext" aria-label="Siguiente"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="pf__track" id="oxPfTrack" tabindex="0" aria-label="Trabajos">
+        {%- for block in section.blocks -%}
+          {%- assign s = block.settings -%}
+          {%- assign cs = s.cats | split: ',' -%}
+          {%- capture cats_clean -%}{%- for c in cs -%}{{ c | strip }} {% endfor -%}{%- endcapture -%}
+          <article class="work{% if s.wide %} work--wide{% endif %}" data-cats="{{ cats_clean | strip }}" {{ block.shopify_attributes }}>
+            <div class="work__in">
+              <div class="work__badges">
+                {%- for c in cs -%}
+                  {%- assign cc = c | strip -%}
+                  {%- for k in cat_keys -%}{%- if k == cc -%}<span class="ox-badge"><span class="ox-ico">{% render 'orei-icon', name: k %}</span>{{ cat_names[forloop.index0] }}</span>{%- endif -%}{%- endfor -%}
+                {%- endfor -%}
+              </div>
+              {%- case s.kind -%}
+                {%- when 'dispositivos' -%}
+                  <div class="work__img dev{% if s.laptop == blank %} dev--phones{% endif %}" style="--bg:{{ s.bg }}" role="img" aria-label="{{ s.title | escape }} en computador y celular">
+                    {%- if s.laptop != blank -%}<div class="dev__lap"><div class="dev__scr"><img src="{{ s.laptop | asset_url }}" alt="" width="1440" height="900" loading="lazy"></div><div class="dev__base"></div></div>{%- endif -%}
+                    {%- if s.phone1 != blank -%}<div class="dev__ph"><img src="{{ s.phone1 | asset_url }}" alt="" width="390" height="844" loading="lazy"></div>{%- endif -%}
+                    {%- if s.phone2 != blank -%}<div class="dev__ph"><img src="{{ s.phone2 | asset_url }}" alt="" width="390" height="844" loading="lazy"></div>{%- endif -%}
+                  </div>
+                {%- when 'recorte' -%}
+                  <div class="work__img cut" style="--bg:{{ s.bg }}"><img src="{{ s.image | asset_url }}" alt="{{ s.title | escape }}" width="400" height="900" loading="lazy"></div>
+                {%- else -%}
+                  <div class="work__img{% if s.kind == 'completa' %} fit{% endif %}"><img src="{{ s.image | asset_url }}" alt="{{ s.title | escape }}" width="1000" height="1000" loading="lazy"></div>
+              {%- endcase -%}
+            </div>
+            <div class="work__cap"><strong>{{ s.title }}</strong></div>
+            {%- if s.text != blank -%}<p class="work__txt">{{ s.text }}</p>{%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Orei · Portafolio filtros",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Portafolio" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Marcas que creamos y lanzamos." }
+  ],
+  "blocks": [
+    {
+      "type": "trabajo",
+      "name": "Trabajo",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Proyecto" },
+        { "type": "text", "id": "text", "label": "Descripción corta" },
+        { "type": "text", "id": "cats", "label": "Categorías", "info": "Separadas por coma: marca, etiqueta, packaging, impreso, galvano, web, app", "default": "marca" },
+        { "type": "select", "id": "kind", "label": "Presentación", "default": "foto", "options": [ { "value": "foto", "label": "Foto que llena la tarjeta" }, { "value": "completa", "label": "Imagen completa sobre blanco" }, { "value": "recorte", "label": "Producto recortado sobre color" }, { "value": "dispositivos", "label": "Computador y celular" } ] },
+        { "type": "text", "id": "image", "label": "Imagen (archivo del tema)" },
+        { "type": "text", "id": "laptop", "label": "Captura de computador (archivo del tema)" },
+        { "type": "text", "id": "phone1", "label": "Captura de celular 1 (archivo del tema)" },
+        { "type": "text", "id": "phone2", "label": "Captura de celular 2 (archivo del tema)" },
+        { "type": "text", "id": "bg", "label": "Fondo (color o degradado CSS)", "default": "#22201D" },
+        { "type": "checkbox", "id": "wide", "label": "Tarjeta ancha", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Orei · Portafolio filtros" }]
+}
+{% endschema %}

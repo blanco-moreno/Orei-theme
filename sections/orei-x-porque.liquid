@@ -1,0 +1,67 @@
+{%- liquid
+  assign prods = section.settings.products | newline_to_br | split: '<br />'
+  assign pos = 'left:7%;top:9%;height:36%|left:37%;top:5%;height:42%;z-index:3|right:8%;top:11%;height:33%|left:9%;top:50%;height:34%;z-index:4|left:39%;top:53%;height:30%;z-index:2|right:9%;top:49%;height:36%;z-index:3' | split: '|'
+  assign speeds = '.22,-.1,.3,-.28,.14,-.18' | split: ','
+  assign depths = '.05,.08,.04,.1,.06,.09' | split: ','
+-%}
+<div class="ox">
+  <section class="ox-band" aria-labelledby="OxWhy-{{ section.id }}">
+    <div class="ox-wrap why">
+      <div class="why__stage" data-mouse-parallax aria-label="{{ section.settings.stage_label | escape }}">
+        {%- assign k = 0 -%}
+        {%- for p in prods -%}
+          {%- assign f = p | strip -%}
+          {%- if f != blank and k < 6 -%}
+            <span class="ox-fl" style="{{ pos[k] }}" data-depth="{{ depths[k] }}"><img data-speed="{{ speeds[k] }}" src="{{ f | asset_url }}" alt="" width="300" height="700" loading="lazy"></span>
+            {%- assign k = k | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <div class="why__cap"><b><span class="ox-ico">{% render 'orei-icon', name: 'star' %}</span>{{ section.settings.stage_label }}</b><span>{{ section.settings.stage_text }}</span></div>
+      </div>
+      <div>
+        {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 id="OxWhy-{{ section.id }}" data-split>{{ section.settings.heading }}</h2>
+        {%- if section.settings.big != blank -%}<p class="why__big" data-rise>{{ section.settings.big }}<small>{{ section.settings.big_text }}</small></p>{%- endif -%}
+        {%- if section.settings.founder_photo != blank -%}
+          <div class="founder" data-rise><img src="{{ section.settings.founder_photo | asset_url }}" alt="{{ section.settings.founder_name | escape }}" width="64" height="64" loading="lazy"><div><strong>{{ section.settings.founder_name }}</strong><span>{{ section.settings.founder_role }}</span></div></div>
+        {%- endif -%}
+        <div class="why__list" style="margin-top:40px">
+          {%- for block in section.blocks -%}
+            <div class="why__item" data-rise {{ block.shopify_attributes }}><div class="why__ico"><span class="ox-ico">{% render 'orei-icon', name: block.settings.icon %}</span></div><div><strong>{{ block.settings.title }}</strong><p>{{ block.settings.text }}</p></div></div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Orei · Por qué",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Por qué Orei" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Un estudio que también vende sus propias marcas." },
+    { "type": "text", "id": "big", "label": "Cifra grande", "default": "15 años" },
+    { "type": "textarea", "id": "big_text", "label": "Texto bajo la cifra" },
+    { "type": "text", "id": "founder_photo", "label": "Foto del fundador (archivo del tema)", "default": "orei-x-sergio.jpg" },
+    { "type": "text", "id": "founder_name", "label": "Nombre", "default": "Sergio Blanco" },
+    { "type": "text", "id": "founder_role", "label": "Cargo", "default": "Fundador y diseñador. Hablas directo conmigo." },
+    { "type": "textarea", "id": "products", "label": "Productos flotando", "info": "Hasta 6 imágenes recortadas del tema, una por línea." },
+    { "type": "text", "id": "stage_label", "label": "Sello del panel", "default": "Marcas propias" },
+    { "type": "text", "id": "stage_text", "label": "Texto del panel", "default": "Diseñadas, fotografiadas y vendiéndose hoy." }
+  ],
+  "blocks": [
+    {
+      "type": "razon",
+      "name": "Razón",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícono", "default": "grafico", "options": [ { "value": "grafico", "label": "Gráfico" }, { "value": "todo", "label": "Todo en uno" }, { "value": "chat", "label": "Conversación" }, { "value": "dinero", "label": "Precio" }, { "value": "star", "label": "Estrella" }, { "value": "check", "label": "Listo" } ] },
+        { "type": "text", "id": "title", "label": "Título" },
+        { "type": "textarea", "id": "text", "label": "Texto" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Orei · Por qué" }]
+}
+{% endschema %}

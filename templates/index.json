@@ -1,209 +1,13 @@
 {
   "sections": {
     "hero": {
-      "type": "orei-hero",
-      "settings": {
-        "eyebrow": "Estudio de diseño · Santiago de Chile",
-        "heading": "Marcas con sello propio.",
-        "highlight": "sello",
-        "subheading": "Diseñamos logos, etiquetas, contenido para redes, sitios web y apps. Lo hacemos igual que con nuestras propias marcas, que ya se venden en Chile.",
-        "button_label": "Cotizar mi proyecto",
-        "button_link": "/pages/cotizar",
-        "button2_label": "Ver trabajos",
-        "button2_link": "/#portafolio",
-        "note": "Cotización sin costo · Factura electrónica · Todo Chile",
-        "mosaic": "orei-pf-blackrhino-250-naranja.jpg\norei-pf-aweku-guasacaca.jpg\norei-pf-glossen.jpg\norei-pf-cimik.jpg",
-        "animate": true,
-        "scheme": "sumi",
-        "padding_top": 96,
-        "padding_bottom": 96
-      }
+      "type": "orei-x-hero",
+      "settings": {}
     },
-    "services": {
-      "type": "orei-services",
+    "marcas": {
+      "type": "orei-x-marcas",
+      "settings": {},
       "blocks": {
-        "s1": {
-          "type": "linea",
-          "settings": {
-            "number": "01",
-            "title": "Marca y packaging",
-            "text": "Creamos o renovamos tu marca y la llevamos al producto, listo para imprenta.",
-            "items": "Logo y manual de marca\nEtiquetas y packaging\nPapelería corporativa\nFotos de producto y mockups\nTrofeos y galvanos grabados",
-            "price": "Desde $XX.XXX + IVA",
-            "cta_label": "Cotizar",
-            "cta_link": "/pages/cotizar?servicio=Logo%20y%20marca",
-            "tone": "card"
-          }
-        },
-        "s2": {
-          "type": "linea",
-          "settings": {
-            "number": "02",
-            "title": "Contenido",
-            "text": "Tu marca activa en redes todos los meses, con piezas y videos hechos para vender.",
-            "items": "Gestión mensual de Instagram y Facebook\nPiezas para redes y anuncios\nVideos cortos de producto y marca",
-            "price": "Desde $XX.XXX + IVA al mes",
-            "cta_label": "Cotizar",
-            "cta_link": "/pages/cotizar?servicio=Gestión%20de%20redes%20sociales",
-            "tone": "sumi"
-          }
-        },
-        "s3": {
-          "type": "linea",
-          "settings": {
-            "number": "03",
-            "title": "Digital",
-            "text": "Sitios y apps diseñados y programados por nosotros, como Cimik, Dulcifra y Nivelo.",
-            "items": "Landing pages y sitios web\nTiendas online\nDiseño y desarrollo de apps",
-            "price": "Desde $XX.XXX + IVA",
-            "cta_label": "Cotizar",
-            "cta_link": "/pages/cotizar?servicio=Sitio%20web%20o%20landing%20page",
-            "tone": "card"
-          }
-        },
-        "s4": {
-          "type": "linea",
-          "settings": {
-            "number": "Además",
-            "title": "Merchandising con tu marca",
-            "text": "Tazas, botellas, cuadernos y kits con tu logo, desde 25 unidades, con mockup antes de producir.",
-            "items": "",
-            "price": "",
-            "cta_label": "Cotizar merchandising",
-            "cta_link": "/pages/cotizar?servicio=Merchandising%20con%20logo",
-            "tone": "card",
-            "compact": true
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {
-        "eyebrow": "Servicios",
-        "heading": "Todo lo que tu marca necesita para vender",
-        "intro": "Tres líneas de trabajo y una sola persona a cargo, de la primera idea a los archivos finales.",
-        "scheme": "washi",
-        "padding_top": 96,
-        "padding_bottom": 96
-      }
-    },
-    "portfolio": {
-      "type": "orei-portfolio",
-      "blocks": {
-        "w1": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-blackrhino-250-naranja.jpg",
-            "title": "Black Rhino",
-            "category": "Packaging",
-            "text": "Marca, etiqueta y fotos de la línea de magnesio líquido.",
-            "bg": "white",
-            "size": "tall"
-          }
-        },
-        "w2": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-glossen.jpg",
-            "title": "Glossen",
-            "category": "Packaging",
-            "text": "Marca y envase de cera en barra para cabello.",
-            "bg": "white",
-            "size": "normal"
-          }
-        },
-        "w3": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-aweku-guasacaca.jpg",
-            "title": "Aweku",
-            "category": "Packaging",
-            "text": "Marca y etiqueta de salsas y panes artesanales.",
-            "bg": "paper",
-            "size": "normal"
-          }
-        },
-        "w4": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-blackrhino-pole.jpg",
-            "title": "Black Rhino Pole Dance",
-            "category": "Packaging",
-            "text": "Extensión de línea para un público nuevo.",
-            "bg": "white",
-            "size": "normal"
-          }
-        },
-        "w5": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-pikku.jpg",
-            "title": "Pikku",
-            "category": "Packaging",
-            "text": "Marca y caja para productos de bebé.",
-            "bg": "dark",
-            "size": "normal"
-          }
-        },
-        "w6": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-campomiel-etiqueta.jpg",
-            "title": "Campo Miel",
-            "category": "Marca",
-            "text": "Logo y etiqueta para un apicultor.",
-            "bg": "paper",
-            "size": "normal"
-          }
-        },
-        "w7": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-cimik.jpg",
-            "title": "Cimik",
-            "category": "Digital",
-            "text": "App para imprentas: cotizaciones desde WhatsApp. Diseño y desarrollo.",
-            "bg": "cover",
-            "size": "wide"
-          }
-        },
-        "w8": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-dulcifra.jpg",
-            "title": "Dulcifra",
-            "category": "Digital",
-            "text": "App y landing para reposteras.",
-            "bg": "cover",
-            "size": "normal"
-          }
-        },
-        "w9": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-nivelo.jpg",
-            "title": "Nivelo",
-            "category": "Digital",
-            "text": "Herramienta de presupuestos y obras para contratistas.",
-            "bg": "cover",
-            "size": "normal"
-          }
-        },
-        "w10": {
-          "type": "pieza",
-          "settings": {
-            "asset": "orei-pf-blackrhino-spray.jpg",
-            "title": "Black Rhino Spray de agarre",
-            "category": "Packaging",
-            "text": "Nuevo formato en spray.",
-            "bg": "white",
-            "size": "normal"
-          }
-        },
         "l1": {
           "type": "logo",
           "settings": {
@@ -214,15 +18,15 @@
         "l2": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-aweku.png",
-            "name": "Aweku"
+            "asset": "orei-logo-glossen.png",
+            "name": "Glossen"
           }
         },
         "l3": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-glossen.png",
-            "name": "Glossen"
+            "asset": "orei-logo-aweku.png",
+            "name": "Aweku"
           }
         },
         "l4": {
@@ -235,57 +39,325 @@
         "l5": {
           "type": "logo",
           "settings": {
-            "asset": "orei-logo-indahouse.png",
-            "name": "Indahouse Shop"
-          }
-        },
-        "l6": {
-          "type": "logo",
-          "settings": {
-            "asset": "orei-logo-achul.png",
-            "name": "Achul Studio"
-          }
-        },
-        "l7": {
-          "type": "logo",
-          "settings": {
-            "asset": "orei-logo-samson.png",
-            "name": "Samson the Lion"
-          }
-        },
-        "l8": {
-          "type": "logo",
-          "settings": {
-            "asset": "orei-logo-lennix.png",
-            "name": "Lennix"
-          }
-        },
-        "l9": {
-          "type": "logo",
-          "settings": {
             "asset": "orei-logo-cimik.svg",
             "name": "Cimik"
           }
         },
-        "l10": {
+        "l6": {
           "type": "logo",
           "settings": {
             "asset": "orei-logo-dulcifra.svg",
             "name": "Dulcifra"
           }
         },
-        "l11": {
+        "l7": {
           "type": "logo",
           "settings": {
             "asset": "orei-logo-nivelo.svg",
             "name": "Nivelo"
           }
         },
-        "l12": {
+        "l8": {
           "type": "logo",
           "settings": {
             "asset": "orei-logo-utilisto.svg",
             "name": "Utilisto"
+          }
+        },
+        "l9": {
+          "type": "logo",
+          "settings": {
+            "asset": "orei-logo-indahouse.png",
+            "name": "Indahouse Shop"
+          }
+        },
+        "l10": {
+          "type": "logo",
+          "settings": {
+            "asset": "orei-logo-achul.png",
+            "name": "Achul Studio"
+          }
+        },
+        "l11": {
+          "type": "logo",
+          "settings": {
+            "asset": "orei-logo-samson.png",
+            "name": "Samson the Lion"
+          }
+        },
+        "l12": {
+          "type": "logo",
+          "settings": {
+            "asset": "orei-logo-lennix.png",
+            "name": "Lennix"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7",
+        "l8",
+        "l9",
+        "l10",
+        "l11",
+        "l12"
+      ]
+    },
+    "historia": {
+      "type": "orei-x-historia",
+      "settings": {},
+      "blocks": {
+        "e1": {
+          "type": "escena",
+          "settings": {
+            "label": "Idea",
+            "title": "El logo",
+            "text": "Black Rhino partió como un nombre. Le dimos un símbolo fuerte, fácil de reconocer en un gimnasio lleno.",
+            "mode": "logo",
+            "main": "orei-x-br-logo.png",
+            "caption": "Símbolo y logotipo",
+            "tag": "Logo",
+            "tag_icon": "marca"
+          }
+        },
+        "e2": {
+          "type": "escena",
+          "settings": {
+            "label": "Envase",
+            "title": "La etiqueta",
+            "text": "Diseñamos el envase para que se lea en dos segundos: qué es, para qué sirve y por qué elegirlo.",
+            "mode": "producto",
+            "main": "orei-x-cut-br-250-naranja.webp",
+            "tag": "Envase y etiqueta",
+            "tag_icon": "etiqueta"
+          }
+        },
+        "e3": {
+          "type": "escena",
+          "settings": {
+            "label": "Venta",
+            "title": "El producto real",
+            "text": "Fotos y piezas para tienda y redes. Hoy se vende en Chile, y lo hacemos igual para tu marca.",
+            "mode": "producto",
+            "main": "orei-x-cut-br-foto.webp",
+            "side_l": "orei-x-cut-br-100.webp",
+            "side_r": "orei-x-cut-br-spray.webp",
+            "tag": "Producto real",
+            "tag_icon": "packaging",
+            "chip": "A la venta en Chile"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    "servicios": {
+      "type": "orei-x-servicios",
+      "settings": {
+        "lead": "Tres líneas de trabajo y una sola persona a cargo, de la primera idea a los archivos finales. Te decimos el precio cerrado antes de empezar."
+      },
+      "blocks": {
+        "s1": {
+          "type": "servicio",
+          "settings": {
+            "icon": "marca",
+            "image": "orei-pf-glossen.jpg",
+            "title": "Marca y packaging",
+            "text": "Creamos o renovamos tu marca y la llevamos al producto, lista para imprenta.",
+            "items": "logo|Logo y manual de marca\netiqueta|Etiquetas y packaging\npapeleria|Papelería corporativa\nfoto|Fotos de producto y mockups\nimpreso|Calendarios y piezas impresas\ngalvano|Galvanos y reconocimientos grabados",
+            "price": "Desde $XX.XXX + IVA",
+            "link": "/pages/cotizar?servicio=Logo%20y%20marca"
+          }
+        },
+        "s2": {
+          "type": "servicio",
+          "settings": {
+            "icon": "contenido",
+            "image": "orei-pf-blackrhino-pole.jpg",
+            "title": "Contenido",
+            "text": "Tu marca activa en redes todos los meses, con piezas y videos hechos para vender.",
+            "items": "calendario|Gestión mensual de Instagram y Facebook\npiezas|Piezas para redes y anuncios\nvideo|Videos cortos de producto y marca",
+            "price": "Desde $XX.XXX + IVA al mes",
+            "link": "/pages/cotizar?servicio=Gesti%C3%B3n%20de%20redes%20sociales",
+            "dark": true
+          }
+        },
+        "s3": {
+          "type": "servicio",
+          "settings": {
+            "icon": "digital",
+            "image": "orei-pf-cimik.jpg",
+            "title": "Digital",
+            "text": "Sitios y apps diseñados y programados por nosotros, como Cimik, Dulcifra y Nivelo.",
+            "items": "web|Landing pages y sitios web\ntienda|Tiendas online\napp|Diseño y desarrollo de apps",
+            "price": "Desde $XX.XXX + IVA",
+            "link": "/pages/cotizar?servicio=Sitio%20web%20o%20landing%20page"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "portafolio": {
+      "type": "orei-x-portafolio",
+      "settings": {},
+      "blocks": {
+        "w1": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Black Rhino",
+            "cats": "marca,packaging",
+            "text": "Marca, etiqueta y fotos de la línea de magnesio líquido.",
+            "kind": "recorte",
+            "image": "orei-x-cut-br-250-naranja.webp",
+            "bg": "radial-gradient(60% 55% at 50% 45%,#8a3a16 0%,#3a2016 45%,#191715 85%)"
+          }
+        },
+        "w2": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Cimik",
+            "cats": "app,web",
+            "text": "App para imprentas: cotizaciones desde WhatsApp. Diseño, desarrollo y sitio.",
+            "kind": "dispositivos",
+            "laptop": "orei-x-dev-cimik-desk.jpg",
+            "phone1": "orei-x-dev-cimik-phone.jpg",
+            "bg": "radial-gradient(75% 75% at 25% 20%,#3a7be0 0%,#1a3f80 55%,#0c1c3a 100%)",
+            "wide": true
+          }
+        },
+        "w3": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Glossen",
+            "cats": "marca,packaging",
+            "text": "Marca y envase de cera en barra para cabello.",
+            "kind": "recorte",
+            "image": "orei-x-cut-glossen.webp",
+            "bg": "radial-gradient(60% 55% at 50% 45%,#8b6248 0%,#4a3123 50%,#22180f 90%)"
+          }
+        },
+        "w4": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Calendario DHL 2027",
+            "cats": "impreso",
+            "text": "Calendario de escritorio para DHL Supply Chain. Propuesta 1.",
+            "kind": "foto",
+            "image": "orei-pf-dhl-amarillo.jpg",
+            "wide": true
+          }
+        },
+        "w5": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Galvanos Aramark",
+            "cats": "galvano,impreso",
+            "text": "Reconocimientos grabados para los premios internos de Aramark.",
+            "kind": "completa",
+            "image": "orei-pf-galvano-aramark.jpg"
+          }
+        },
+        "w6": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Aweku",
+            "cats": "marca,etiqueta",
+            "text": "Marca y etiqueta de salsas y panes artesanales.",
+            "kind": "foto",
+            "image": "orei-pf-aweku-guasacaca.jpg"
+          }
+        },
+        "w7": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Dulcifra",
+            "cats": "app,web",
+            "text": "App y landing para reposteras.",
+            "kind": "dispositivos",
+            "phone1": "orei-x-dev-dulcifra-app.jpg",
+            "phone2": "orei-x-dev-dulcifra-landing.jpg",
+            "bg": "radial-gradient(75% 75% at 50% 15%,#f5cf86 0%,#cf8f45 55%,#6e3f1c 100%)",
+            "wide": true
+          }
+        },
+        "w8": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Pikku",
+            "cats": "marca,packaging",
+            "text": "Marca y caja para productos de bebé.",
+            "kind": "recorte",
+            "image": "orei-x-cut-pikku.webp",
+            "bg": "radial-gradient(60% 55% at 50% 45%,#f1ebf8 0%,#d8c9ea 60%,#b9a3d6 100%)"
+          }
+        },
+        "w9": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Campo Miel",
+            "cats": "marca,etiqueta",
+            "text": "Logo y etiqueta para un apicultor.",
+            "kind": "completa",
+            "image": "orei-pf-campomiel-etiqueta.jpg",
+            "wide": true
+          }
+        },
+        "w10": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Calendario DHL 2027",
+            "cats": "impreso",
+            "text": "Propuesta 2, en la línea roja de la marca.",
+            "kind": "foto",
+            "image": "orei-pf-dhl-rojo.jpg",
+            "wide": true
+          }
+        },
+        "w11": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Nivelo",
+            "cats": "app,web",
+            "text": "Planilla y landing para contratistas: presupuestos y utilidad por obra.",
+            "kind": "dispositivos",
+            "laptop": "orei-x-dev-nivelo-desk.jpg",
+            "phone1": "orei-x-dev-nivelo-phone.jpg",
+            "bg": "radial-gradient(75% 75% at 25% 20%,#3f8d65 0%,#1d4a35 55%,#0e2318 100%)",
+            "wide": true
+          }
+        },
+        "w12": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Black Rhino Spray",
+            "cats": "packaging,etiqueta",
+            "text": "Nuevo formato en spray de agarre.",
+            "kind": "recorte",
+            "image": "orei-x-cut-br-spray.webp",
+            "bg": "radial-gradient(60% 55% at 50% 45%,#8a3a16 0%,#3a2016 45%,#191715 85%)"
+          }
+        },
+        "w13": {
+          "type": "trabajo",
+          "settings": {
+            "title": "Black Rhino Pole",
+            "cats": "packaging,etiqueta",
+            "text": "Extensión de línea para un público nuevo.",
+            "kind": "recorte",
+            "image": "orei-x-cut-br-pole.webp",
+            "bg": "radial-gradient(60% 55% at 50% 45%,#3d6a8c 0%,#1d3244 55%,#10181f 90%)"
           }
         }
       },
@@ -300,63 +372,49 @@
         "w8",
         "w9",
         "w10",
-        "l1",
-        "l2",
-        "l3",
-        "l4",
-        "l5",
-        "l6",
-        "l7",
-        "l8",
-        "l9",
-        "l10",
-        "l11",
-        "l12"
-      ],
-      "settings": {
-        "eyebrow": "Portafolio",
-        "heading": "Marcas que creamos y lanzamos",
-        "intro": "Black Rhino, Glossen, Aweku y Pikku son marcas propias: las diseñamos, las fotografiamos y hoy se venden. Así trabajamos también para ti.",
-        "logos_title": "Logos",
-        "note": "",
-        "scheme": "sumi",
-        "padding_top": 96,
-        "padding_bottom": 96
-      }
+        "w11",
+        "w12",
+        "w13"
+      ]
     },
-    "process": {
-      "type": "orei-process",
+    "proceso": {
+      "type": "orei-x-proceso",
+      "settings": {},
       "blocks": {
         "p1": {
           "type": "paso",
           "settings": {
+            "icon": "chat",
             "title": "Conversamos",
             "text": "Nos cuentas qué vendes, a quién y qué necesitas. Si no lo tienes claro, te ayudamos a definirlo.",
-            "time": "Sin costo"
+            "badge": "Sin costo"
           }
         },
         "p2": {
           "type": "paso",
           "settings": {
+            "icon": "bill",
             "title": "Propuesta y precio",
             "text": "Te enviamos qué incluye el trabajo, el plazo y el precio cerrado antes de empezar.",
-            "time": ""
+            "badge": ""
           }
         },
         "p3": {
           "type": "paso",
           "settings": {
+            "icon": "pen",
             "title": "Diseño y ajustes",
             "text": "Te mostramos las primeras versiones y las ajustamos contigo hasta que quede como quieres.",
-            "time": ""
+            "badge": ""
           }
         },
         "p4": {
           "type": "paso",
           "settings": {
+            "icon": "entrega",
             "title": "Entrega",
             "text": "Recibes los archivos finales listos para imprenta, redes o web, con factura electrónica.",
-            "time": ""
+            "badge": ""
           }
         }
       },
@@ -365,50 +423,45 @@
         "p2",
         "p3",
         "p4"
-      ],
-      "settings": {
-        "eyebrow": "Cómo trabajamos",
-        "heading": "De la idea a tu marca en la calle",
-        "intro": "Un proceso simple y claro, con una sola persona a cargo de principio a fin.",
-        "button_label": "Cotizar mi proyecto",
-        "button_link": "/pages/cotizar",
-        "animate": true,
-        "scheme": "arena"
-      }
+      ]
     },
-    "why": {
-      "type": "orei-why",
+    "porque": {
+      "type": "orei-x-porque",
+      "settings": {
+        "big_text": "de diseño gráfico, UX/UI y desarrollo, aplicados a tu marca. Te atiende directamente el fundador, de la primera conversación a la entrega.",
+        "products": "orei-x-cut-glossen.webp\norei-x-cut-br-250-naranja.webp\norei-x-cut-pikku.webp\norei-x-cut-br-spray.webp\norei-x-cut-br-pole.webp\norei-x-cut-br-250-limon.webp"
+      },
       "blocks": {
         "r1": {
           "type": "razon",
           "settings": {
-            "icon": "tag",
+            "icon": "grafico",
             "title": "Diseño probado vendiendo",
-            "text": "Nuestras propias marcas están en el mercado. Sabemos qué hace que un producto se elija en la góndola y en Instagram."
+            "text": "Nuestras marcas están en el mercado. Sabemos qué hace que un producto se elija en la góndola y en Instagram."
           }
         },
         "r2": {
           "type": "razon",
           "settings": {
-            "icon": "pen",
-            "title": "15 años de diseño y desarrollo",
-            "text": "Diseño gráfico, UX/UI y desarrollo en empresas de tecnología, aplicados a tu marca."
+            "icon": "todo",
+            "title": "Todo en un solo lugar",
+            "text": "Logo, etiqueta, redes, sitio web y app con la misma mano, para que tu marca se vea igual en todas partes."
           }
         },
         "r3": {
           "type": "razon",
           "settings": {
-            "icon": "refresh",
-            "title": "Todo en un solo lugar",
-            "text": "Logo, etiqueta, redes, sitio web y app con la misma mano, para que tu marca se vea igual en todas partes."
+            "icon": "chat",
+            "title": "Trato directo",
+            "text": "Hablas siempre con quien diseña, por WhatsApp o correo, sin intermediarios."
           }
         },
         "r4": {
           "type": "razon",
           "settings": {
-            "icon": "chat",
-            "title": "Trato directo",
-            "text": "Hablas siempre con quien diseña, por WhatsApp o correo, sin intermediarios."
+            "icon": "dinero",
+            "title": "Precio cerrado",
+            "text": "Sabes cuánto cuesta y qué incluye antes de empezar. Sin cobros sorpresa."
           }
         }
       },
@@ -417,89 +470,72 @@
         "r2",
         "r3",
         "r4"
-      ],
-      "settings": {
-        "eyebrow": "Por qué Orei",
-        "heading": "Un estudio que también vende sus propias marcas",
-        "layout": "full",
-        "show_founder": true,
-        "founder_text": "Te atiende directamente el fundador, de la primera conversación a la entrega.",
-        "button_label": "Cotizar mi proyecto",
-        "button_link": "/pages/cotizar",
-        "wa_text": "Hola Sergio, quiero cotizar un proyecto de diseño",
-        "scheme": "washi"
-      }
+      ]
     },
-    "faq": {
-      "type": "orei-faq",
+    "preguntas": {
+      "type": "orei-x-preguntas",
+      "settings": {},
       "blocks": {
-        "f1": {
+        "q1": {
           "type": "pregunta",
           "settings": {
             "question": "¿Qué necesito para empezar?",
-            "answer": "<p>Solo contarnos qué vendes y qué quieres lograr. Si ya tienes logo, colores o referencias, nos sirven; si no, partimos desde cero contigo.</p>"
+            "answer": "Solo contarnos qué vendes y qué quieres lograr. Si ya tienes logo, colores o referencias, nos sirven; si no, partimos desde cero contigo."
           }
         },
-        "f2": {
+        "q2": {
           "type": "pregunta",
           "settings": {
             "question": "¿Me entregan los archivos editables?",
-            "answer": "<p>Sí. Al terminar recibes los archivos finales en los formatos que necesites para imprenta, redes o web, incluidos los editables.</p>"
+            "answer": "Sí. Al terminar recibes los archivos finales en los formatos que necesites para imprenta, redes o web, incluidos los editables."
           }
         },
-        "f3": {
+        "q3": {
           "type": "pregunta",
           "settings": {
             "question": "¿Emiten factura?",
-            "answer": "<p>Sí, emitimos factura electrónica a nombre de tu empresa.</p>"
+            "answer": "Sí, emitimos factura electrónica a nombre de tu empresa."
           }
         },
-        "f4": {
+        "q4": {
           "type": "pregunta",
           "settings": {
             "question": "¿Trabajan con empresas de regiones?",
-            "answer": "<p>Sí. Trabajamos de forma remota con todo Chile: reuniones por videollamada y entregas digitales.</p>"
+            "answer": "Sí. Trabajamos de forma remota con todo Chile: reuniones por videollamada y entregas digitales."
           }
         },
-        "f5": {
+        "q5": {
           "type": "pregunta",
           "settings": {
             "question": "¿Siguen haciendo merchandising?",
-            "answer": "<p>Sí. Hacemos tazas, botellas, cuadernos y kits con tu logo desde 25 unidades, con un mockup antes de producir. Elige \"Merchandising con logo\" en el formulario de cotización.</p>"
+            "answer": "Sí. Tazas, botellas, cuadernos y kits con tu logo desde 25 unidades, con un mockup antes de producir."
           }
         }
       },
       "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4",
-        "f5"
-      ],
-      "settings": {
-        "scheme": "blanco"
-      }
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
     },
-    "cta": {
-      "type": "orei-cta",
+    "cierre": {
+      "type": "orei-x-cierre",
       "settings": {
-        "heading": "¿Tienes una marca o un producto por lanzar?",
-        "text": "Cuéntanos tu idea y te respondemos con una propuesta y un precio cerrado.",
-        "button_label": "Cotizar mi proyecto",
-        "button_link": "/pages/cotizar",
-        "button2_label": "Escríbenos por WhatsApp",
-        "button2_link": "https://wa.me/56995863946",
-        "scheme": "shu"
+        "btn2_link": "https://wa.me/56995863946?text=Hola%20Orei%2C%20quiero%20cotizar%20un%20proyecto%20de%20dise%C3%B1o%20para%20mi%20marca."
       }
     }
   },
   "order": [
     "hero",
-    "services",
-    "portfolio",
-    "process",
-    "why",
-    "faq",
-    "cta"
+    "marcas",
+    "historia",
+    "servicios",
+    "portafolio",
+    "proceso",
+    "porque",
+    "preguntas",
+    "cierre"
   ]
 }
