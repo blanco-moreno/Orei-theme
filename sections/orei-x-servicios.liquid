@@ -43,7 +43,7 @@
         <div class="merch" data-rise>
           <span class="svc__ico">{% render 'orei-icon', name: 'merch' %}</span>
           <div><h3 style="font-size:21px">{{ section.settings.merch_title }}</h3><p class="ox-soft" style="font-size:15.5px;margin-top:4px">{{ section.settings.merch_text }}</p></div>
-          <a class="ox-btn" href="{{ section.settings.merch_link | default: '/pages/cotizar?servicio=Merchandising%20con%20logo' }}" style="padding:12px 20px;font-size:15px">{{ section.settings.merch_cta }}</a>
+          <a class="ox-btn" href="{{ section.settings.merch_link | default: '/pages/cotizar?servicio=Mockups%20y%20archivos%20para%20producci%C3%B3n' }}" style="padding:12px 20px;font-size:15px">{{ section.settings.merch_cta }}</a>
         </div>
       {%- endif -%}
     </div>
@@ -59,9 +59,9 @@
     { "type": "text", "id": "heading", "label": "Título", "default": "Todo lo que tu marca necesita para vender." },
     { "type": "textarea", "id": "lead", "label": "Texto" },
     { "type": "header", "content": "Merchandising" },
-    { "type": "text", "id": "merch_title", "label": "Título", "default": "También merchandising con tu marca" },
-    { "type": "textarea", "id": "merch_text", "label": "Texto", "default": "Tazas, botellas, cuadernos y kits con tu logo desde 25 unidades, con mockup antes de producir." },
-    { "type": "text", "id": "merch_cta", "label": "Botón", "default": "Cotizar merchandising" },
+    { "type": "text", "id": "merch_title", "label": "Título", "default": "¿Vendes regalos corporativos o merchandising?" },
+    { "type": "textarea", "id": "merch_text", "label": "Texto", "default": "Somos tu equipo de diseño externo: mockups para tus propuestas y archivos listos para producción (láser, serigrafía, bordado, tampografía, sublimación, DTF y UV), con precio especial." },
+    { "type": "text", "id": "merch_cta", "label": "Botón", "default": "Cotizar como empresa" },
     { "type": "url", "id": "merch_link", "label": "Enlace" }
   ],
   "blocks": [

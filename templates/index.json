@@ -162,7 +162,11 @@
     "servicios": {
       "type": "orei-x-servicios",
       "settings": {
-        "lead": "Tres líneas de trabajo y una sola persona a cargo, de la primera idea a los archivos finales. Respondemos el mismo día, con precios bajo el promedio del mercado."
+        "lead": "Tres líneas de trabajo y una sola persona a cargo, de la primera idea a los archivos finales. Respondemos el mismo día, con precios bajo el promedio del mercado.",
+        "merch_title": "¿Vendes regalos corporativos o merchandising?",
+        "merch_text": "Somos tu equipo de diseño externo: mockups para tus propuestas y archivos listos para producción (láser, serigrafía, bordado, tampografía, sublimación, DTF y UV), con precio especial.",
+        "merch_cta": "Cotizar como empresa",
+        "merch_link": "/pages/cotizar?servicio=Mockups%20y%20archivos%20para%20producci%C3%B3n"
       },
       "blocks": {
         "s1": {
@@ -591,8 +595,8 @@
         "q5": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Siguen haciendo merchandising?",
-            "answer": "Sí. Tazas, botellas, cuadernos y kits con tu logo desde 25 unidades, con un mockup antes de producir."
+            "question": "¿Trabajan con empresas de regalos corporativos?",
+            "answer": "Sí. Somos su equipo de diseño externo: mockups para sus propuestas y archivos listos para producción (láser, serigrafía, bordado, tampografía, sublimación, DTF y UV), con precio especial."
           }
         }
       },

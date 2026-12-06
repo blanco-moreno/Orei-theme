@@ -24,7 +24,7 @@
         "mode": "proyecto",
         "eyebrow": "Cotización sin costo",
         "heading": "¿Qué necesita tu marca?",
-        "intro": "<p>Completa el formulario y te respondemos con una propuesta y un precio cerrado. Si es merchandising, elige esa opción y te pedimos los detalles.</p>",
+        "intro": "<p>Completa el formulario y te respondemos con una propuesta y un precio cerrado.</p>",
         "next_1_title": "Te contactamos",
         "next_1_text": "Revisamos tu proyecto y aclaramos dudas por correo, WhatsApp o videollamada.",
         "next_2_title": "Recibes la propuesta",
@@ -63,8 +63,8 @@
         "f4": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Y si necesito merchandising?",
-            "answer": "<p>Elige \"Merchandising con logo\" en el formulario. Trabajamos desde 25 unidades y te enviamos un mockup antes de producir.</p>"
+            "question": "¿Trabajan con empresas de regalos corporativos?",
+            "answer": "<p>Sí. Somos su equipo de diseño externo: mockups para sus propuestas y archivos listos para producción (láser, serigrafía, bordado, tampografía, sublimación, DTF y UV), con precio especial. Elige \"Mockups y archivos para producción\" en el formulario.</p>"
           }
         }
       },
