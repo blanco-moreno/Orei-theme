@@ -1,5 +1,6 @@
 {
   "sections": {
+    "fundador": {"type": "orei-x-fundador", "settings": {}},
     "hero": {
       "type": "orei-x-hero",
       "settings": {}
@@ -622,7 +623,7 @@
     "servicios",
     "portafolio",
     "proceso",
-    "porque",
+    "porque", "fundador",
     "preguntas",
     "cierre"
   ]

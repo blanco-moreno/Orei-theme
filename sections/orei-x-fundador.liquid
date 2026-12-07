@@ -1,0 +1,62 @@
+{%- liquid
+  assign wa = settings.orei_whatsapp | remove: '+' | remove: ' ' | remove: '-'
+  assign wa_msg = section.settings.wa_message | default: 'Hola Sergio, quiero cotizar un proyecto de diseño.'
+-%}
+<div class="ox">
+  <section class="ox-band fnd" id="fundador" aria-labelledby="OxFnd-{{ section.id }}">
+    <div class="fnd__grid">
+      <figure class="fnd__fig" data-rise>
+        {%- if section.settings.photo != blank -%}
+          <img src="{{ section.settings.photo | asset_url }}" alt="{{ section.settings.photo_alt | escape }}" width="576" height="576" loading="lazy">
+        {%- endif -%}
+        {%- if section.settings.badge != blank -%}<figcaption class="fnd__badge"><span class="fnd__dot"></span>{{ section.settings.badge }}</figcaption>{%- endif -%}
+      </figure>
+      <div class="fnd__txt">
+        {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 id="OxFnd-{{ section.id }}" data-split>{{ section.settings.heading }}</h2>
+        <div class="fnd__body ox-soft" data-rise>{{ section.settings.body }}</div>
+        {%- assign facts = section.settings.facts | newline_to_br | split: '<br />' -%}
+        <ul class="fnd__facts" data-rise>
+          {%- for f in facts -%}{%- assign line = f | strip -%}{%- if line != blank -%}<li><span class="ox-ico">{% render 'orei-icon', name: 'check' %}</span>{{ line }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+        <div class="fnd__cta" data-rise>
+          {%- if wa != blank -%}<a class="ox-btn ox-btn--shu" href="https://wa.me/{{ wa }}?text={{ wa_msg | url_encode }}" target="_blank" rel="noopener">{{ section.settings.cta }} {% render 'orei-icon', name: 'arrow' %}</a>{%- endif -%}
+          {%- if section.settings.link2 != blank -%}<a class="ox-btn" href="{{ section.settings.link2 }}" target="_blank" rel="noopener">{{ section.settings.cta2 }}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<style>
+.ox .fnd__grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.ox .fnd__fig{position:relative;margin:0}
+.ox .fnd__fig img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block;box-shadow:0 30px 60px -30px rgba(25,23,21,.35)}
+.ox .fnd__badge{position:absolute;left:18px;bottom:18px;background:#fff;color:var(--sumi);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px -12px rgba(25,23,21,.35)}
+.ox .fnd__dot{width:9px;height:9px;border-radius:50%;background:#25D366;display:block}
+.ox .fnd__body{font-size:clamp(17px,1.4vw,19px);line-height:1.6;margin-top:22px}
+.ox .fnd__body p+p{margin-top:12px}
+.ox .fnd__facts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ox .fnd__facts li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.ox .fnd__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@media (max-width:820px){.ox .fnd__grid{grid-template-columns:1fr}.ox .fnd__fig{max-width:420px}}
+</style>
+{% schema %}
+{
+  "name": "Orei · Fundador",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "photo", "label": "Foto (nombre del archivo en assets)", "default": "orei-x-sergio.webp" },
+    { "type": "text", "id": "photo_alt", "label": "Texto alternativo", "default": "Sergio Blanco, fundador de Orei" },
+    { "type": "text", "id": "badge", "label": "Etiqueta sobre la foto", "default": "Respondo el mismo día" },
+    { "type": "text", "id": "kicker", "label": "Antetítulo", "default": "Quién está detrás" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Hola, soy Sergio" },
+    { "type": "richtext", "id": "body", "label": "Texto", "default": "<p>Soy diseñador gráfico y llevo 15 años creando marcas y productos digitales, los últimos años en empresas de tecnología como PagerDuty.</p><p>Fundé Orei para que cualquier marca o empresa en Chile tenga diseño de primer nivel, rápido y a buen precio. Uso IA para avanzar más rápido, pero cada pieza la reviso yo antes de que llegue a ti.</p>" },
+    { "type": "textarea", "id": "facts", "label": "Datos (uno por línea)", "default": "Diseñador gráfico, 15 años de experiencia\nMarcas propias a la venta en Chile\nTe atiendo yo, de la primera conversación a la entrega" },
+    { "type": "text", "id": "cta", "label": "Botón WhatsApp", "default": "Escríbeme por WhatsApp" },
+    { "type": "textarea", "id": "wa_message", "label": "Mensaje de WhatsApp", "default": "Hola Sergio, quiero cotizar un proyecto de diseño." },
+    { "type": "text", "id": "cta2", "label": "Botón 2", "default": "Mi portafolio en Behance" },
+    { "type": "url", "id": "link2", "label": "Enlace botón 2", "default": "https://www.behance.net/blancoymoreno" }
+  ],
+  "presets": [{ "name": "Orei · Fundador" }]
+}
+{% endschema %}
