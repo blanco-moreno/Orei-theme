@@ -12,12 +12,12 @@
     <div class="orei-wa-float__panel" id="OreiWaPanel" role="menu" hidden>
       <p class="orei-wa-float__title">¿En qué te ayudamos?</p>
       <a role="menuitem" class="orei-wa-float__opt" href="https://wa.me/{{ wa }}?text={{ msg_quote | url_encode }}" target="_blank" rel="noopener">
-        <strong>{{ settings.orei_wa_opt_quote | default: 'Cotizar un producto' }}</strong>
-        <small>Del catálogo o un kit, con tu logo</small>
+        <strong>{{ settings.orei_wa_opt_quote | default: 'Cotizar un proyecto de diseño' }}</strong>
+        <small>{{ settings.orei_wa_opt_quote_sub | default: 'Marca, packaging, redes, web o apps' }}</small>
       </a>
       <a role="menuitem" class="orei-wa-float__opt" href="https://wa.me/{{ wa }}?text={{ msg_custom | url_encode }}" target="_blank" rel="noopener">
-        <strong>{{ settings.orei_wa_opt_custom | default: 'Busco algo que no está en el catálogo' }}</strong>
-        <small>Mándanos una foto y lo conseguimos</small>
+        <strong>{{ settings.orei_wa_opt_custom | default: 'Calendarios, galvanos e impresos' }}</strong>
+        <small>{{ settings.orei_wa_opt_custom_sub | default: 'Diseño y archivo listo para producción' }}</small>
       </a>
     </div>
     <button type="button" class="orei-wa-float__btn" aria-expanded="false" aria-controls="OreiWaPanel" aria-label="{{ settings.orei_wa_float_label | escape }} por WhatsApp">

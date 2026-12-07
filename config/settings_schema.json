@@ -47,8 +47,10 @@
       { "type": "text", "id": "orei_wa_float_sub", "label": "Texto secundario", "default": "Lunes a viernes, 9 a 18 h" },
       { "type": "textarea", "id": "orei_wa_float_message", "label": "Mensaje inicial opción 1", "default": "Hola Orei, quiero cotizar un proyecto de diseño para mi marca.", "info": "En la ficha de producto se agrega el nombre y el enlace del producto." },
       { "type": "text", "id": "orei_wa_opt_quote", "label": "Opción 1", "default": "Cotizar un proyecto de diseño" },
-      { "type": "text", "id": "orei_wa_opt_custom", "label": "Opción 2", "default": "Cotizar merchandising con mi logo" },
-      { "type": "textarea", "id": "orei_wa_float_message_custom", "label": "Mensaje inicial opción 2", "default": "Hola Orei, quiero cotizar merchandising con el logo de mi empresa." },
+      { "type": "text", "id": "orei_wa_opt_quote_sub", "label": "Opción 1: texto secundario", "default": "Marca, packaging, redes, web o apps" },
+      { "type": "text", "id": "orei_wa_opt_custom", "label": "Opción 2", "default": "Calendarios, galvanos e impresos" },
+      { "type": "text", "id": "orei_wa_opt_custom_sub", "label": "Opción 2: texto secundario", "default": "Diseño y archivo listo para producción" },
+      { "type": "textarea", "id": "orei_wa_float_message_custom", "label": "Mensaje inicial opción 2", "default": "Hola Orei, quiero cotizar calendarios, galvanos o piezas impresas para mi empresa." },
       { "type": "select", "id": "orei_wa_float_side", "label": "Posición", "default": "right", "options": [ { "value": "right", "label": "Derecha" }, { "value": "left", "label": "Izquierda" } ] }
     ]
   },
