@@ -54,6 +54,15 @@
   content="{{ og_description | escape }}"
 >
 
+{%- unless page_image -%}
+  {%- assign orei_og = 'orei-og.jpg' | asset_url -%}
+  <meta property="og:image" content="https:{{ orei_og }}">
+  <meta property="og:image:secure_url" content="https:{{ orei_og }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orei, estudio de diseño gráfico y digital">
+  <meta name="twitter:image" content="https:{{ orei_og }}">
+{%- endunless -%}
 {%- if page_image -%}
   <meta
     property="og:image"
@@ -121,3 +130,8 @@
     content="{{ page_description | escape }}"
   >
 {% endif %}
+{%- if request.page_type == 'index' -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Orei","description":"Estudio de diseño gráfico y digital en Santiago: marca, packaging, contenido para redes, web y apps.","url":"{{ shop.url }}","logo":"https:{{ 'orei-og.jpg' | asset_url }}","image":"https:{{ 'orei-og.jpg' | asset_url }}","email":"sergio@orei.cl","telephone":"+56953707341","areaServed":"CL","address":{"@type":"PostalAddress","addressLocality":"Santiago","addressRegion":"Región Metropolitana","addressCountry":"CL"},"priceRange":"$$"}
+</script>
+{%- endif -%}
