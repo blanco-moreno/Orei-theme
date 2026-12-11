@@ -1,0 +1,61 @@
+{%- comment -%}
+  Orei: medición para Google Analytics 4 y Google Ads.
+  Se activa solo cuando hay un ID en Configuración del tema > Orei · Medición.
+  Eventos: whatsapp_click (enlaces wa.me), phone_click (tel:), form_submit (formulario enviado con éxito).
+  Cada evento también se manda como conversión de Google Ads si tiene su etiqueta.
+{%- endcomment -%}
+{%- liquid
+  assign ga4 = settings.orei_ga4_id | strip
+  assign ads = settings.orei_ads_id | strip
+  if ga4 != blank
+    assign first_id = ga4
+  else
+    assign first_id = ads
+  endif
+-%}
+{%- if first_id != blank and request.design_mode == false -%}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ first_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    {%- if ga4 != blank %}
+    gtag('config', {{ ga4 | json }});
+    {%- endif %}
+    {%- if ads != blank %}
+    gtag('config', {{ ads | json }});
+    {%- endif %}
+    (function () {
+      var ads = {{ ads | json }};
+      var labels = {
+        whatsapp_click: {{ settings.orei_ads_label_whatsapp | strip | json }},
+        phone_click: {{ settings.orei_ads_label_phone | strip | json }},
+        form_submit: {{ settings.orei_ads_label_form | strip | json }}
+      };
+      function track(name, params) {
+        params = params || {};
+        gtag('event', name, params);
+        if (ads && labels[name]) {
+          gtag('event', 'conversion', { send_to: ads + '/' + labels[name] });
+        }
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (/wa\.me|api\.whatsapp\.com|whatsapp:\/\//i.test(href)) {
+          track('whatsapp_click', { link_url: href.split('?')[0], page_path: location.pathname });
+        } else if (/^tel:/i.test(href)) {
+          track('phone_click', { page_path: location.pathname });
+        }
+      }, true);
+      {%- comment -%} Shopify recarga la página con contact_posted=true cuando un formulario se envía bien. {%- endcomment -%}
+      if (/[?&]contact_posted=true/.test(location.search)) {
+        var key = 'orei_form_' + location.pathname + location.search;
+        var seen = false;
+        try { seen = sessionStorage.getItem(key); sessionStorage.setItem(key, '1'); } catch (err) {}
+        if (!seen) track('form_submit', { page_path: location.pathname });
+      }
+    })();
+  </script>
+{%- endif -%}

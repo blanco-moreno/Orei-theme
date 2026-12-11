@@ -44,7 +44,7 @@
       { "type": "header", "content": "Botón flotante de WhatsApp" },
       { "type": "checkbox", "id": "orei_wa_float", "label": "Mostrar en todo el sitio", "default": true },
       { "type": "text", "id": "orei_wa_float_label", "label": "Texto", "default": "Conversemos tu proyecto" },
-      { "type": "text", "id": "orei_wa_float_sub", "label": "Texto secundario", "default": "Lunes a viernes, 9 a 18 h" },
+      { "type": "text", "id": "orei_wa_float_sub", "label": "Texto secundario", "default": "Lunes a viernes, 8:30 a 19:30 h" },
       { "type": "textarea", "id": "orei_wa_float_message", "label": "Mensaje inicial opción 1", "default": "Hola Orei, quiero cotizar un proyecto de diseño para mi marca.", "info": "En la ficha de producto se agrega el nombre y el enlace del producto." },
       { "type": "text", "id": "orei_wa_opt_quote", "label": "Opción 1", "default": "Cotizar un proyecto de diseño" },
       { "type": "text", "id": "orei_wa_opt_quote_sub", "label": "Opción 1: texto secundario", "default": "Marca, packaging, redes, web o apps" },
@@ -52,6 +52,17 @@
       { "type": "text", "id": "orei_wa_opt_custom_sub", "label": "Opción 2: texto secundario", "default": "Diseño y archivo listo para producción" },
       { "type": "textarea", "id": "orei_wa_float_message_custom", "label": "Mensaje inicial opción 2", "default": "Hola Orei, quiero cotizar calendarios, galvanos o piezas impresas para mi empresa." },
       { "type": "select", "id": "orei_wa_float_side", "label": "Posición", "default": "right", "options": [ { "value": "right", "label": "Derecha" }, { "value": "left", "label": "Izquierda" } ] }
+    ]
+  },
+  {
+    "name": "Orei · Medición",
+    "settings": [
+      { "type": "paragraph", "content": "Google Analytics 4 y Google Ads. Mide clics a WhatsApp, clics al teléfono y formularios enviados. Si lo dejas vacío no se carga nada." },
+      { "type": "text", "id": "orei_ga4_id", "label": "Google Analytics 4: ID de medición", "info": "Empieza con G-, por ejemplo G-ABC123XYZ." },
+      { "type": "text", "id": "orei_ads_id", "label": "Google Ads: ID de la etiqueta", "info": "Empieza con AW-, por ejemplo AW-123456789. Déjalo vacío hasta crear la cuenta de Google Ads." },
+      { "type": "text", "id": "orei_ads_label_whatsapp", "label": "Google Ads: etiqueta de conversión WhatsApp", "info": "Lo que va después de la barra en send_to (AW-123/esta-parte)." },
+      { "type": "text", "id": "orei_ads_label_phone", "label": "Google Ads: etiqueta de conversión llamada" },
+      { "type": "text", "id": "orei_ads_label_form", "label": "Google Ads: etiqueta de conversión formulario" }
     ]
   },
   {

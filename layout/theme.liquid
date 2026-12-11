@@ -33,6 +33,7 @@
 
     {% render 'orei-legacy-redirect' %}
     {%- if template.name == 'index' -%}{% render 'orei-studio-assets' %}{%- endif -%}
+    {%- render 'orei-tracking' -%}
     {{ content_for_header }}
   </head>
 
